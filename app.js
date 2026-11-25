@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-window.GUIDE=window.GUIDE||{};
+window.GUIDE=window.GUIDE||{};window.GUIDE5=window.GUIDE5||{};
 const UI={
  en:{html:"en",hide:"Hide English",show:"Show English",collapse:"Collapse grammar",expand:"Expand grammar",ph:"Search all chapters: 도록, 저렴하다, fluent…",g:"Grammar",dv:"Dialogue vocab",xv:"Extended vocab",ch:n=>"Chapter "+n,search:"Search",count:(g,v)=>g+" grammar · "+v+" vocab",none:"No matches. Try the dictionary form (저렴하다) or an English word.",ext:"확장",fail:"Couldn't load this language. Check that the data folder was uploaded."},
  ja:{html:"ja",hide:"訳を隠す",show:"訳を表示",collapse:"文法を閉じる",expand:"文法を開く",ph:"全課を検索：도록、저렴하다、流暢…",g:"文法",dv:"会話語彙",xv:"拡張語彙",ch:n=>"第"+n+"課",search:"検索",count:(g,v)=>"文法 "+g+" · 語彙 "+v,none:"見つかりませんでした。辞書形（저렴하다）や日本語の単語で検索してみてください。",ext:"확장",fail:"この言語のデータを読み込めませんでした。"},
@@ -12,8 +12,14 @@ const main=$("#main"),chips=$("#chips"),q=$("#q"),sel=$("#lang"),quizBtn=$("#qui
 const hl=s=>s.replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>");
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const bookOf=n=>n<=10?1:2;
-let lang="en",cur=11,allOpen=true,D=[],t=UI.en;
+// Books: each level keeps its own chapter numbers. To add 5-2 later, append {id:"5-2",lv:5,from:11,to:20}
+// and push chapters 11–20 into the guide5-*.js files.
+const BOOKS=[{id:"4-1",lv:4,from:1,to:10},{id:"4-2",lv:4,from:11,to:20},{id:"5-1",lv:5,from:1,to:10}];
+const SRC={4:{file:"guide-",data:l=>GUIDE[l]},5:{file:"guide5-",data:l=>GUIDE5[l]}};
+const bookOf=(lv,n)=>BOOKS.find(b=>b.lv===lv&&n>=b.from&&n<=b.to)||BOOKS[0];
+const valid=(lv,n)=>BOOKS.some(b=>b.lv===lv&&n>=b.from&&n<=b.to);
+let lang="en",lv=5,cur=1,allOpen=true,DATA={},t=UI.en;
+const D=()=>DATA[lv]||[];
 
 function grammar(g,label){
   return `<details class="gcard" ${allOpen?"open":""}><summary>${label?`<span class="res-ch">${label}</span>`:""}<span class="gform">${g.f}</span><span class="ggloss en">${g.en}</span></summary>
@@ -27,8 +33,8 @@ function vocab(r,tag){
   <p class="vnote">${r[2]}</p><div class="vex"><div lang="ko">${hl(r[3])}</div><div class="ex-en en">${r[4]}</div></div></div>`;
 }
 function chapter(n){
-  const c=D.find(x=>x.n===n);if(!c)return;
-  let h=`<div class="ch-head"><span class="num">제${c.n}과 · ${t.ch(c.n)}</span><h2 lang="ko">${c.t}</h2><p>${c.en}</p></div>`;
+  const c=D().find(x=>x.n===n);if(!c){main.innerHTML="";return}
+  let h=`<div class="ch-head"><span class="num">${lv}급 · 제${c.n}과 · ${t.ch(c.n)}</span><h2 lang="ko">${c.t}</h2><p>${c.en}</p></div>`;
   c.units.forEach(u=>{
     h+=`<section class="unit"><div class="unit-head"><span class="u">${c.n}-${u.n}</span><h3 lang="ko">${u.t}</h3></div>
     <div class="sec-label">문법 · ${t.g}</div>${u.g.map(g=>grammar(g)).join("")}
@@ -41,28 +47,30 @@ function search(term){
   const s=term.toLowerCase().replace(/^-/,"");
   const strip=x=>x.replace(/<[^>]+>/g,"").toLowerCase();
   const gs=[],vs=[];
-  D.forEach(c=>c.units.forEach(u=>{
-    const lab=`${c.n}-${u.n} ${u.t}`;
+  [lv,...Object.keys(DATA).map(Number).filter(x=>x!==lv)].forEach(L=>(DATA[L]||[]).forEach(c=>c.units.forEach(u=>{
+    const lab=`${L}급 ${c.n}-${u.n} ${u.t}`;
     u.g.forEach(g=>{if(strip(g.f).includes(s)||strip(g.en).includes(s))gs.push(grammar(g,lab))});
     u.v.forEach(r=>{if((r[0]+" "+r[1]).toLowerCase().includes(s))vs.push(vocab(r,lab))});
     u.x.forEach(r=>{if((r[0]+" "+r[1]).toLowerCase().includes(s))vs.push(vocab(r,lab+" · "+t.ext))});
-  }));
+  })));
   main.innerHTML=`<div class="ch-head"><span class="num">${t.search}</span><h2>“${esc(term)}”</h2><p>${t.count(gs.length,vs.length)}</p></div>`+
    (gs.length?`<div class="sec-label">문법 · ${t.g}</div>${gs.join("")}`:"")+
    (vs.length?`<div class="sec-label">어휘</div><div class="vlist">${vs.join("")}</div>`:"")+
    (!gs.length&&!vs.length?`<p class="empty">${t.none}</p>`:"");
 }
 function renderChips(){
-  const b=bookOf(cur);
-  document.querySelectorAll(".book").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.b===b));
-  chips.innerHTML=D.filter(c=>bookOf(c.n)===b).map(c=>`<button class="chip" role="tab" data-n="${c.n}" aria-selected="${c.n===cur&&!q.value}"><b>${c.n}과</b> <span lang="ko">${c.t}</span></button>`).join("");
+  const b=bookOf(lv,cur);
+  document.querySelectorAll(".book").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===b.id));
+  chips.innerHTML=D().filter(c=>c.n>=b.from&&c.n<=b.to).map(c=>`<button class="chip" role="tab" data-n="${c.n}" aria-selected="${c.n===cur&&!q.value}"><b>${c.n}과</b> <span lang="ko">${c.t}</span></button>`).join("");
+  const sel=chips.querySelector('[aria-selected="true"]');if(sel)chips.scrollLeft=sel.offsetLeft-chips.offsetLeft-(chips.clientWidth-sel.offsetWidth)/2;
 }
 function render(){
   const term=q.value.trim();renderChips();
   if(term)search(term);else chapter(cur);
 }
-function go(n,scroll){
-  cur=n;q.value="";render();store.set("ch",n);
+function go(n,scroll,L){
+  if(L)lv=L;cur=n;q.value="";render();store.set("pos",lv+":"+n);
+  history.replaceState(null,"",location.pathname+location.search+(lv===4?"#ch"+n:"#"+lv+"-ch"+n));
   if(scroll)window.scrollTo({top:0});
   const el=chips.querySelector(`[data-n="${n}"]`);if(el)el.scrollIntoView({inline:"center",block:"nearest"});
 }
@@ -73,19 +81,25 @@ function applyUI(){
   expBtn.textContent=allOpen?t.collapse:t.expand;
   sel.value=lang;
 }
-function ensure(l,cb){
-  if(GUIDE[l])return cb();
-  const s=document.createElement("script");
-  s.src="guide-"+l+".js";s.onload=cb;
-  s.onerror=()=>{main.innerHTML=`<p class="empty">${(UI[l]||UI.en).fail}</p>`};
-  document.head.appendChild(s);
+function load(L,l){
+  return new Promise((ok,bad)=>{
+    if(SRC[L].data(l))return ok();
+    const s=document.createElement("script");
+    s.src=SRC[L].file+l+".js";s.onload=ok;s.onerror=bad;
+    document.head.appendChild(s);
+  });
 }
 function setLang(l){
   if(!UI[l])l="en";
-  ensure(l,()=>{lang=l;t=UI[l];D=GUIDE[l];store.set("lang",l);applyUI();render()});
+  Promise.all(Object.keys(SRC).map(L=>load(+L,l))).then(()=>{
+    lang=l;t=UI[l];DATA={};Object.keys(SRC).forEach(L=>DATA[L]=SRC[L].data(l));
+    store.set("lang",l);applyUI();render();
+  },()=>{main.innerHTML=`<p class="empty">${(UI[l]||UI.en).fail}</p>`});
 }
 
-document.getElementById("books").addEventListener("click",e=>{const x=e.target.closest(".book");if(!x)return;const b=+x.dataset.b;if(bookOf(cur)!==b||q.value)go(b===1?1:11,true)});
+const booksEl=document.getElementById("books");
+booksEl.innerHTML=BOOKS.map(b=>`<button class="book" data-b="${b.id}" aria-pressed="false">${b.id}</button>`).join("");
+booksEl.addEventListener("click",e=>{const x=e.target.closest(".book");if(!x)return;const b=BOOKS.find(y=>y.id===x.dataset.b);if(bookOf(lv,cur)!==b||q.value)go(b.from,true,b.lv)});
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)go(+b.dataset.n,true)});
 let tm;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{if(q.value.trim())render();else go(cur)},150)});
 sel.addEventListener("change",()=>setLang(sel.value));
@@ -93,9 +107,11 @@ quizBtn.addEventListener("click",()=>{const on=document.body.classList.toggle("q
 main.addEventListener("click",e=>{const en=e.target.closest(".en");if(en&&document.body.classList.contains("quiz")){e.preventDefault();en.classList.toggle("shown")}});
 expBtn.addEventListener("click",()=>{allOpen=!allOpen;document.querySelectorAll(".gcard").forEach(d=>d.open=allOpen);expBtn.textContent=allOpen?t.collapse:t.expand});
 
-// starting chapter: #ch3 in the URL, else last visited
-const m=location.hash.match(/^#ch(\d+)$/);
-if(m&&+m[1]>=1&&+m[1]<=20)cur=+m[1];else{const s=+store.get("ch");if(s>=1&&s<=20)cur=s}
+// starting chapter: #5-ch3 (5급) or #ch3 (4급) in the URL, else last visited, else 5-1 chapter 1
+const m=location.hash.match(/^#(?:(\d)-)?ch(\d+)$/);
+const saved=(store.get("pos")||"").match(/^(\d):(\d+)$/);
+if(m&&valid(+(m[1]||4),+m[2])){lv=+(m[1]||4);cur=+m[2]}
+else if(saved&&valid(+saved[1],+saved[2])){lv=+saved[1];cur=+saved[2]}
 // starting language: ?lang=ja in the URL, else last used, else browser language
 let start=null;
 try{start=new URLSearchParams(location.search).get("lang")}catch(e){}
