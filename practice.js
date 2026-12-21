@@ -1,5 +1,5 @@
 /* Practice modes: vocab test (works offline from the guide data) and
-   reading / listening / writing sets generated fresh by Claude for each chapter.
+   reading / listening / writing sets generated fresh by Claude or Gemini for each chapter.
    app.js calls PRACTICE.render(mode, ctx) when a practice tab is open. */
 (function(){
 "use strict";
@@ -10,17 +10,17 @@ en:{
  modes:{guide:"Study guide",test:"Vocab test",read:"Reading",listen:"Listening",write:"Writing"},
  scope:"Words from",sc_ch:"This chapter",sc_upto:(a,b)=>`Chapters ${a}–${b}`,sc_level:l=>`All of ${l}급`,sc_missed:"Words I keep missing",
  sets:"Word lists",set_v:"Dialogue vocab",set_x:"Extended vocab",
- qtype:"Question type",q_mix:"Mixed",q_m2w:"Meaning → word",q_w2m:"Word → meaning",q_cloze:"Fill the blank (textbook sentences)",q_type:"Type the word",q_ai:"Fill the blank (new sentences by Claude)",
+ qtype:"Question type",q_mix:"Mixed",q_m2w:"Meaning → word",q_w2m:"Word → meaning",q_cloze:"Fill the blank (textbook sentences)",q_type:"Type the word",q_ai:"Fill the blank (new sentences by AI)",
  count:"Questions",all:"All",quit:"End test",start:"Start test",next:"Next",finish:"See results",check:"Check",
  correct:"Correct",wrong:"Not quite",answerWas:"Answer",typeHere:"Type the Korean word",hint:"Hint",iWasRight:"I was right, count it",
  result:(r,n)=>`${r} / ${n} correct`,missed:"Words to review",retryMissed:"Retry missed words",again:"New test",perfect:"No misses. 완벽!",
  noMissed:"No missed words yet. Take a test first.",tooFew:"Not enough words with these settings.",
  stats:(s,a)=>`${s} words tested so far · ${a}% correct`,resetStats:"Reset my history",resetAsk:"Reset your vocab test history on this device?",
  m2wQ:"Which word means this?",w2mQ:"What does this mean?",clozeQ:"Which word fits the blank?",typeQ:"Write the Korean word",
- qt:{main_idea:"Main idea",detail:"Detail",inference:"Inference",fill_blank:"Fill the blank",meaning:"Meaning",attitude:"Attitude"},qp:{numref:"the explanation refers to choices by number",multi:"two questions are merged into one",blank:"the blank isn't marked in the text",options:"the choices or the answer don't line up",type:"wrong question type",quote:"the quoted phrase isn't in the text",empty:"something is missing"},legacyNote:n=>`${n} question${n>1?"s":""} in this saved set ${n>1?"have":"has"} a problem from the older version.`,replaceBad:"Replace those questions",replacing:"Writing new questions…",droppedNote:n=>`${n} question${n>1?"s":""} failed the checks twice and ${n>1?"were":"was"} left out.`,flagged:"Problem:",savedSets:n=>`Saved sets (${n})`,retry:"Try this set again",del:"Delete set",delAsk:"Delete this saved set?",retryAsk:"Start this task again? Your answer and feedback on it will be cleared.",notTried:"not tried",draftSaved:"draft",libNote:n=>`Every set you generate is saved in this browser, up to ${n} per chapter and tab, so you can redo it for free.`,evicted:n=>n>1?`Browser storage was full, so the ${n} oldest saved sets were removed.`:"Browser storage was full, so the oldest saved set was removed.",aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
+ qt:{main_idea:"Main idea",detail:"Detail",inference:"Inference",fill_blank:"Fill the blank",meaning:"Meaning",attitude:"Attitude"},qp:{numref:"the explanation refers to choices by number",multi:"two questions are merged into one",blank:"the blank isn't marked in the text",options:"the choices or the answer don't line up",type:"wrong question type",quote:"the quoted phrase isn't in the text",empty:"something is missing"},legacyNote:n=>`${n} question${n>1?"s":""} in this saved set ${n>1?"have":"has"} a problem from the older version.`,replaceBad:"Replace those questions",replacing:"Writing new questions…",droppedNote:n=>`${n} question${n>1?"s":""} failed the checks twice and ${n>1?"were":"was"} left out.`,flagged:"Problem:",savedSets:n=>`Saved sets (${n})`,retry:"Try this set again",del:"Delete set",delAsk:"Delete this saved set?",retryAsk:"Start this task again? Your answer and feedback on it will be cleared.",notTried:"not tried",draftSaved:"draft",libNote:n=>`Every set you generate is saved in this browser, up to ${n} per chapter and tab, so you can redo it for free.`,evicted:n=>n>1?`Browser storage was full, so the ${n} oldest saved sets were removed.`:"Browser storage was full, so the oldest saved set was removed.",provider:"AI for generating",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API key",gemNote:"Saved only in this browser, and sent only to generativelanguage.googleapis.com when you generate something. Usage is billed to, or counted against the limits of, that key's Google project.",gm_flash:"Gemini 3.8 Flash (recommended)",gm_argon:"Gemini 4 Argon (strongest, slower)",gm_lite:"Gemini 3.5 Flash-Lite (cheapest, fastest)",aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
  m_opus:"Claude Opus 5.5 (best Korean)",m_sonnet:"Claude Sonnet 5.5 (cheaper)",m_haiku:"Claude Haiku 5.5 (cheapest, fastest)",
- noKey:"Add an API key in AI settings to generate sets here. Without one, copy the prompt and paste it into a Claude chat.",
- generate:"Generate new set",generating:"Making a new set… this can take up to a minute.",copyPrompt:"Copy prompt for Claude chat",copied:"Copied. Paste it into a new Claude chat.",
+ noKey:"Add an API key in AI settings to generate sets here. Without one, copy the prompt and paste it into a chat with Claude or Gemini.",
+ generate:"Generate new set",generating:"Making a new set… this can take up to a minute.",copyPrompt:"Copy prompt for an AI chat",copied:"Copied. Paste it into a new chat with Claude or Gemini.",
  genre:"Text type",length:"Length",len_s:"Short",len_m:"Medium",len_l:"Long",any:"Surprise me",
  g_expo:"Explanatory text",g_news:"News article",g_column:"Opinion column",g_essay:"Personal essay",g_interview:"Interview",
  kind:"Type",l_dialogue:"Conversation",l_news:"News report",l_lecture:"Lecture",l_interview:"Interview",
@@ -32,25 +32,25 @@ en:{
  feedback:"Get feedback",feedbackLoading:"Reading your answer…",tips:"Tips",
  fbScore:"Estimated score",corrections:"Corrections",strengths:"What worked",improve:"To work on",corrected:"Your answer, corrected",modelAns:"Model answer",targetsUsed:"Chapter words and grammar you used",
  cat:{particle:"Particle",grammar:"Grammar",vocabulary:"Word choice",collocation:"Collocation",spelling:"Spelling",spacing:"Spacing",register:"Written style",structure:"Structure",content:"Content"},
- errKey:"The API key was rejected. Check it in AI settings.",errRate:"Too many requests right now. Wait a moment and try again.",errNet:"Couldn't reach the Claude API. Check your connection.",errRefusal:"Claude declined this request. Try generating again.",errCut:"The answer got cut off. Try again.",errOther:"Something went wrong:",errCredit:"The API account has no credit left.",
- emptyHint:"Press Generate for a fresh set built from this chapter's theme, words and grammar.",newSentences:"New sentences each time, from Claude.",needKey:"This needs an API key (AI settings, in the Reading tab).",
+ errKey:"The API key was rejected. Check it in AI settings.",errRate:"Too many requests right now. Wait a moment and try again.",errNet:"Couldn't reach the AI service. Check your connection.",errRefusal:"The AI declined this request. Try generating again.",errCut:"The answer got cut off. Try again.",errOther:"Something went wrong:",errCredit:"The API account has no credit left.",
+ emptyHint:"Press Generate for a fresh set built from this chapter's theme, words and grammar.",newSentences:"New sentences each time, written by the AI.",needKey:"This needs an API key (AI settings, in the Reading tab).",
  vocab:"Chapter words",grammar:"Chapter grammar"
 },
 ja:{
  modes:{guide:"学習ガイド",test:"単語テスト",read:"読解",listen:"聞き取り",write:"作文"},
  scope:"出題範囲",sc_ch:"この課",sc_upto:(a,b)=>`第${a}〜${b}課`,sc_level:l=>`${l}級すべて`,sc_missed:"よく間違える単語",
  sets:"単語リスト",set_v:"会話語彙",set_x:"拡張語彙",
- qtype:"問題形式",q_mix:"ミックス",q_m2w:"意味 → 単語",q_w2m:"単語 → 意味",q_cloze:"空欄補充（教科書の例文）",q_type:"単語を書く",q_ai:"空欄補充（Claudeの新しい例文）",
+ qtype:"問題形式",q_mix:"ミックス",q_m2w:"意味 → 単語",q_w2m:"単語 → 意味",q_cloze:"空欄補充（教科書の例文）",q_type:"単語を書く",q_ai:"空欄補充（AIの新しい例文）",
  count:"問題数",all:"全部",quit:"テストをやめる",start:"テスト開始",next:"次へ",finish:"結果を見る",check:"答え合わせ",
  correct:"正解",wrong:"惜しい",answerWas:"正解",typeHere:"韓国語で入力",hint:"ヒント",iWasRight:"合っていた（正解にする）",
  result:(r,n)=>`${n}問中${r}問正解`,missed:"復習する単語",retryMissed:"間違えた単語をもう一度",again:"新しいテスト",perfect:"全問正解。완벽!",
  noMissed:"間違えた単語はまだありません。先にテストを受けてください。",tooFew:"この設定では単語が足りません。",
  stats:(s,a)=>`これまで${s}語をテスト · 正答率${a}%`,resetStats:"履歴をリセット",resetAsk:"この端末の単語テスト履歴をリセットしますか？",
  m2wQ:"この意味の単語は？",w2mQ:"この単語の意味は？",clozeQ:"空欄に入る単語は？",typeQ:"韓国語の単語を書いてください",
- qt:{main_idea:"主旨",detail:"内容一致",inference:"推論",fill_blank:"空欄補充",meaning:"意味",attitude:"態度"},qp:{numref:"解説が選択肢を番号で示している",multi:"2つの問題が1つに混ざっている",blank:"本文に空欄の印がない",options:"選択肢と正解が合わない",type:"問題の種類が違う",quote:"引用された語句が本文にない",empty:"内容が欠けている"},legacyNote:n=>`この保存済みセットの${n}問に、旧バージョンの問題があります。`,replaceBad:"その問題を作り直す",replacing:"新しい問題を作成中…",droppedNote:n=>`${n}問は2回とも検証に通らなかったので外しました。`,flagged:"問題点：",savedSets:n=>`保存したセット（${n}）`,retry:"このセットをもう一度",del:"セットを削除",delAsk:"この保存済みセットを削除しますか？",retryAsk:"この課題をやり直しますか？答えと添削は消えます。",notTried:"未挑戦",draftSaved:"下書き",libNote:n=>`作ったセットはこのブラウザに保存されます（課・タブごとに最大${n}件）。無料でやり直せます。`,evicted:n=>`ブラウザの保存容量がいっぱいだったので、古い保存セットを${n}件削除しました。`,aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
+ qt:{main_idea:"主旨",detail:"内容一致",inference:"推論",fill_blank:"空欄補充",meaning:"意味",attitude:"態度"},qp:{numref:"解説が選択肢を番号で示している",multi:"2つの問題が1つに混ざっている",blank:"本文に空欄の印がない",options:"選択肢と正解が合わない",type:"問題の種類が違う",quote:"引用された語句が本文にない",empty:"内容が欠けている"},legacyNote:n=>`この保存済みセットの${n}問に、旧バージョンの問題があります。`,replaceBad:"その問題を作り直す",replacing:"新しい問題を作成中…",droppedNote:n=>`${n}問は2回とも検証に通らなかったので外しました。`,flagged:"問題点：",savedSets:n=>`保存したセット（${n}）`,retry:"このセットをもう一度",del:"セットを削除",delAsk:"この保存済みセットを削除しますか？",retryAsk:"この課題をやり直しますか？答えと添削は消えます。",notTried:"未挑戦",draftSaved:"下書き",libNote:n=>`作ったセットはこのブラウザに保存されます（課・タブごとに最大${n}件）。無料でやり直せます。`,evicted:n=>`ブラウザの保存容量がいっぱいだったので、古い保存セットを${n}件削除しました。`,provider:"生成に使うAI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini APIキー",gemNote:"このブラウザにだけ保存され、生成するときに generativelanguage.googleapis.com にだけ送信されます。料金や利用上限は、そのキーのGoogleプロジェクトに適用されます。",gm_flash:"Gemini 3.8 Flash（おすすめ）",gm_argon:"Gemini 4 Argon（最も高性能、遅め）",gm_lite:"Gemini 3.5 Flash-Lite（最も安く速い）",aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
  m_opus:"Claude Opus 5.5（韓国語が最も自然）",m_sonnet:"Claude Sonnet 5.5（安い）",m_haiku:"Claude Haiku 5.5（最も安く速い）",
- noKey:"ここで生成するにはAI設定でAPIキーを入れてください。キーがない場合は、プロンプトをコピーしてClaudeのチャットに貼り付けてください。",
- generate:"新しく作る",generating:"作成中…最大1分ほどかかります。",copyPrompt:"Claudeチャット用プロンプトをコピー",copied:"コピーしました。新しいClaudeチャットに貼り付けてください。",
+ noKey:"ここで生成するにはAI設定でAPIキーを入れてください。キーがない場合は、プロンプトをコピーしてClaudeやGeminiのチャットに貼り付けてください。",
+ generate:"新しく作る",generating:"作成中…最大1分ほどかかります。",copyPrompt:"AIチャット用プロンプトをコピー",copied:"コピーしました。ClaudeやGeminiの新しいチャットに貼り付けてください。",
  genre:"文章の種類",length:"長さ",len_s:"短い",len_m:"普通",len_l:"長い",any:"おまかせ",
  g_expo:"説明文",g_news:"新聞記事",g_column:"コラム",g_essay:"随筆",g_interview:"インタビュー",
  kind:"種類",l_dialogue:"会話",l_news:"ニュース",l_lecture:"講義",l_interview:"インタビュー",
@@ -62,25 +62,25 @@ ja:{
  feedback:"添削してもらう",feedbackLoading:"答えを読んでいます…",tips:"ヒント",
  fbScore:"推定点数",corrections:"添削",strengths:"よかった点",improve:"改善点",corrected:"添削後の文章",modelAns:"模範解答",targetsUsed:"使えたこの課の単語・文法",
  cat:{particle:"助詞",grammar:"文法",vocabulary:"語彙の選択",collocation:"コロケーション",spelling:"綴り",spacing:"分かち書き",register:"書き言葉",structure:"構成",content:"内容"},
- errKey:"APIキーが拒否されました。AI設定を確認してください。",errRate:"リクエストが多すぎます。少し待ってからもう一度試してください。",errNet:"Claude APIに接続できませんでした。接続を確認してください。",errRefusal:"Claudeがこのリクエストを断りました。もう一度生成してください。",errCut:"回答が途中で切れました。もう一度試してください。",errOther:"エラーが発生しました：",errCredit:"APIアカウントのクレジットが残っていません。",
- emptyHint:"「新しく作る」を押すと、この課のテーマ・単語・文法で新しい問題を作ります。",newSentences:"毎回Claudeが新しい例文を作ります。",needKey:"APIキーが必要です（読解タブのAI設定）。",
+ errKey:"APIキーが拒否されました。AI設定を確認してください。",errRate:"リクエストが多すぎます。少し待ってからもう一度試してください。",errNet:"AIサービスに接続できませんでした。接続を確認してください。",errRefusal:"AIがこのリクエストを断りました。もう一度生成してください。",errCut:"回答が途中で切れました。もう一度試してください。",errOther:"エラーが発生しました：",errCredit:"APIアカウントのクレジットが残っていません。",
+ emptyHint:"「新しく作る」を押すと、この課のテーマ・単語・文法で新しい問題を作ります。",newSentences:"毎回AIが新しい例文を作ります。",needKey:"APIキーが必要です（読解タブのAI設定）。",
  vocab:"この課の単語",grammar:"この課の文法"
 },
 zh:{
  modes:{guide:"学习指南",test:"单词测试",read:"阅读",listen:"听力",write:"写作"},
  scope:"出题范围",sc_ch:"本课",sc_upto:(a,b)=>`第${a}–${b}课`,sc_level:l=>`${l}级全部`,sc_missed:"常错的单词",
  sets:"单词表",set_v:"会话词汇",set_x:"扩展词汇",
- qtype:"题型",q_mix:"混合",q_m2w:"词义 → 单词",q_w2m:"单词 → 词义",q_cloze:"填空（课本例句）",q_type:"写出单词",q_ai:"填空（Claude 新例句）",
+ qtype:"题型",q_mix:"混合",q_m2w:"词义 → 单词",q_w2m:"单词 → 词义",q_cloze:"填空（课本例句）",q_type:"写出单词",q_ai:"填空（AI 新例句）",
  count:"题数",all:"全部",quit:"结束测试",start:"开始测试",next:"下一题",finish:"查看结果",check:"检查",
  correct:"正确",wrong:"不太对",answerWas:"答案",typeHere:"输入韩语单词",hint:"提示",iWasRight:"我答对了，算正确",
  result:(r,n)=>`${n}题中答对${r}题`,missed:"需要复习的单词",retryMissed:"重做错题",again:"新测试",perfect:"全部答对。완벽!",
  noMissed:"还没有错题。请先做一次测试。",tooFew:"按当前设置单词不够。",
  stats:(s,a)=>`已测试${s}个单词 · 正确率${a}%`,resetStats:"重置记录",resetAsk:"要重置本设备上的单词测试记录吗？",
  m2wQ:"哪个单词是这个意思？",w2mQ:"这个单词是什么意思？",clozeQ:"哪个单词适合填入空格？",typeQ:"写出韩语单词",
- qt:{main_idea:"主旨",detail:"细节",inference:"推断",fill_blank:"填空",meaning:"含义",attitude:"态度"},qp:{numref:"解析用编号指代选项",multi:"两道题混在一起",blank:"文中没有空格标记",options:"选项和答案对不上",type:"题型不对",quote:"引用的句子不在文中",empty:"内容缺失"},legacyNote:n=>`这个已保存的题组中有${n}道题有旧版本的问题。`,replaceBad:"重新生成这些题",replacing:"正在生成新题…",droppedNote:n=>`有${n}道题两次都没通过检查，已去掉。`,flagged:"问题：",savedSets:n=>`已保存的题组（${n}）`,retry:"重做这个题组",del:"删除题组",delAsk:"要删除这个已保存的题组吗？",retryAsk:"要重做这个题目吗？你的答案和批改会被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的题组都会保存在这个浏览器里（每课每个页签最多${n}个），可以免费重做。`,evicted:n=>`浏览器存储空间已满，已删除${n}个最早保存的题组。`,aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
+ qt:{main_idea:"主旨",detail:"细节",inference:"推断",fill_blank:"填空",meaning:"含义",attitude:"态度"},qp:{numref:"解析用编号指代选项",multi:"两道题混在一起",blank:"文中没有空格标记",options:"选项和答案对不上",type:"题型不对",quote:"引用的句子不在文中",empty:"内容缺失"},legacyNote:n=>`这个已保存的题组中有${n}道题有旧版本的问题。`,replaceBad:"重新生成这些题",replacing:"正在生成新题…",droppedNote:n=>`有${n}道题两次都没通过检查，已去掉。`,flagged:"问题：",savedSets:n=>`已保存的题组（${n}）`,retry:"重做这个题组",del:"删除题组",delAsk:"要删除这个已保存的题组吗？",retryAsk:"要重做这个题目吗？你的答案和批改会被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的题组都会保存在这个浏览器里（每课每个页签最多${n}个），可以免费重做。`,evicted:n=>`浏览器存储空间已满，已删除${n}个最早保存的题组。`,provider:"用于生成的 AI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini API 密钥",gemNote:"只保存在这个浏览器里，生成时只发送到 generativelanguage.googleapis.com。费用和用量上限都按该密钥所在的 Google 项目计算。",gm_flash:"Gemini 3.8 Flash（推荐）",gm_argon:"Gemini 4 Argon（最强、较慢）",gm_lite:"Gemini 3.5 Flash-Lite（最便宜、最快）",aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
  m_opus:"Claude Opus 5.5（韩语最好）",m_sonnet:"Claude Sonnet 5.5（更便宜）",m_haiku:"Claude Haiku 5.5（最便宜、最快）",
- noKey:"在 AI 设置里填入 API 密钥即可在这里生成。没有密钥的话，可以复制提示词粘贴到 Claude 聊天里。",
- generate:"生成新题",generating:"正在生成…最多需要一分钟左右。",copyPrompt:"复制给 Claude 聊天的提示词",copied:"已复制。请粘贴到新的 Claude 聊天中。",
+ noKey:"在 AI 设置里填入 API 密钥即可在这里生成。没有密钥的话，可以复制提示词粘贴到 Claude 或 Gemini 的聊天里。",
+ generate:"生成新题",generating:"正在生成…最多需要一分钟左右。",copyPrompt:"复制给 AI 聊天的提示词",copied:"已复制。请粘贴到 Claude 或 Gemini 的新聊天中。",
  genre:"文章类型",length:"长度",len_s:"短",len_m:"中",len_l:"长",any:"随机",
  g_expo:"说明文",g_news:"新闻报道",g_column:"评论",g_essay:"随笔",g_interview:"采访",
  kind:"类型",l_dialogue:"对话",l_news:"新闻",l_lecture:"讲座",l_interview:"采访",
@@ -92,25 +92,25 @@ zh:{
  feedback:"获取批改",feedbackLoading:"正在阅读你的答案…",tips:"提示",
  fbScore:"估计分数",corrections:"修改",strengths:"写得好的地方",improve:"需要改进",corrected:"修改后的答案",modelAns:"范文",targetsUsed:"用到的本课单词和语法",
  cat:{particle:"助词",grammar:"语法",vocabulary:"用词",collocation:"搭配",spelling:"拼写",spacing:"空格",register:"书面语",structure:"结构",content:"内容"},
- errKey:"API 密钥被拒绝。请在 AI 设置里检查。",errRate:"请求太多。请稍等后再试。",errNet:"无法连接 Claude API。请检查网络。",errRefusal:"Claude 拒绝了这个请求。请重新生成。",errCut:"回答被截断了。请再试一次。",errOther:"出错了：",errCredit:"API 账户余额不足。",
- emptyHint:"点击“生成新题”，根据本课主题、单词和语法生成新的练习。",newSentences:"每次由 Claude 生成新例句。",needKey:"需要 API 密钥（在阅读页的 AI 设置里）。",
+ errKey:"API 密钥被拒绝。请在 AI 设置里检查。",errRate:"请求太多。请稍等后再试。",errNet:"无法连接 AI 服务。请检查网络。",errRefusal:"AI 拒绝了这个请求。请重新生成。",errCut:"回答被截断了。请再试一次。",errOther:"出错了：",errCredit:"API 账户余额不足。",
+ emptyHint:"点击“生成新题”，根据本课主题、单词和语法生成新的练习。",newSentences:"每次由 AI 生成新例句。",needKey:"需要 API 密钥（在阅读页的 AI 设置里）。",
  vocab:"本课单词",grammar:"本课语法"
 },
 tr:{
  modes:{guide:"Çalışma rehberi",test:"Kelime testi",read:"Okuma",listen:"Dinleme",write:"Yazma"},
  scope:"Kelimeler",sc_ch:"Bu bölüm",sc_upto:(a,b)=>`${a}–${b}. bölümler`,sc_level:l=>`Tüm ${l}급`,sc_missed:"Sık yanlış yaptığım kelimeler",
  sets:"Kelime listeleri",set_v:"Diyalog kelimeleri",set_x:"Ek kelimeler",
- qtype:"Soru tipi",q_mix:"Karışık",q_m2w:"Anlam → kelime",q_w2m:"Kelime → anlam",q_cloze:"Boşluk doldurma (ders kitabı cümleleri)",q_type:"Kelimeyi yaz",q_ai:"Boşluk doldurma (Claude'un yeni cümleleri)",
+ qtype:"Soru tipi",q_mix:"Karışık",q_m2w:"Anlam → kelime",q_w2m:"Kelime → anlam",q_cloze:"Boşluk doldurma (ders kitabı cümleleri)",q_type:"Kelimeyi yaz",q_ai:"Boşluk doldurma (yapay zekânın yeni cümleleri)",
  count:"Soru sayısı",all:"Hepsi",quit:"Testi bitir",start:"Teste başla",next:"Sonraki",finish:"Sonuçları gör",check:"Kontrol et",
  correct:"Doğru",wrong:"Tam değil",answerWas:"Cevap",typeHere:"Korece kelimeyi yaz",hint:"İpucu",iWasRight:"Doğruydu, say",
  result:(r,n)=>`${n} soruda ${r} doğru`,missed:"Tekrar edilecek kelimeler",retryMissed:"Yanlışları tekrar çöz",again:"Yeni test",perfect:"Hiç yanlış yok. 완벽!",
  noMissed:"Henüz yanlış kelime yok. Önce bir test çöz.",tooFew:"Bu ayarlarla yeterli kelime yok.",
  stats:(s,a)=>`Şimdiye kadar ${s} kelime · %${a} doğru`,resetStats:"Geçmişimi sıfırla",resetAsk:"Bu cihazdaki kelime testi geçmişin sıfırlansın mı?",
  m2wQ:"Bu anlama gelen kelime hangisi?",w2mQ:"Bu kelime ne demek?",clozeQ:"Boşluğa hangi kelime gelir?",typeQ:"Korece kelimeyi yaz",
- qt:{main_idea:"Ana fikir",detail:"Ayrıntı",inference:"Çıkarım",fill_blank:"Boşluk doldurma",meaning:"Anlam",attitude:"Tutum"},qp:{numref:"açıklama şıklara numarayla atıf yapıyor",multi:"iki soru tek soruda birleşmiş",blank:"boşluk metinde işaretli değil",options:"şıklar ile cevap uyuşmuyor",type:"yanlış soru türü",quote:"alıntılanan ifade metinde yok",empty:"bir kısım eksik"},legacyNote:n=>`Kayıtlı bu setteki ${n} soruda eski sürümden kalan bir sorun var.`,replaceBad:"Bu soruları yeniden üret",replacing:"Yeni sorular yazılıyor…",droppedNote:n=>`${n} soru kontrolleri iki kez geçemediği için çıkarıldı.`,flagged:"Sorun:",savedSets:n=>`Kayıtlı setler (${n})`,retry:"Bu seti tekrar çöz",del:"Seti sil",delAsk:"Bu kayıtlı set silinsin mi?",retryAsk:"Bu görevi baştan yapmak ister misin? Cevabın ve geri bildirim silinecek.",notTried:"denenmedi",draftSaved:"taslak",libNote:n=>`Ürettiğin her set bu tarayıcıda saklanır (bölüm ve sekme başına en fazla ${n}), böylece ücretsiz tekrar çözebilirsin.`,evicted:n=>`Tarayıcı depolaması dolduğu için en eski ${n} kayıtlı set silindi.`,aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
+ qt:{main_idea:"Ana fikir",detail:"Ayrıntı",inference:"Çıkarım",fill_blank:"Boşluk doldurma",meaning:"Anlam",attitude:"Tutum"},qp:{numref:"açıklama şıklara numarayla atıf yapıyor",multi:"iki soru tek soruda birleşmiş",blank:"boşluk metinde işaretli değil",options:"şıklar ile cevap uyuşmuyor",type:"yanlış soru türü",quote:"alıntılanan ifade metinde yok",empty:"bir kısım eksik"},legacyNote:n=>`Kayıtlı bu setteki ${n} soruda eski sürümden kalan bir sorun var.`,replaceBad:"Bu soruları yeniden üret",replacing:"Yeni sorular yazılıyor…",droppedNote:n=>`${n} soru kontrolleri iki kez geçemediği için çıkarıldı.`,flagged:"Sorun:",savedSets:n=>`Kayıtlı setler (${n})`,retry:"Bu seti tekrar çöz",del:"Seti sil",delAsk:"Bu kayıtlı set silinsin mi?",retryAsk:"Bu görevi baştan yapmak ister misin? Cevabın ve geri bildirim silinecek.",notTried:"denenmedi",draftSaved:"taslak",libNote:n=>`Ürettiğin her set bu tarayıcıda saklanır (bölüm ve sekme başına en fazla ${n}), böylece ücretsiz tekrar çözebilirsin.`,evicted:n=>`Tarayıcı depolaması dolduğu için en eski ${n} kayıtlı set silindi.`,provider:"Üretim için yapay zekâ",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API anahtarı",gemNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca generativelanguage.googleapis.com adresine gönderilir. Ücret ve kullanım sınırları o anahtarın Google projesine göre işler.",gm_flash:"Gemini 3.8 Flash (önerilen)",gm_argon:"Gemini 4 Argon (en güçlü, daha yavaş)",gm_lite:"Gemini 3.5 Flash-Lite (en ucuz, en hızlı)",aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
  m_opus:"Claude Opus 5.5 (en iyi Korece)",m_sonnet:"Claude Sonnet 5.5 (daha ucuz)",m_haiku:"Claude Haiku 5.5 (en ucuz, en hızlı)",
- noKey:"Burada üretmek için AI ayarlarına bir API anahtarı ekle. Anahtar yoksa istemi kopyalayıp bir Claude sohbetine yapıştırabilirsin.",
- generate:"Yeni set üret",generating:"Yeni set hazırlanıyor… bir dakikaya kadar sürebilir.",copyPrompt:"Claude sohbeti için istemi kopyala",copied:"Kopyalandı. Yeni bir Claude sohbetine yapıştır.",
+ noKey:"Burada üretmek için AI ayarlarına bir API anahtarı ekle. Anahtar yoksa istemi kopyalayıp Claude ya da Gemini ile bir sohbete yapıştırabilirsin.",
+ generate:"Yeni set üret",generating:"Yeni set hazırlanıyor… bir dakikaya kadar sürebilir.",copyPrompt:"Yapay zekâ sohbeti için istemi kopyala",copied:"Kopyalandı. Claude ya da Gemini ile yeni bir sohbete yapıştır.",
  genre:"Metin türü",length:"Uzunluk",len_s:"Kısa",len_m:"Orta",len_l:"Uzun",any:"Rastgele",
  g_expo:"Bilgilendirici metin",g_news:"Haber",g_column:"Köşe yazısı",g_essay:"Deneme",g_interview:"Röportaj",
  kind:"Tür",l_dialogue:"Konuşma",l_news:"Haber bülteni",l_lecture:"Ders",l_interview:"Röportaj",
@@ -122,13 +122,15 @@ tr:{
  feedback:"Geri bildirim al",feedbackLoading:"Cevabın okunuyor…",tips:"İpuçları",
  fbScore:"Tahmini puan",corrections:"Düzeltmeler",strengths:"İyi olanlar",improve:"Geliştirilecekler",corrected:"Düzeltilmiş cevabın",modelAns:"Örnek cevap",targetsUsed:"Kullandığın bölüm kelimeleri ve dilbilgisi",
  cat:{particle:"Ek (조사)",grammar:"Dilbilgisi",vocabulary:"Kelime seçimi",collocation:"Eşdizim",spelling:"Yazım",spacing:"Boşluk",register:"Yazı dili",structure:"Yapı",content:"İçerik"},
- errKey:"API anahtarı reddedildi. AI ayarlarından kontrol et.",errRate:"Şu an çok fazla istek var. Biraz bekleyip tekrar dene.",errNet:"Claude API'ye ulaşılamadı. Bağlantını kontrol et.",errRefusal:"Claude bu isteği reddetti. Tekrar üretmeyi dene.",errCut:"Cevap yarıda kesildi. Tekrar dene.",errOther:"Bir sorun oluştu:",errCredit:"API hesabında kredi kalmamış.",
- emptyHint:"Bu bölümün konusu, kelimeleri ve dilbilgisiyle yeni bir set için Üret'e bas.",newSentences:"Her seferinde Claude yeni cümleler yazar.",needKey:"Bunun için API anahtarı gerekir (Okuma sekmesindeki AI ayarları).",
+ errKey:"API anahtarı reddedildi. AI ayarlarından kontrol et.",errRate:"Şu an çok fazla istek var. Biraz bekleyip tekrar dene.",errNet:"Yapay zekâ hizmetine ulaşılamadı. Bağlantını kontrol et.",errRefusal:"Yapay zekâ bu isteği reddetti. Tekrar üretmeyi dene.",errCut:"Cevap yarıda kesildi. Tekrar dene.",errOther:"Bir sorun oluştu:",errCredit:"API hesabında kredi kalmamış.",
+ emptyHint:"Bu bölümün konusu, kelimeleri ve dilbilgisiyle yeni bir set için Üret'e bas.",newSentences:"Her seferinde yapay zekâ yeni cümleler yazar.",needKey:"Bunun için API anahtarı gerekir (Okuma sekmesindeki AI ayarları).",
  vocab:"Bölüm kelimeleri",grammar:"Bölüm dilbilgisi"
 }
 };
 const LANGNAME={en:"English",ja:"Japanese",zh:"Simplified Chinese",tr:"Turkish"};
 const MODELS=[["claude-opus-5-5","m_opus"],["claude-sonnet-5-5","m_sonnet"],["claude-haiku-5-5","m_haiku"]];
+// Gemini model ids from Google's model list (Dec 2026): 3.8 Flash is what Google suggests for new projects
+const GMODELS=[["gemini-3.8-flash","gm_flash"],["gemini-4-argon","gm_argon"],["gemini-3.5-flash-lite","gm_lite"]];
 
 // ---------- helpers ----------
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}},
@@ -208,6 +210,35 @@ async function claude({system,user,schema,effort}){
   if(!msg.parsed_output)throw {kind:"other",msg:"empty response"};
   return msg.parsed_output;
 }
+// ---------- Gemini ----------
+let gsdk=null;
+async function gemini({system,user,schema}){
+  const key=store.get("kli.geminiKey");
+  if(!key)throw {kind:"key"};
+  if(!gsdk)gsdk=await PRACTICE.loadGeminiSdk();
+  const {GoogleGenAI,ApiError}=gsdk;
+  const ai=new GoogleGenAI({apiKey:key});
+  let res;
+  try{
+    res=await ai.models.generateContent({model:store.get("kli.geminiModel")||GMODELS[0][0],contents:user,
+      config:{systemInstruction:system,responseMimeType:"application/json",responseJsonSchema:schema,maxOutputTokens:16000}});
+  }catch(e){
+    if(e instanceof ApiError){
+      if(e.status===401||e.status===403||(e.status===400&&/api key/i.test(e.message||"")))throw {kind:"key"};
+      if(e.status===429)throw {kind:/billing|quota/i.test(e.message||"")&&!/rate/i.test(e.message||"")?"credit":"rate"};
+      throw {kind:"other",msg:e.message};
+    }
+    throw {kind:"net"};
+  }
+  const c=res&&res.candidates&&res.candidates[0],why=c&&c.finishReason;
+  if((res&&res.promptFeedback&&res.promptFeedback.blockReason)||/SAFETY|PROHIBITED|BLOCKLIST|SPII|RECITATION/.test(why||""))throw {kind:"refusal"};
+  if(why==="MAX_TOKENS")throw {kind:"cut"};
+  try{return JSON.parse(res.text)}catch(e){throw {kind:"other",msg:"the reply wasn't valid JSON"}}
+}
+// every generation goes through here; the provider is picked in AI settings
+const provider=()=>store.get("kli.provider")==="gemini"?"gemini":"anthropic";
+const hasAIKey=()=>!!store.get(provider()==="gemini"?"kli.geminiKey":"kli.apiKey");
+function llm(args){return provider()==="gemini"?gemini(args):claude(args)}
 function errText(e){
   const k=e&&e.kind;
   return k==="key"?T.errKey:k==="rate"?T.errRate:k==="net"?T.errNet:k==="refusal"?T.errRefusal:k==="cut"?T.errCut:k==="credit"?T.errCredit:T.errOther+" "+esc(e&&e.msg||e);
@@ -334,15 +365,25 @@ const SCHEMA={
 
 // ---------- settings panel ----------
 function settingsHTML(){
-  const key=store.get("kli.apiKey"),gkey=store.get("kli.gttsKey"),model=store.get("kli.model")||MODELS[0][0];
-  return `<details class="pset" ${key?"":"open"}><summary>${T.aiSettings}${key?" · Claude ✓":""}${gkey?" · Google ✓":""}</summary>
+  const pv=provider(),key=store.get("kli.apiKey"),gem=store.get("kli.geminiKey"),gkey=store.get("kli.gttsKey");
+  const model=store.get("kli.model")||MODELS[0][0],gmodel=store.get("kli.geminiModel")||GMODELS[0][0];
+  const dots=v=>v?"••••••••••••":"";
+  return `<details class="pset" ${hasAIKey()?"":"open"}><summary>${T.aiSettings} · ${pv==="gemini"?"Gemini":"Claude"}${hasAIKey()?" ✓":""}${gkey?" · Google TTS ✓":""}</summary>
   <div class="psetb">
-   <label class="pf"><span>${T.key}</span><input id="pkey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" value="${key?"••••••••••••":""}"></label>
-   <p class="pnote">${T.keyNote}</p>
-   <label class="pf"><span>${T.gkey}</span><input id="pgkey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" value="${gkey?"••••••••••••":""}"></label>
+   <label class="pf"><span>${T.provider}</span><select id="pprov"><option value="anthropic" ${pv==="anthropic"?"selected":""}>${T.p_anthropic}</option><option value="gemini" ${pv==="gemini"?"selected":""}>${T.p_gemini}</option></select></label>
+   <div id="pp-anthropic" ${pv==="anthropic"?"":"hidden"}>
+    <label class="pf"><span>${T.key}</span><input id="pkey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" value="${dots(key)}"></label>
+    <p class="pnote">${T.keyNote}</p>
+    <label class="pf"><span>${T.model}</span><select id="pmodel">${MODELS.map(m=>`<option value="${m[0]}" ${m[0]===model?"selected":""}>${T[m[1]]}</option>`).join("")}</select></label>
+   </div>
+   <div id="pp-gemini" ${pv==="gemini"?"":"hidden"}>
+    <label class="pf"><span>${T.gemKey}</span><input id="pgemkey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" value="${dots(gem)}"></label>
+    <p class="pnote">${T.gemNote}</p>
+    <label class="pf"><span>${T.model}</span><select id="pgmodel">${GMODELS.map(m=>`<option value="${m[0]}" ${m[0]===gmodel?"selected":""}>${T[m[1]]}</option>`).join("")}</select></label>
+   </div>
+   <label class="pf"><span>${T.gkey}</span><input id="pgkey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" value="${dots(gkey)}"></label>
    <p class="pnote">${T.gkeyNote}</p>
-   <label class="pf"><span>${T.model}</span><select id="pmodel">${MODELS.map(m=>`<option value="${m[0]}" ${m[0]===model?"selected":""}>${T[m[1]]}</option>`).join("")}</select></label>
-   <div class="prow"><button class="pbtn" id="psave">${T.save}</button>${key||gkey?`<button class="pbtn ghost" id="pforget">${T.forget}</button>`:""}<span class="pmsg" id="psmsg"></span></div>
+   <div class="prow"><button class="pbtn" id="psave">${T.save}</button>${key||gem||gkey?`<button class="pbtn ghost" id="pforget">${T.forget}</button>`:""}<span class="pmsg" id="psmsg"></span></div>
   </div></details>`;
 }
 function bindSettings(){
@@ -350,13 +391,19 @@ function bindSettings(){
   save.onclick=()=>{
     const v=document.getElementById("pkey").value.trim();
     if(v&&!/^•+$/.test(v))store.set("kli.apiKey",v);
+    const gm=document.getElementById("pgemkey").value.trim();
+    if(gm&&!/^•+$/.test(gm))store.set("kli.geminiKey",gm);
+    store.set("kli.provider",document.getElementById("pprov").value);
+    store.set("kli.geminiModel",document.getElementById("pgmodel").value);
     const g=document.getElementById("pgkey").value.trim();
     if(g&&!/^•+$/.test(g)){store.set("kli.gttsKey",g);store.del("kli.gvoices")}
     store.set("kli.model",document.getElementById("pmodel").value);
     rerender();setTimeout(()=>{const m=document.getElementById("psmsg");if(m)m.textContent=T.saved},0);
   };
-  const f=document.getElementById("pforget");if(f)f.onclick=()=>{store.del("kli.apiKey");store.del("kli.gttsKey");store.del("kli.gvoices");rerender()};
+  const f=document.getElementById("pforget");if(f)f.onclick=()=>{store.del("kli.apiKey");store.del("kli.geminiKey");store.del("kli.gttsKey");store.del("kli.gvoices");rerender()};
   document.getElementById("pmodel").onchange=e=>store.set("kli.model",e.target.value);
+  document.getElementById("pgmodel").onchange=e=>store.set("kli.geminiModel",e.target.value);
+  document.getElementById("pprov").onchange=e=>{const g=e.target.value==="gemini";document.getElementById("pp-gemini").hidden=!g;document.getElementById("pp-anthropic").hidden=g};
 }
 
 // ---------- header ----------
@@ -374,7 +421,7 @@ function opt(id,label,choices,val){
 function testSetup(msg){
   const b=CTX.book,cfg=store.json("kli.testcfg",{scope:"ch",sets:["v","x"],q:"mix",count:"10"});
   const s=stats(),ids=Object.keys(s),acc=ids.length?Math.round(100*ids.reduce((a,k)=>a+s[k].c,0)/ids.reduce((a,k)=>a+s[k].s,0)):0;
-  const hasKey=!!store.get("kli.apiKey");
+  const hasKey=hasAIKey();
   main.innerHTML=head()+`<div class="ppanel">
    ${opt("tscope",T.scope,[["ch",T.sc_ch],["upto",T.sc_upto(b.from,CTX.n)],["level",T.sc_level(CTX.lv)],["missed",T.sc_missed]],cfg.scope)}
    <fieldset class="pf"><legend>${T.sets}</legend>
@@ -386,7 +433,7 @@ function testSetup(msg){
    <div class="prow"><button class="pbtn primary" id="tstart">${T.start}</button><span class="pmsg" id="tmsg">${msg||""}</span></div>
    ${ids.length?`<p class="pnote">${T.stats(ids.length,acc)} · <button class="plink" id="treset">${T.resetStats}</button></p>`:""}
   </div>`;
-  document.getElementById("tq").onchange=e=>{document.getElementById("tqnote").textContent=e.target.value==="ai"?(store.get("kli.apiKey")?T.newSentences:T.needKey):""};
+  document.getElementById("tq").onchange=e=>{document.getElementById("tqnote").textContent=e.target.value==="ai"?(hasAIKey()?T.newSentences:T.needKey):""};
   const r=document.getElementById("treset");if(r)r.onclick=()=>{if(confirm(T.resetAsk)){store.del("kli.vstats");testSetup()}};
   document.getElementById("tstart").onclick=()=>{
     const c={scope:val("tscope"),sets:[document.getElementById("tsv").checked&&"v",document.getElementById("tsx").checked&&"x"].filter(Boolean),q:val("tq"),count:val("tcount")};
@@ -428,11 +475,11 @@ async function startTest(c){
   const k=c.count==="all"?items.length:Math.min(+c.count,items.length);
   const chosen=weightedSample(items,k);
   if(c.q==="ai"){
-    if(!store.get("kli.apiKey"))return testSetup(T.needKey);
+    if(!hasAIKey())return testSetup(T.needKey);
     const btn=document.getElementById("tstart");btn.disabled=true;document.getElementById("tmsg").textContent=T.generating;
     try{
       const I=chapterInfo(CTX);
-      const out=await claude({system:sysPrompt(I),effort:"low",schema:SCHEMA.cloze,
+      const out=await llm({system:sysPrompt(I),effort:"low",schema:SCHEMA.cloze,
         user:infoText(I)+`\n\nWrite one new fill-in-the-blank sentence for each of these target words. Each sentence must make the target word the only good fit, use it in a natural form with a typical collocation, and stay on this chapter's theme where possible. Keep "word" exactly as given.\nTarget words:\n`+chosen.map(x=>`${x.w} (${strip(x.mean)})`).join("\n")});
       const by=new Map(chosen.map(x=>[x.w,x]));
       const qs=[];
@@ -612,7 +659,7 @@ const LEN={s:[350,500],m:[600,800],l:[900,1200]};
 function genSetup(){
   const cfg=store.json(`kli.cfg.${MODE}`,{});
   const opts=OPTS[MODE]().map(([id,l,ch])=>opt(id,l,ch,cfg[id]||ch[0][0])).join("");
-  const key=store.get("kli.apiKey");
+  const key=hasAIKey();
   main.innerHTML=head()+settingsHTML()+`<div class="ppanel">${opts}
    <div class="prow"><button class="pbtn primary" id="ggen" ${key?"":"disabled"}>${T.generate}</button><button class="pbtn" id="gcopy">${T.copyPrompt}</button><span class="pmsg" id="gmsg">${key?"":T.noKey}</span></div></div>
    ${libHTML(loadLib(),store.get(curKey()))}<div id="pout"></div>`;
@@ -657,7 +704,7 @@ async function generate(){
   const btn=document.getElementById("ggen"),msg=document.getElementById("gmsg");
   const r=request();btn.disabled=true;msg.textContent=T.generating;
   try{
-    const item=await claude({system:sysPrompt(r.I),user:r.user,schema:SCHEMA[MODE]});
+    const item=await llm({system:sysPrompt(r.I),user:r.user,schema:SCHEMA[MODE]});
     if(MODE==="write")item.task=r.task;
     let dropped=0;
     if(r.plan)dropped=await buildQuestions(r.I,item,MODE,r.plan);
@@ -794,7 +841,7 @@ async function repairQuestions(I,item,slots,mode){
   for(let round=0;round<2&&slots.some(s=>!s.q);round++){
     const need=slots.filter(s=>!s.q),plan=need.map(s=>s.want||"detail");
     const keep=slots.filter(s=>s.q).map(s=>s.q.question);
-    const out=await claude({system:sysPrompt(I),schema:S({questions:Q()}),
+    const out=await llm({system:sysPrompt(I),schema:S({questions:Q()}),
       user:infoText(I)+`\n\nHere is the ${mode==="read"?"reading passage":"listening script"} you wrote:\n<text>\n${text}\n</text>\n${keep.length?`\nThese questions are already set, so don't repeat them:\n${keep.join("\n")}\n`:""}\n${qRules(mode,plan).replace(/Mark the blank in the passage[^.]*\.|Don't put any blank in the passage\./,"")}`});
     const got=out.questions||[];
     need.forEach((s,i)=>{const q=got[i];if(q&&!qProblem(q,text,mode,s.want))s.q=q});
@@ -835,7 +882,7 @@ async function replaceFlagged(rec,redraw,msgEl){
 // ---- shared question block ----
 function questionsHTML(item,rec){
   const nbad=item.questions.filter(q=>q.flag).length;
-  return (nbad?`<div class="pwarn"><p>${T.legacyNote(nbad)}</p>${store.get("kli.apiKey")?`<div class="prow"><button class="pbtn" id="qfix">${T.replaceBad}</button><span class="pmsg" id="qfixmsg"></span></div>`:`<p class="pnote">${T.needKey}</p>`}</div>`:"")+
+  return (nbad?`<div class="pwarn"><p>${T.legacyNote(nbad)}</p>${hasAIKey()?`<div class="prow"><button class="pbtn" id="qfix">${T.replaceBad}</button><span class="pmsg" id="qfixmsg"></span></div>`:`<p class="pnote">${T.needKey}</p>`}</div>`:"")+
    (rec.dropped?`<p class="pnote">${T.droppedNote(rec.dropped)}</p>`:"")+
    `<ol class="pqlist">${item.questions.map((q,i)=>`<li>${q.type&&T.qt[q.type]?`<span class="tag">${T.qt[q.type]}</span>`:""}${q.flag?` <span class="pflag">⚠ ${T.flagged} ${T.qp[q.flag]||q.flag}</span>`:""}<p lang="ko">${esc(q.question)}</p><div class="opts">${q.options.map((o,j)=>{
     let cls="opt";if(rec.sel[i]===j)cls+=" sel";if(rec.checked){if(j===q.answer)cls+=" right";else if(rec.sel[i]===j)cls+=" bad"}
@@ -1019,7 +1066,7 @@ function writeView(out,rec){
     const I=chapterInfo(CTX),max={essay:50,chart:30,fill:10}[it.task];
     const rubric={essay:"TOPIK Q54 rubric out of 50: content and task completion 12, organization 12, language use 26.",chart:"TOPIK Q53 rubric out of 30: content and task completion 7, organization 7, language use 16.",fill:"Out of 10: 5 per blank, judged on fitting the context and natural, correct written Korean."}[it.task];
     try{
-      const fb=await claude({system:sysPrompt(I),schema:SCHEMA.feedback,
+      const fb=await llm({system:sysPrompt(I),schema:SCHEMA.feedback,
         user:infoText(I)+`\n\nThe learner answered this writing task.\nTask: ${it.instructions}\n${it.prompt}\n${(it.points||[]).join("\n")}\n${it.data&&it.data.groups&&it.data.groups.length?"Data: "+JSON.stringify(it.data):""}\n\nLearner's answer:\n<answer>\n${ans}\n</answer>\n\nGrade it with the ${rubric} Set max_score to ${max}. List every error with a correction, paying close attention to particles, word choice and collocations, which advanced learners get wrong most. TOPIK writing expects written style (-다 체); flag spoken endings as register errors. Note which chapter words and grammar were used well.`});
       rec.fb=fb;save(rec);out.querySelector("#wout").innerHTML=fbHTML(fb);msg.textContent="";
     }catch(e){msg.innerHTML=errText(e)}
@@ -1047,5 +1094,5 @@ function render(mode,ctx){
   else genSetup();
 }
 // The Anthropic SDK is bundled in vendor/ and only loaded the first time something is generated
-window.PRACTICE={render,label:(lang,m)=>(P[lang]||P.en).modes[m],loadSdk:()=>import("./vendor/anthropic-sdk.js")};
+window.PRACTICE={render,label:(lang,m)=>(P[lang]||P.en).modes[m],loadSdk:()=>import("./vendor/anthropic-sdk.js"),loadGeminiSdk:()=>import("./vendor/gemini-sdk.js")};
 })();
