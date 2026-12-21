@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="4급 and 5급 Korean grammar and vocabulary study guide in English, Japanese, Chinese and Turkish.">
+<meta name="description" content="4급 and 5급 Korean grammar and vocabulary study guide in English, Japanese, Chinese and Turkish, with vocab tests and reading, listening and writing practice.">
 <title>4·5급 Study Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +110,89 @@ html:lang(ja) .en,html:lang(ja) .core,html:lang(ja) .rules,html:lang(ja) .vnote,
 html:lang(zh-CN) .en,html:lang(zh-CN) .core,html:lang(zh-CN) .rules,html:lang(zh-CN) .vnote,html:lang(zh-CN) .forms td:first-child{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","IBM Plex Sans KR",sans-serif}
 .lang{font:inherit;font-size:.85rem;font-weight:500;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .lang:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* mode tabs */
+.modes{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 -2px}
+.modes::-webkit-scrollbar{display:none}
+.mode{flex:0 0 auto;font:inherit;font-size:.85rem;font-weight:600;padding:6px 10px 8px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
+.mode[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.mode:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+body.practice .guide-only{display:none}
+body.practice.quiz .en{filter:none;cursor:auto}
+
+/* practice */
+.ppanel,.pcard,.pset{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.ppanel{display:flex;flex-direction:column;gap:12px}
+.pset{padding:0}
+.pset summary{cursor:pointer;padding:12px 18px;font-weight:600;font-size:.9rem}
+.psetb{padding:0 18px 16px;display:flex;flex-direction:column;gap:12px}
+.pf{display:flex;flex-direction:column;gap:4px;border:0;margin:0;padding:0;font-size:.85rem;color:var(--muted)}
+.pf.inline{flex-direction:row;align-items:center;gap:6px}
+.pf legend{padding:0;margin-bottom:4px}
+.pf select,.pf input,.ptype input,#wt{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+.pf select:focus-visible,.pf input:focus-visible,.ptype input:focus-visible,#wt:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pck{display:inline-flex;align-items:center;gap:6px;margin-right:14px;color:var(--ink);font-size:.9rem}
+.prow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.prow.end{justify-content:flex-end}
+.pbtn{font:inherit;font-size:.9rem;font-weight:600;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.pbtn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.pbtn.ghost{background:transparent}
+.pbtn:disabled{opacity:.5;cursor:default}
+.pbtn:focus-visible,.opt:focus-visible,.plink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.plink{font:inherit;font-size:inherit;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline}
+.pmsg{font-size:.85rem;color:var(--muted)}
+.pnote{font-size:.82rem;color:var(--muted);margin:0}
+.perr{color:#B3261E;font-size:.9rem}
+.pprog{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:14px}
+.pbar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent)}
+.pbar.big{height:10px;margin:8px 0 16px}
+.pql{font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.pqm{font-size:1.15rem;font-weight:500;margin-bottom:14px}
+.pqw{font-family:var(--display);font-size:2rem;margin-bottom:14px}
+.pqs{font-size:1.15rem;line-height:1.8;margin-bottom:14px}
+.blank{display:inline-block;min-width:4em;border-bottom:2px solid var(--accent);color:var(--accent);text-align:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.opt{font:inherit;font-size:.98rem;text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:baseline}
+.opt .k{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:#2E7D32;background:color-mix(in srgb,#2E7D32 14%,var(--surface))}
+.opt.bad{border-color:#B3261E;background:color-mix(in srgb,#B3261E 12%,var(--surface))}
+.opt:disabled{cursor:default}
+.ptype{display:flex;gap:8px;flex-wrap:wrap}
+.ptype input{flex:1 1 200px;font-size:1.1rem}
+.pfb{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.pverdict{font-weight:600}
+.pverdict.ok{color:#2E7D32}
+.pverdict.no{color:#B3261E}
+.pscore{font-family:var(--display);font-size:1.4rem;margin:8px 0}
+.ptitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ptitle h3{font-family:var(--display);font-size:1.3rem;margin:0}
+.passage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;line-height:1.9;font-size:1.02rem}
+.passage p{margin:0 0 .9em}
+.passage.nohl mark{background:none;color:inherit;padding:0}
+.pgloss{margin:10px 0;font-size:.92rem}
+.pgloss summary{cursor:pointer;color:var(--accent);font-weight:500}
+.pgloss ul{margin:8px 0;padding-left:1.2em}
+.pqlist{padding-left:1.4em;display:flex;flex-direction:column;gap:18px;margin:18px 0}
+.pqlist p{margin:0 0 8px;font-weight:500}
+.pexp{margin-top:8px;font-size:.88rem;color:var(--muted);border-left:2px solid var(--accent);padding-left:10px}
+.pscript{display:flex;flex-direction:column;gap:6px;margin-top:8px;line-height:1.8}
+.pline b{margin-right:4px}
+.pline .plink{text-decoration:none;margin-right:4px}
+.pinst{font-weight:600;margin:0 0 8px}
+.pprompt p{margin:0 0 .6em}
+.ppoints{margin:0 0 10px}
+.pchart{margin:10px 0;display:flex;flex-direction:column;gap:6px}
+.pchart figcaption{font-weight:600;margin-bottom:4px}
+.pbarrow{display:grid;grid-template-columns:minmax(4em,9em) 1fr auto;gap:8px;align-items:center;font-size:.9rem}
+.pbarrow .pbar{height:14px}
+.pchart ul{margin:6px 0 0;font-size:.9rem}
+#wt{width:100%;line-height:1.8;resize:vertical}
+#wtv.over{color:#B3261E}
+.pcorr{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.pcorr del{color:#B3261E}
+.pcorr ins{color:#2E7D32;text-decoration:none;font-weight:500}
 </style>
 
 </head>
@@ -120,15 +203,17 @@ html:lang(zh-CN) .en,html:lang(zh-CN) .core,html:lang(zh-CN) .rules,html:lang(zh
     <div class="tools">
       <div class="search"><input id="q" type="search" placeholder="Search all chapters: 도록, 저렴하다, fluent…" aria-label="Search all chapters"></div>
       <select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="tr">Türkçe</option></select>
-      <button class="toggle" id="quiz" aria-pressed="false">Hide English</button>
-      <button class="toggle" id="expand">Collapse grammar</button>
+      <button class="toggle guide-only" id="quiz" aria-pressed="false">Hide English</button>
+      <button class="toggle guide-only" id="expand">Collapse grammar</button>
     </div>
+    <nav class="modes" id="modes" aria-label="Mode"></nav>
     <div class="navrow"><div class="books" id="books" role="group" aria-label="Book"></div><nav class="chips" id="chips" role="tablist" aria-label="Chapters"></nav></div>
   </div>
 </header>
 <main class="wrap" id="main"></main>
 <script src="guide-en.js"></script>
 <script src="guide5-en.js"></script>
+<script src="practice.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

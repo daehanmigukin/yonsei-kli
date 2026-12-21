@@ -1,0 +1,761 @@
+/* Practice modes: vocab test (works offline from the guide data) and
+   reading / listening / writing sets generated fresh by Claude for each chapter.
+   app.js calls PRACTICE.render(mode, ctx) when a practice tab is open. */
+(function(){
+"use strict";
+
+// ---------- UI strings ----------
+const P={
+en:{
+ modes:{guide:"Study guide",test:"Vocab test",read:"Reading",listen:"Listening",write:"Writing"},
+ scope:"Words from",sc_ch:"This chapter",sc_upto:(a,b)=>`Chapters ${a}–${b}`,sc_level:l=>`All of ${l}급`,sc_missed:"Words I keep missing",
+ sets:"Word lists",set_v:"Dialogue vocab",set_x:"Extended vocab",
+ qtype:"Question type",q_mix:"Mixed",q_m2w:"Meaning → word",q_w2m:"Word → meaning",q_cloze:"Fill the blank (textbook sentences)",q_type:"Type the word",q_ai:"Fill the blank (new sentences by Claude)",
+ count:"Questions",all:"All",quit:"End test",start:"Start test",next:"Next",finish:"See results",check:"Check",
+ correct:"Correct",wrong:"Not quite",answerWas:"Answer",typeHere:"Type the Korean word",hint:"Hint",iWasRight:"I was right, count it",
+ result:(r,n)=>`${r} / ${n} correct`,missed:"Words to review",retryMissed:"Retry missed words",again:"New test",perfect:"No misses. 완벽!",
+ noMissed:"No missed words yet. Take a test first.",tooFew:"Not enough words with these settings.",
+ stats:(s,a)=>`${s} words tested so far · ${a}% correct`,resetStats:"Reset my history",resetAsk:"Reset your vocab test history on this device?",
+ m2wQ:"Which word means this?",w2mQ:"What does this mean?",clozeQ:"Which word fits the blank?",typeQ:"Write the Korean word",
+ aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
+ m_opus:"Claude Opus 5.5 (best Korean)",m_sonnet:"Claude Sonnet 5.5 (cheaper)",m_haiku:"Claude Haiku 5.5 (cheapest, fastest)",
+ noKey:"Add an API key in AI settings to generate sets here. Without one, copy the prompt and paste it into a Claude chat.",
+ generate:"Generate new set",generating:"Making a new set… this can take up to a minute.",copyPrompt:"Copy prompt for Claude chat",copied:"Copied. Paste it into a new Claude chat.",
+ genre:"Text type",length:"Length",len_s:"Short",len_m:"Medium",len_l:"Long",any:"Surprise me",
+ g_expo:"Explanatory text",g_news:"News article",g_column:"Opinion column",g_essay:"Personal essay",g_interview:"Interview",
+ kind:"Type",l_dialogue:"Conversation",l_news:"News report",l_lecture:"Lecture",l_interview:"Interview",
+ task:"Task",w_essay:"Essay (TOPIK Q54)",w_chart:"Describe data (TOPIK Q53)",w_fill:"Fill in sentences (TOPIK Q51–52)",
+ checkAnswers:"Check answers",score:(r,n)=>`${r} / ${n} correct`,showTr:"Show translation",hideTr:"Hide translation",highlights:"Highlight chapter words",glossary:"Other words in the text",
+ play:"▶ Play",stop:"■ Stop",speed:"Speed",script:"Show script",hideScript:"Hide script",plays:n=>`Played ${n}×`,
+ noVoice:"This browser has no Korean text-to-speech voice, so the audio can't play here. You can still read the script.",
+ yourAnswer:"Your answer",chars:(a,b)=>`${a}자 with spaces · ${b}자 without`,target:(a,b)=>`Aim for ${a}–${b}자`,minutes:m=>`about ${m} min`,timer:"Start timer",timerStop:"Stop timer",
+ feedback:"Get feedback",feedbackLoading:"Reading your answer…",tips:"Tips",
+ fbScore:"Estimated score",corrections:"Corrections",strengths:"What worked",improve:"To work on",corrected:"Your answer, corrected",modelAns:"Model answer",targetsUsed:"Chapter words and grammar you used",
+ cat:{particle:"Particle",grammar:"Grammar",vocabulary:"Word choice",collocation:"Collocation",spelling:"Spelling",spacing:"Spacing",register:"Written style",structure:"Structure",content:"Content"},
+ errKey:"The API key was rejected. Check it in AI settings.",errRate:"Too many requests right now. Wait a moment and try again.",errNet:"Couldn't reach the Claude API. Check your connection.",errRefusal:"Claude declined this request. Try generating again.",errCut:"The answer got cut off. Try again.",errOther:"Something went wrong:",errCredit:"The API account has no credit left.",
+ emptyHint:"Press Generate for a fresh set built from this chapter's theme, words and grammar.",newSentences:"New sentences each time, from Claude.",needKey:"This needs an API key (AI settings, in the Reading tab).",
+ vocab:"Chapter words",grammar:"Chapter grammar"
+},
+ja:{
+ modes:{guide:"学習ガイド",test:"単語テスト",read:"読解",listen:"聞き取り",write:"作文"},
+ scope:"出題範囲",sc_ch:"この課",sc_upto:(a,b)=>`第${a}〜${b}課`,sc_level:l=>`${l}級すべて`,sc_missed:"よく間違える単語",
+ sets:"単語リスト",set_v:"会話語彙",set_x:"拡張語彙",
+ qtype:"問題形式",q_mix:"ミックス",q_m2w:"意味 → 単語",q_w2m:"単語 → 意味",q_cloze:"空欄補充（教科書の例文）",q_type:"単語を書く",q_ai:"空欄補充（Claudeの新しい例文）",
+ count:"問題数",all:"全部",quit:"テストをやめる",start:"テスト開始",next:"次へ",finish:"結果を見る",check:"答え合わせ",
+ correct:"正解",wrong:"惜しい",answerWas:"正解",typeHere:"韓国語で入力",hint:"ヒント",iWasRight:"合っていた（正解にする）",
+ result:(r,n)=>`${n}問中${r}問正解`,missed:"復習する単語",retryMissed:"間違えた単語をもう一度",again:"新しいテスト",perfect:"全問正解。완벽!",
+ noMissed:"間違えた単語はまだありません。先にテストを受けてください。",tooFew:"この設定では単語が足りません。",
+ stats:(s,a)=>`これまで${s}語をテスト · 正答率${a}%`,resetStats:"履歴をリセット",resetAsk:"この端末の単語テスト履歴をリセットしますか？",
+ m2wQ:"この意味の単語は？",w2mQ:"この単語の意味は？",clozeQ:"空欄に入る単語は？",typeQ:"韓国語の単語を書いてください",
+ aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
+ m_opus:"Claude Opus 5.5（韓国語が最も自然）",m_sonnet:"Claude Sonnet 5.5（安い）",m_haiku:"Claude Haiku 5.5（最も安く速い）",
+ noKey:"ここで生成するにはAI設定でAPIキーを入れてください。キーがない場合は、プロンプトをコピーしてClaudeのチャットに貼り付けてください。",
+ generate:"新しく作る",generating:"作成中…最大1分ほどかかります。",copyPrompt:"Claudeチャット用プロンプトをコピー",copied:"コピーしました。新しいClaudeチャットに貼り付けてください。",
+ genre:"文章の種類",length:"長さ",len_s:"短い",len_m:"普通",len_l:"長い",any:"おまかせ",
+ g_expo:"説明文",g_news:"新聞記事",g_column:"コラム",g_essay:"随筆",g_interview:"インタビュー",
+ kind:"種類",l_dialogue:"会話",l_news:"ニュース",l_lecture:"講義",l_interview:"インタビュー",
+ task:"課題",w_essay:"作文（TOPIK 54番）",w_chart:"資料の説明（TOPIK 53番）",w_fill:"文の完成（TOPIK 51・52番）",
+ checkAnswers:"答え合わせ",score:(r,n)=>`${n}問中${r}問正解`,showTr:"訳を表示",hideTr:"訳を隠す",highlights:"この課の単語を強調",glossary:"本文のその他の単語",
+ play:"▶ 再生",stop:"■ 停止",speed:"速さ",script:"スクリプトを表示",hideScript:"スクリプトを隠す",plays:n=>`${n}回再生`,
+ noVoice:"このブラウザには韓国語の音声合成がないため、ここでは再生できません。スクリプトは読めます。",
+ yourAnswer:"あなたの答え",chars:(a,b)=>`空白込み${a}字 · 空白なし${b}字`,target:(a,b)=>`目安：${a}〜${b}字`,minutes:m=>`約${m}分`,timer:"タイマー開始",timerStop:"タイマー停止",
+ feedback:"添削してもらう",feedbackLoading:"答えを読んでいます…",tips:"ヒント",
+ fbScore:"推定点数",corrections:"添削",strengths:"よかった点",improve:"改善点",corrected:"添削後の文章",modelAns:"模範解答",targetsUsed:"使えたこの課の単語・文法",
+ cat:{particle:"助詞",grammar:"文法",vocabulary:"語彙の選択",collocation:"コロケーション",spelling:"綴り",spacing:"分かち書き",register:"書き言葉",structure:"構成",content:"内容"},
+ errKey:"APIキーが拒否されました。AI設定を確認してください。",errRate:"リクエストが多すぎます。少し待ってからもう一度試してください。",errNet:"Claude APIに接続できませんでした。接続を確認してください。",errRefusal:"Claudeがこのリクエストを断りました。もう一度生成してください。",errCut:"回答が途中で切れました。もう一度試してください。",errOther:"エラーが発生しました：",errCredit:"APIアカウントのクレジットが残っていません。",
+ emptyHint:"「新しく作る」を押すと、この課のテーマ・単語・文法で新しい問題を作ります。",newSentences:"毎回Claudeが新しい例文を作ります。",needKey:"APIキーが必要です（読解タブのAI設定）。",
+ vocab:"この課の単語",grammar:"この課の文法"
+},
+zh:{
+ modes:{guide:"学习指南",test:"单词测试",read:"阅读",listen:"听力",write:"写作"},
+ scope:"出题范围",sc_ch:"本课",sc_upto:(a,b)=>`第${a}–${b}课`,sc_level:l=>`${l}级全部`,sc_missed:"常错的单词",
+ sets:"单词表",set_v:"会话词汇",set_x:"扩展词汇",
+ qtype:"题型",q_mix:"混合",q_m2w:"词义 → 单词",q_w2m:"单词 → 词义",q_cloze:"填空（课本例句）",q_type:"写出单词",q_ai:"填空（Claude 新例句）",
+ count:"题数",all:"全部",quit:"结束测试",start:"开始测试",next:"下一题",finish:"查看结果",check:"检查",
+ correct:"正确",wrong:"不太对",answerWas:"答案",typeHere:"输入韩语单词",hint:"提示",iWasRight:"我答对了，算正确",
+ result:(r,n)=>`${n}题中答对${r}题`,missed:"需要复习的单词",retryMissed:"重做错题",again:"新测试",perfect:"全部答对。완벽!",
+ noMissed:"还没有错题。请先做一次测试。",tooFew:"按当前设置单词不够。",
+ stats:(s,a)=>`已测试${s}个单词 · 正确率${a}%`,resetStats:"重置记录",resetAsk:"要重置本设备上的单词测试记录吗？",
+ m2wQ:"哪个单词是这个意思？",w2mQ:"这个单词是什么意思？",clozeQ:"哪个单词适合填入空格？",typeQ:"写出韩语单词",
+ aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
+ m_opus:"Claude Opus 5.5（韩语最好）",m_sonnet:"Claude Sonnet 5.5（更便宜）",m_haiku:"Claude Haiku 5.5（最便宜、最快）",
+ noKey:"在 AI 设置里填入 API 密钥即可在这里生成。没有密钥的话，可以复制提示词粘贴到 Claude 聊天里。",
+ generate:"生成新题",generating:"正在生成…最多需要一分钟左右。",copyPrompt:"复制给 Claude 聊天的提示词",copied:"已复制。请粘贴到新的 Claude 聊天中。",
+ genre:"文章类型",length:"长度",len_s:"短",len_m:"中",len_l:"长",any:"随机",
+ g_expo:"说明文",g_news:"新闻报道",g_column:"评论",g_essay:"随笔",g_interview:"采访",
+ kind:"类型",l_dialogue:"对话",l_news:"新闻",l_lecture:"讲座",l_interview:"采访",
+ task:"题目",w_essay:"作文（TOPIK 第54题）",w_chart:"图表说明（TOPIK 第53题）",w_fill:"句子填空（TOPIK 第51–52题）",
+ checkAnswers:"核对答案",score:(r,n)=>`${n}题中答对${r}题`,showTr:"显示译文",hideTr:"隐藏译文",highlights:"标出本课单词",glossary:"文中的其他单词",
+ play:"▶ 播放",stop:"■ 停止",speed:"语速",script:"显示原文",hideScript:"隐藏原文",plays:n=>`已播放${n}次`,
+ noVoice:"这个浏览器没有韩语语音合成，所以这里无法播放。原文仍然可以看。",
+ yourAnswer:"你的答案",chars:(a,b)=>`含空格${a}字 · 不含空格${b}字`,target:(a,b)=>`目标：${a}–${b}字`,minutes:m=>`约${m}分钟`,timer:"开始计时",timerStop:"停止计时",
+ feedback:"获取批改",feedbackLoading:"正在阅读你的答案…",tips:"提示",
+ fbScore:"估计分数",corrections:"修改",strengths:"写得好的地方",improve:"需要改进",corrected:"修改后的答案",modelAns:"范文",targetsUsed:"用到的本课单词和语法",
+ cat:{particle:"助词",grammar:"语法",vocabulary:"用词",collocation:"搭配",spelling:"拼写",spacing:"空格",register:"书面语",structure:"结构",content:"内容"},
+ errKey:"API 密钥被拒绝。请在 AI 设置里检查。",errRate:"请求太多。请稍等后再试。",errNet:"无法连接 Claude API。请检查网络。",errRefusal:"Claude 拒绝了这个请求。请重新生成。",errCut:"回答被截断了。请再试一次。",errOther:"出错了：",errCredit:"API 账户余额不足。",
+ emptyHint:"点击“生成新题”，根据本课主题、单词和语法生成新的练习。",newSentences:"每次由 Claude 生成新例句。",needKey:"需要 API 密钥（在阅读页的 AI 设置里）。",
+ vocab:"本课单词",grammar:"本课语法"
+},
+tr:{
+ modes:{guide:"Çalışma rehberi",test:"Kelime testi",read:"Okuma",listen:"Dinleme",write:"Yazma"},
+ scope:"Kelimeler",sc_ch:"Bu bölüm",sc_upto:(a,b)=>`${a}–${b}. bölümler`,sc_level:l=>`Tüm ${l}급`,sc_missed:"Sık yanlış yaptığım kelimeler",
+ sets:"Kelime listeleri",set_v:"Diyalog kelimeleri",set_x:"Ek kelimeler",
+ qtype:"Soru tipi",q_mix:"Karışık",q_m2w:"Anlam → kelime",q_w2m:"Kelime → anlam",q_cloze:"Boşluk doldurma (ders kitabı cümleleri)",q_type:"Kelimeyi yaz",q_ai:"Boşluk doldurma (Claude'un yeni cümleleri)",
+ count:"Soru sayısı",all:"Hepsi",quit:"Testi bitir",start:"Teste başla",next:"Sonraki",finish:"Sonuçları gör",check:"Kontrol et",
+ correct:"Doğru",wrong:"Tam değil",answerWas:"Cevap",typeHere:"Korece kelimeyi yaz",hint:"İpucu",iWasRight:"Doğruydu, say",
+ result:(r,n)=>`${n} soruda ${r} doğru`,missed:"Tekrar edilecek kelimeler",retryMissed:"Yanlışları tekrar çöz",again:"Yeni test",perfect:"Hiç yanlış yok. 완벽!",
+ noMissed:"Henüz yanlış kelime yok. Önce bir test çöz.",tooFew:"Bu ayarlarla yeterli kelime yok.",
+ stats:(s,a)=>`Şimdiye kadar ${s} kelime · %${a} doğru`,resetStats:"Geçmişimi sıfırla",resetAsk:"Bu cihazdaki kelime testi geçmişin sıfırlansın mı?",
+ m2wQ:"Bu anlama gelen kelime hangisi?",w2mQ:"Bu kelime ne demek?",clozeQ:"Boşluğa hangi kelime gelir?",typeQ:"Korece kelimeyi yaz",
+ aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
+ m_opus:"Claude Opus 5.5 (en iyi Korece)",m_sonnet:"Claude Sonnet 5.5 (daha ucuz)",m_haiku:"Claude Haiku 5.5 (en ucuz, en hızlı)",
+ noKey:"Burada üretmek için AI ayarlarına bir API anahtarı ekle. Anahtar yoksa istemi kopyalayıp bir Claude sohbetine yapıştırabilirsin.",
+ generate:"Yeni set üret",generating:"Yeni set hazırlanıyor… bir dakikaya kadar sürebilir.",copyPrompt:"Claude sohbeti için istemi kopyala",copied:"Kopyalandı. Yeni bir Claude sohbetine yapıştır.",
+ genre:"Metin türü",length:"Uzunluk",len_s:"Kısa",len_m:"Orta",len_l:"Uzun",any:"Rastgele",
+ g_expo:"Bilgilendirici metin",g_news:"Haber",g_column:"Köşe yazısı",g_essay:"Deneme",g_interview:"Röportaj",
+ kind:"Tür",l_dialogue:"Konuşma",l_news:"Haber bülteni",l_lecture:"Ders",l_interview:"Röportaj",
+ task:"Görev",w_essay:"Kompozisyon (TOPIK 54. soru)",w_chart:"Veri açıklama (TOPIK 53. soru)",w_fill:"Cümle tamamlama (TOPIK 51–52. sorular)",
+ checkAnswers:"Cevapları kontrol et",score:(r,n)=>`${n} soruda ${r} doğru`,showTr:"Çeviriyi göster",hideTr:"Çeviriyi gizle",highlights:"Bölüm kelimelerini işaretle",glossary:"Metindeki diğer kelimeler",
+ play:"▶ Oynat",stop:"■ Durdur",speed:"Hız",script:"Metni göster",hideScript:"Metni gizle",plays:n=>`${n} kez dinlendi`,
+ noVoice:"Bu tarayıcıda Korece seslendirme sesi yok, bu yüzden ses burada çalmıyor. Metni yine de okuyabilirsin.",
+ yourAnswer:"Cevabın",chars:(a,b)=>`boşluklu ${a}자 · boşluksuz ${b}자`,target:(a,b)=>`Hedef: ${a}–${b}자`,minutes:m=>`yaklaşık ${m} dk`,timer:"Zamanlayıcıyı başlat",timerStop:"Zamanlayıcıyı durdur",
+ feedback:"Geri bildirim al",feedbackLoading:"Cevabın okunuyor…",tips:"İpuçları",
+ fbScore:"Tahmini puan",corrections:"Düzeltmeler",strengths:"İyi olanlar",improve:"Geliştirilecekler",corrected:"Düzeltilmiş cevabın",modelAns:"Örnek cevap",targetsUsed:"Kullandığın bölüm kelimeleri ve dilbilgisi",
+ cat:{particle:"Ek (조사)",grammar:"Dilbilgisi",vocabulary:"Kelime seçimi",collocation:"Eşdizim",spelling:"Yazım",spacing:"Boşluk",register:"Yazı dili",structure:"Yapı",content:"İçerik"},
+ errKey:"API anahtarı reddedildi. AI ayarlarından kontrol et.",errRate:"Şu an çok fazla istek var. Biraz bekleyip tekrar dene.",errNet:"Claude API'ye ulaşılamadı. Bağlantını kontrol et.",errRefusal:"Claude bu isteği reddetti. Tekrar üretmeyi dene.",errCut:"Cevap yarıda kesildi. Tekrar dene.",errOther:"Bir sorun oluştu:",errCredit:"API hesabında kredi kalmamış.",
+ emptyHint:"Bu bölümün konusu, kelimeleri ve dilbilgisiyle yeni bir set için Üret'e bas.",newSentences:"Her seferinde Claude yeni cümleler yazar.",needKey:"Bunun için API anahtarı gerekir (Okuma sekmesindeki AI ayarları).",
+ vocab:"Bölüm kelimeleri",grammar:"Bölüm dilbilgisi"
+}
+};
+const LANGNAME={en:"English",ja:"Japanese",zh:"Simplified Chinese",tr:"Turkish"};
+const MODELS=[["claude-opus-5-5","m_opus"],["claude-sonnet-5-5","m_sonnet"],["claude-haiku-5-5","m_haiku"]];
+
+// ---------- helpers ----------
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}},
+ json:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},put:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,"");
+// guide data is trusted HTML; AI output is escaped first, then **x** becomes <mark>
+const hlAI=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>");
+const paras=s=>String(s||"").split(/\n\s*\n|\n/).filter(x=>x.trim()).map(p=>`<p>${hlAI(p)}</p>`).join("");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const norm=s=>String(s).replace(/<[^>]+>/g,"").replace(/[\s.,!?·~'"“”‘’\-]/g,"").toLowerCase();
+const isPred=w=>/다$/.test(w.replace(/\(.*?\)/g,"").trim());
+
+let T=P.en,L="en",CTX=null,MODE="test",main=null;
+const st={}; // per-render state
+
+// ---------- word pool ----------
+function wordsOf(ctx,lv,from,to,sets){
+  const out=[];
+  (ctx.data[lv]||[]).forEach(c=>{if(c.n<from||c.n>to)return;c.units.forEach(u=>{
+    sets.forEach(k=>(u[k]||[]).forEach(r=>{
+      const m=r[3].match(/\*\*(.+?)\*\*/);
+      out.push({id:`${lv}-${c.n}-${r[0]}`,lv,n:c.n,u:u.n,ut:u.t,set:k,w:r[0],mean:r[1],note:r[2],ex:r[3],exT:r[4],surf:m?m[1]:null,pred:isPred(r[0])});
+    }));
+  })});
+  // drop duplicates (same word twice in a chapter)
+  const seen=new Set();return out.filter(x=>seen.has(x.id)?false:(seen.add(x.id),true));
+}
+const stats=()=>store.json("kli.vstats",{});
+function record(item,ok){
+  const s=stats(),r=s[item.id]||{s:0,c:0};
+  r.s++;if(ok)r.c++;r.l=ok?1:0;r.t=Date.now();s[item.id]=r;store.put("kli.vstats",s);
+}
+function weight(item,s){
+  const r=s[item.id];if(!r)return 3;
+  return 1+3*(1-r.c/r.s)+(r.l===0?2:0);
+}
+function weightedSample(items,k){
+  const s=stats(),pool=items.map(x=>({x,w:weight(x,s)})),out=[];
+  while(out.length<k&&pool.length){
+    let tot=pool.reduce((a,b)=>a+b.w,0),r=Math.random()*tot,i=0;
+    for(;i<pool.length-1;i++){r-=pool[i].w;if(r<=0)break}
+    out.push(pool.splice(i,1)[0].x);
+  }
+  return out;
+}
+function isMissed(r){return r&&(r.l===0||(r.s>=2&&r.c/r.s<0.7))}
+
+// ---------- Claude ----------
+let sdk=null;
+async function claude({system,user,schema,effort}){
+  const key=store.get("kli.apiKey");
+  if(!key)throw {kind:"key"};
+  if(!sdk)sdk=await PRACTICE.loadSdk();
+  const {Anthropic,betaJSONSchemaOutputFormat}=sdk;
+  const client=new Anthropic({apiKey:key,dangerouslyAllowBrowser:true});
+  const model=store.get("kli.model")||MODELS[0][0];
+  let msg;
+  try{
+    msg=await client.beta.messages.parse({
+      model,max_tokens:16000,
+      // if the model declines for policy reasons, the API retries on its default fallback model
+      betas:["server-side-fallback-2026-07-01"],fallbacks:"default",
+      system,messages:[{role:"user",content:user}],
+      output_config:{effort:effort||"medium",format:betaJSONSchemaOutputFormat(schema)}
+    });
+  }catch(e){
+    if(e instanceof Anthropic.AuthenticationError||e instanceof Anthropic.PermissionDeniedError)throw {kind:"key"};
+    if(e instanceof Anthropic.RateLimitError)throw {kind:"rate"};
+    if(e instanceof Anthropic.APIConnectionError)throw {kind:"net"};
+    if(e instanceof Anthropic.BadRequestError&&/credit/i.test(e.message||""))throw {kind:"credit"};
+    throw {kind:"other",msg:e&&e.message||String(e)};
+  }
+  if(msg.stop_reason==="refusal")throw {kind:"refusal"};
+  if(msg.stop_reason==="max_tokens")throw {kind:"cut"};
+  if(!msg.parsed_output)throw {kind:"other",msg:"empty response"};
+  return msg.parsed_output;
+}
+function errText(e){
+  const k=e&&e.kind;
+  return k==="key"?T.errKey:k==="rate"?T.errRate:k==="net"?T.errNet:k==="refusal"?T.errRefusal:k==="cut"?T.errCut:k==="credit"?T.errCredit:T.errOther+" "+esc(e&&e.msg||e);
+}
+
+// ---------- chapter context for prompts ----------
+function chapterInfo(ctx){
+  const c=ctx.chapter,b=ctx.book;
+  const units=c.units.map(u=>({
+    title:u.t,
+    grammar:u.g.map(g=>`${strip(g.f)} (${strip(g.en)})`),
+    vocab:[...u.v,...u.x].map(r=>`${r[0]} = ${strip(r[1])}`)
+  }));
+  return {lv:ctx.lv,book:b.id,n:c.n,title:c.t,en:strip(c.en),units};
+}
+function infoText(I){
+  return `Textbook: 새 연세한국어 어휘와 문법 ${I.book} (Yonsei Korean Language Institute, level ${I.lv}급)
+Chapter ${I.n}: ${I.title} (${I.en})
+`+I.units.map((u,i)=>`Unit ${I.n}-${i+1}: ${u.title}
+  Grammar: ${u.grammar.join("; ")}
+  Vocabulary: ${u.vocab.join(", ")}`).join("\n");
+}
+function sysPrompt(I){
+  return `You write Korean study material for adult learners at Yonsei Korean Language Institute, level ${I.lv}급, who are also preparing for TOPIK II.
+All Korean must be natural, accurate and at TOPIK ${I.lv}급 difficulty: real written or spoken Korean that a native speaker would produce, not textbook-stiff sentences.
+Build every set on the chapter's theme. Use the chapter's grammar points with the meaning the textbook teaches (shown in parentheses), and work in as many of the chapter's vocabulary words as fit naturally, with their usual collocations.
+Write every explanation, translation, tip and gloss in ${LANGNAME[L]}. Keep Korean examples in Korean.
+Each request asks for a fresh set: pick a new angle, situation or sub-topic so repeated sets on the same chapter don't feel the same.`;
+}
+const histKey=()=>`kli.hist.${MODE}.${CTX.lv}-${CTX.n}`;
+function avoidLine(){
+  const h=store.json(histKey(),[]);
+  return h.length?`\nEarlier sets for this chapter used these titles, so choose a different angle: ${h.join(" / ")}`:"";
+}
+function remember(title){
+  const h=store.json(histKey(),[]);h.unshift(title);store.put(histKey(),h.slice(0,10));
+}
+
+// ---------- schemas ----------
+const S=(props,req)=>({type:"object",properties:props,required:req||Object.keys(props),additionalProperties:false});
+const str=d=>d?{type:"string",description:d}:{type:"string"};
+const arr=(items,d)=>d?{type:"array",items,description:d}:{type:"array",items};
+const Q=()=>arr(S({
+  question:str("The question, in Korean, TOPIK II style"),
+  options:arr(str(),"Exactly 4 answer choices in Korean"),
+  answer:{type:"integer",description:"0-based index of the correct choice"},
+  explanation:str("Why the answer is right and the others are wrong, in the learner's language")
+}),"5 multiple-choice questions mixing main idea, details and inference");
+const GLOSS=arr(S({word:str("Korean word"),meaning:str("Meaning in the learner's language")}),"Words in the text that are above this level or not in the chapter list, up to 8");
+const SCHEMA={
+ read:S({title:str("Korean title"),genre:str("Text type, in Korean"),
+   passage:str("The Korean text. Separate paragraphs with a blank line. Wrap every chapter vocabulary word and chapter grammar form you use in **double asterisks**."),
+   translation:str("Full translation in the learner's language"),glossary:GLOSS,questions:Q()}),
+ listen:S({title:str("Korean title"),kind:str("Text type, in Korean"),
+   speakers:arr(S({name:str("Speaker label as used in lines, e.g. 남자, 여자, 기자, 교수"),gender:{type:"string",enum:["male","female"]}})),
+   lines:arr(S({speaker:str("Speaker label"),text:str("What they say, in Korean. Wrap chapter vocabulary and grammar forms in **double asterisks**.")}),"The script, one turn or sentence group per item"),
+   translation:str("Full translation in the learner's language"),glossary:GLOSS,questions:Q()}),
+ write:S({title:str("Short Korean title"),
+   instructions:str("The TOPIK-style instruction line in Korean"),
+   prompt:str("The task text in Korean. For the fill-in task, a short text with two blanks written exactly as (㉠) and (㉡)."),
+   points:arr(str(),"For the essay: the 2–3 questions the essay must answer, in Korean. Otherwise empty."),
+   data:S({title:str("Chart title in Korean; empty unless the task is describing data"),unit:str("Unit for the values, e.g. %, 명, 만 원"),
+     groups:arr(S({label:str("Category or year in Korean"),value:{type:"number"}}),"Data points, 3–8; empty unless the task is describing data"),
+     notes:arr(str(),"Extra facts given in Korean, such as causes or forecasts the writer should mention")}),
+   min_chars:{type:"integer"},max_chars:{type:"integer"},minutes:{type:"integer"},
+   tips:arr(str(),"2–4 short tips in the learner's language, including which chapter words or grammar would fit")}),
+ feedback:S({score:{type:"integer"},max_score:{type:"integer"},level:str("Rough TOPIK level this answer shows, in Korean, e.g. 5급 수준"),
+   summary:str("Two or three sentences of overall feedback in the learner's language"),
+   corrections:arr(S({original:str("The learner's exact words"),corrected:str("The corrected Korean"),
+     category:{type:"string",enum:["particle","grammar","vocabulary","collocation","spelling","spacing","register","structure","content"]},
+     explanation:str("Short reason in the learner's language")}),"Every error, in order of appearance"),
+   strengths:arr(str()),improvements:arr(str()),
+   used:arr(str(),"Chapter vocabulary words and grammar forms the learner used correctly"),
+   corrected_text:str("The learner's answer with minimal corrections, in Korean"),
+   model_answer:str("A model answer in Korean at a high TOPIK level")}),
+ cloze:S({items:arr(S({word:str("The target word exactly as given"),
+   sentence:str("A new natural Korean sentence on the chapter theme where the target word's form is replaced by ＿＿＿"),
+   answer:str("The exact form that fills the blank"),translation:str("Translation of the full sentence in the learner's language")}))})
+};
+
+// ---------- settings panel ----------
+function settingsHTML(){
+  const key=store.get("kli.apiKey"),gkey=store.get("kli.gttsKey"),model=store.get("kli.model")||MODELS[0][0];
+  return `<details class="pset" ${key?"":"open"}><summary>${T.aiSettings}${key?" · Claude ✓":""}${gkey?" · Google ✓":""}</summary>
+  <div class="psetb">
+   <label class="pf"><span>${T.key}</span><input id="pkey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" value="${key?"••••••••••••":""}"></label>
+   <p class="pnote">${T.keyNote}</p>
+   <label class="pf"><span>${T.gkey}</span><input id="pgkey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" value="${gkey?"••••••••••••":""}"></label>
+   <p class="pnote">${T.gkeyNote}</p>
+   <label class="pf"><span>${T.model}</span><select id="pmodel">${MODELS.map(m=>`<option value="${m[0]}" ${m[0]===model?"selected":""}>${T[m[1]]}</option>`).join("")}</select></label>
+   <div class="prow"><button class="pbtn" id="psave">${T.save}</button>${key||gkey?`<button class="pbtn ghost" id="pforget">${T.forget}</button>`:""}<span class="pmsg" id="psmsg"></span></div>
+  </div></details>`;
+}
+function bindSettings(){
+  const save=document.getElementById("psave");if(!save)return;
+  save.onclick=()=>{
+    const v=document.getElementById("pkey").value.trim();
+    if(v&&!/^•+$/.test(v))store.set("kli.apiKey",v);
+    const g=document.getElementById("pgkey").value.trim();
+    if(g&&!/^•+$/.test(g)){store.set("kli.gttsKey",g);store.del("kli.gvoices")}
+    store.set("kli.model",document.getElementById("pmodel").value);
+    rerender();setTimeout(()=>{const m=document.getElementById("psmsg");if(m)m.textContent=T.saved},0);
+  };
+  const f=document.getElementById("pforget");if(f)f.onclick=()=>{store.del("kli.apiKey");store.del("kli.gttsKey");store.del("kli.gvoices");rerender()};
+  document.getElementById("pmodel").onchange=e=>store.set("kli.model",e.target.value);
+}
+
+// ---------- header ----------
+function head(){
+  const c=CTX.chapter;
+  return `<div class="ch-head"><span class="num">${CTX.lv}급 · 제${c.n}과 · ${T.modes[MODE]}</span><h2 lang="ko">${c.t}</h2><p>${c.en}</p></div>`;
+}
+function opt(id,label,choices,val){
+  return `<label class="pf"><span>${label}</span><select id="${id}">${choices.map(([v,t])=>`<option value="${v}" ${v===val?"selected":""}>${t}</option>`).join("")}</select></label>`;
+}
+
+// =====================================================================
+// VOCAB TEST
+// =====================================================================
+function testSetup(msg){
+  const b=CTX.book,cfg=store.json("kli.testcfg",{scope:"ch",sets:["v","x"],q:"mix",count:"10"});
+  const s=stats(),ids=Object.keys(s),acc=ids.length?Math.round(100*ids.reduce((a,k)=>a+s[k].c,0)/ids.reduce((a,k)=>a+s[k].s,0)):0;
+  const hasKey=!!store.get("kli.apiKey");
+  main.innerHTML=head()+`<div class="ppanel">
+   ${opt("tscope",T.scope,[["ch",T.sc_ch],["upto",T.sc_upto(b.from,CTX.n)],["level",T.sc_level(CTX.lv)],["missed",T.sc_missed]],cfg.scope)}
+   <fieldset class="pf"><legend>${T.sets}</legend>
+     <label class="pck"><input type="checkbox" id="tsv" ${cfg.sets.includes("v")?"checked":""}> ${T.set_v}</label>
+     <label class="pck"><input type="checkbox" id="tsx" ${cfg.sets.includes("x")?"checked":""}> ${T.set_x}</label></fieldset>
+   ${opt("tq",T.qtype,[["mix",T.q_mix],["m2w",T.q_m2w],["w2m",T.q_w2m],["cloze",T.q_cloze],["type",T.q_type],["ai",T.q_ai]],cfg.q)}
+   <p class="pnote" id="tqnote">${cfg.q==="ai"?(hasKey?T.newSentences:T.needKey):""}</p>
+   ${opt("tcount",T.count,[["10","10"],["20","20"],["all",T.all]],cfg.count)}
+   <div class="prow"><button class="pbtn primary" id="tstart">${T.start}</button><span class="pmsg" id="tmsg">${msg||""}</span></div>
+   ${ids.length?`<p class="pnote">${T.stats(ids.length,acc)} · <button class="plink" id="treset">${T.resetStats}</button></p>`:""}
+  </div>`;
+  document.getElementById("tq").onchange=e=>{document.getElementById("tqnote").textContent=e.target.value==="ai"?(store.get("kli.apiKey")?T.newSentences:T.needKey):""};
+  const r=document.getElementById("treset");if(r)r.onclick=()=>{if(confirm(T.resetAsk)){store.del("kli.vstats");testSetup()}};
+  document.getElementById("tstart").onclick=()=>{
+    const c={scope:val("tscope"),sets:[document.getElementById("tsv").checked&&"v",document.getElementById("tsx").checked&&"x"].filter(Boolean),q:val("tq"),count:val("tcount")};
+    if(!c.sets.length)c.sets=["v","x"];
+    store.put("kli.testcfg",c);startTest(c);
+  };
+}
+const val=id=>document.getElementById(id).value;
+
+function scopeItems(c){
+  const b=CTX.book;
+  if(c.scope==="ch")return wordsOf(CTX,CTX.lv,CTX.n,CTX.n,c.sets);
+  if(c.scope==="upto")return wordsOf(CTX,CTX.lv,b.from,CTX.n,c.sets);
+  const all=wordsOf(CTX,CTX.lv,1,99,c.sets);
+  if(c.scope==="level")return all;
+  const s=stats();return all.filter(x=>isMissed(s[x.id]));
+}
+function distract(item,field,pool,n){
+  const val=x=>field==="w"?x.w:field==="mean"?strip(x.mean):x.surf;
+  const want=val(item),used=new Set([norm(want)]),out=[];
+  const tiers=[pool.filter(x=>x.pred===item.pred),wordsOf(CTX,CTX.lv,1,99,["v","x"]).filter(x=>x.pred===item.pred),wordsOf(CTX,CTX.lv,1,99,["v","x"])];
+  for(const t of tiers){for(const x of shuffle(t)){const v=val(x);if(!v||used.has(norm(v)))continue;used.add(norm(v));out.push(v);if(out.length>=n)return out}}
+  return out;
+}
+function makeQ(item,type,pool){
+  if(type==="mix"){const types=["m2w","w2m","type"];if(item.surf)types.push("cloze","cloze");type=pick(types)}
+  if(type==="cloze"&&!item.surf)type="m2w";
+  const q={item,type};
+  if(type==="m2w"){q.answer=item.w;q.options=shuffle([item.w,...distract(item,"w",pool,3)])}
+  else if(type==="w2m"){q.answer=strip(item.mean);q.options=shuffle([q.answer,...distract(item,"mean",pool,3)])}
+  else if(type==="cloze"){q.answer=item.surf;q.options=shuffle([item.surf,...distract(item,"surf",pool,3)])}
+  return q;
+}
+async function startTest(c){
+  let items=scopeItems(c);
+  if(c.scope==="missed"&&!items.length)return testSetup(T.noMissed);
+  if(items.length<4&&c.q!=="type")return testSetup(T.tooFew);
+  if(!items.length)return testSetup(T.tooFew);
+  const k=c.count==="all"?items.length:Math.min(+c.count,items.length);
+  const chosen=weightedSample(items,k);
+  if(c.q==="ai"){
+    if(!store.get("kli.apiKey"))return testSetup(T.needKey);
+    const btn=document.getElementById("tstart");btn.disabled=true;document.getElementById("tmsg").textContent=T.generating;
+    try{
+      const I=chapterInfo(CTX);
+      const out=await claude({system:sysPrompt(I),effort:"low",schema:SCHEMA.cloze,
+        user:infoText(I)+`\n\nWrite one new fill-in-the-blank sentence for each of these target words. Each sentence must make the target word the only good fit, use it in a natural form with a typical collocation, and stay on this chapter's theme where possible. Keep "word" exactly as given.\nTarget words:\n`+chosen.map(x=>`${x.w} (${strip(x.mean)})`).join("\n")});
+      const by=new Map(chosen.map(x=>[x.w,x]));
+      const qs=[];
+      (out.items||[]).forEach(it=>{const item=by.get(it.word);if(!item||!it.sentence.includes("＿")||!it.answer)return;
+        qs.push({item,type:"aicloze",sentence:it.sentence,tr:it.translation,answer:it.answer});});
+      qs.forEach(q=>{
+        const others=qs.filter(o=>o!==q&&o.item.pred===q.item.pred).map(o=>o.answer);
+        const extra=distract(q.item,"surf",items,3);
+        const opts=[];const seen=new Set([norm(q.answer)]);
+        for(const v of shuffle(others).concat(extra)){if(seen.has(norm(v)))continue;seen.add(norm(v));opts.push(v);if(opts.length>=3)break}
+        q.options=shuffle([q.answer,...opts]);
+      });
+      if(!qs.length)throw {kind:"other",msg:"no usable sentences"};
+      st.test={qs:shuffle(qs),i:0,right:0,miss:[],cfg:c};
+    }catch(e){btn.disabled=false;document.getElementById("tmsg").innerHTML=errText(e);return}
+  }else{
+    st.test={qs:chosen.map(x=>makeQ(x,c.q,items)),i:0,right:0,miss:[],cfg:c};
+  }
+  showQ();
+}
+function wordCard(x){
+  return `<div class="v"><div class="vtop"><span class="vw" lang="ko">${x.w}</span><span class="en">${x.mean}</span><span class="tag">${x.lv}급 ${x.n}-${x.u}</span></div>
+  <p class="vnote">${x.note}</p><div class="vex"><div lang="ko">${x.ex.replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>")}</div><div class="ex-en en">${x.exT}</div></div></div>`;
+}
+function showQ(){
+  const S=st.test,q=S.qs[S.i],it=q.item,n=S.qs.length;S.done=false;
+  let prompt="",body="";
+  if(q.type==="m2w")prompt=`<div class="pql">${T.m2wQ}</div><div class="pqm">${it.mean}</div>`;
+  else if(q.type==="w2m")prompt=`<div class="pql">${T.w2mQ}</div><div class="pqw" lang="ko">${it.w}</div>`;
+  else if(q.type==="cloze")prompt=`<div class="pql">${T.clozeQ}</div><div class="pqs" lang="ko">${it.ex.replace(/\*\*(.+?)\*\*/,'<span class="blank">＿＿＿</span>').replace(/\*\*(.+?)\*\*/g,"$1")}</div>`;
+  else if(q.type==="aicloze")prompt=`<div class="pql">${T.clozeQ}</div><div class="pqs" lang="ko">${esc(q.sentence).replace(/＿+/,'<span class="blank">＿＿＿</span>')}</div>`;
+  else if(q.type==="type")prompt=`<div class="pql">${T.typeQ}</div><div class="pqm">${it.mean}</div>`;
+  if(q.type==="type")body=`<div class="ptype"><input id="tin" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${T.typeHere}"><button class="pbtn primary" id="tcheck">${T.check}</button><button class="pbtn ghost" id="thint">${T.hint}</button></div><div class="pmsg" id="thintv"></div>`;
+  else body=`<div class="opts">${q.options.map((o,i)=>`<button class="opt" data-i="${i}" ${q.type==="w2m"?"":'lang="ko"'}><span class="k">${i+1}</span>${esc(o)}</button>`).join("")}</div>`;
+  main.innerHTML=head()+`<div class="pcard">
+   <div class="pprog"><span>${S.i+1} / ${n}</span><div class="pbar"><i style="width:${100*S.i/n}%"></i></div><span>✓ ${S.right}</span><button class="plink" id="tquit">${T.quit}</button></div>
+   ${prompt}${body}<div class="pfb" id="tfb" hidden></div>
+   <div class="prow end"><button class="pbtn primary" id="tnext" hidden>${S.i+1<n?T.next:T.finish}</button></div></div>`;
+  main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  const tin=document.getElementById("tin");
+  if(tin){tin.focus();document.getElementById("tcheck").onclick=()=>answer(tin.value);
+    tin.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();e.stopPropagation();if(!S.done)answer(tin.value)}};
+    document.getElementById("thint").onclick=()=>{document.getElementById("thintv").textContent=`${[...it.w][0]}${"○".repeat(Math.max(0,[...it.w].length-1))}`}}
+  document.getElementById("tnext").onclick=nextQ;
+  document.getElementById("tquit").onclick=()=>{const k=S.i+(S.done?1:0);if(!k){st.test=null;testSetup();return}S.qs=S.qs.slice(0,k);results()};
+}
+function typedOk(item,v){
+  const alts=item.w.split(/[\/,]/).flatMap(a=>[a,a.replace(/\(.*?\)/g,"")]).concat(item.w.replace(/\(.*?\)/g,""));
+  return v.trim()&&alts.some(a=>norm(a)===norm(v));
+}
+function answer(x){
+  const S=st.test,q=S.qs[S.i],it=q.item;if(S.done)return;S.done=true;
+  let ok;
+  if(q.type==="type"){ok=typedOk(it,x);document.getElementById("tin").disabled=true;document.getElementById("tcheck").disabled=true}
+  else{ok=q.options[x]===q.answer;main.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(q.options[i]===q.answer)b.classList.add("right");else if(i===x)b.classList.add("bad")})}
+  finishAnswer(ok);
+}
+function finishAnswer(ok){
+  const S=st.test,q=S.qs[S.i],it=q.item;
+  record(it,ok);if(ok)S.right++;else S.miss.push(it);
+  const fb=document.getElementById("tfb");fb.hidden=false;
+  fb.innerHTML=`<div class="pverdict ${ok?"ok":"no"}">${ok?T.correct:T.wrong}${!ok?` · ${T.answerWas}: <b lang="ko">${esc(q.answer)}</b>`:""}</div>
+   ${q.type==="aicloze"?`<div class="pnote" lang="ko">${esc(q.sentence.replace(/＿+/,q.answer))}</div><div class="pnote">${esc(q.tr)}</div>`:""}
+   ${wordCard(it)}
+   ${!ok&&q.type==="type"?`<button class="plink" id="tover">${T.iWasRight}</button>`:""}`;
+  const ov=document.getElementById("tover");if(ov)ov.onclick=()=>{
+    // undo the miss and count it right
+    const s=stats(),r=s[it.id];if(r){r.c++;r.l=1;store.put("kli.vstats",s)}
+    S.right++;S.miss.pop();fb.querySelector(".pverdict").className="pverdict ok";fb.querySelector(".pverdict").textContent=T.correct;ov.remove();
+  };
+  const nx=document.getElementById("tnext");nx.hidden=false;nx.focus({preventScroll:true});
+}
+function nextQ(){const S=st.test;S.i++;if(S.i<S.qs.length)showQ();else results()}
+function results(){
+  const S=st.test,n=S.qs.length;st.test=null;
+  main.innerHTML=head()+`<div class="pcard"><div class="pscore">${T.result(S.right,n)}</div><div class="pbar big"><i style="width:${100*S.right/n}%"></i></div>
+   ${S.miss.length?`<div class="sec-label">${T.missed}</div><div class="vlist">${S.miss.map(wordCard).join("")}</div>`:`<p>${T.perfect}</p>`}
+   <div class="prow">${S.miss.length?`<button class="pbtn primary" id="tretry">${T.retryMissed}</button>`:""}<button class="pbtn" id="tagain">${T.again}</button></div></div>`;
+  const r=document.getElementById("tretry");
+  if(r)r.onclick=()=>{const miss=S.miss;const q=S.cfg.q==="ai"?"mix":S.cfg.q;st.test={qs:shuffle(miss).map(x=>makeQ(x,q,miss.length>=4?miss:scopeItems(S.cfg))),i:0,right:0,miss:[],cfg:S.cfg};showQ()};
+  document.getElementById("tagain").onclick=()=>testSetup();
+}
+document.addEventListener("keydown",e=>{
+  if(MODE!=="test"||!st.test||(e.target.matches&&e.target.matches("input,select,textarea,button"))||e.metaKey||e.ctrlKey||e.altKey)return;
+  const S=st.test;
+  if(!S.done&&/^[1-4]$/.test(e.key)){const b=main.querySelector(`.opt[data-i="${+e.key-1}"]`);if(b){e.preventDefault();b.click()}}
+  else if(S.done&&e.key==="Enter"){e.preventDefault();nextQ()}
+});
+
+// =====================================================================
+// GENERATED SETS: reading, listening, writing
+// =====================================================================
+const lastKey=()=>`kli.last.${MODE}.${CTX.lv}-${CTX.n}`;
+const OPTS={
+ read:()=>[["rgenre",T.genre,[["any",T.any],["expo",T.g_expo],["news",T.g_news],["column",T.g_column],["essay",T.g_essay],["interview",T.g_interview]]],["rlen",T.length,[["m",T.len_m],["s",T.len_s],["l",T.len_l]]]],
+ listen:()=>[["lkind",T.kind,[["any",T.any],["dialogue",T.l_dialogue],["news",T.l_news],["lecture",T.l_lecture],["interview",T.l_interview]]]],
+ write:()=>[["wtask",T.task,[["essay",T.w_essay],["chart",T.w_chart],["fill",T.w_fill]]]]
+};
+const GENRE_KO={expo:"설명문",news:"신문 기사",column:"칼럼(논설)",essay:"수필",interview:"인터뷰 기사"};
+const KIND_KO={dialogue:"두 사람의 대화",news:"뉴스 보도",lecture:"강연·강의",interview:"인터뷰"};
+const LEN={s:[350,500],m:[600,800],l:[900,1200]};
+
+function genSetup(){
+  const cfg=store.json(`kli.cfg.${MODE}`,{});
+  const opts=OPTS[MODE]().map(([id,l,ch])=>opt(id,l,ch,cfg[id]||ch[0][0])).join("");
+  const key=store.get("kli.apiKey");
+  main.innerHTML=head()+settingsHTML()+`<div class="ppanel">${opts}
+   <div class="prow"><button class="pbtn primary" id="ggen" ${key?"":"disabled"}>${T.generate}</button><button class="pbtn" id="gcopy">${T.copyPrompt}</button><span class="pmsg" id="gmsg">${key?"":T.noKey}</span></div></div>
+   <div id="pout"></div>`;
+  bindSettings();
+  OPTS[MODE]().forEach(([id])=>document.getElementById(id).onchange=()=>{const c=store.json(`kli.cfg.${MODE}`,{});c[id]=val(id);store.put(`kli.cfg.${MODE}`,c)});
+  document.getElementById("ggen").onclick=generate;
+  document.getElementById("gcopy").onclick=copyPrompt;
+  const last=store.json(lastKey(),null);
+  if(last&&last.item)showSet(last);else document.getElementById("pout").innerHTML=`<p class="empty">${T.emptyHint}</p>`;
+}
+function choice(id,map){const v=val(id);return v==="any"?pick(Object.keys(map)):v}
+function request(){
+  const I=chapterInfo(CTX);
+  if(MODE==="read"){
+    const g=choice("rgenre",GENRE_KO),len=LEN[val("rlen")];
+    return {I,genre:g,user:infoText(I)+`\n\nWrite a new reading set: a ${GENRE_KO[g]} of about ${len[0]}–${len[1]} Korean characters on this chapter's theme, in written style (-다 체 for expository texts and articles). Then 5 TOPIK II-style multiple-choice questions on it, with the correct choice placed at varied positions.`+avoidLine()};
+  }
+  if(MODE==="listen"){
+    const k=choice("lkind",KIND_KO);
+    return {I,kind:k,user:infoText(I)+`\n\nWrite a new listening set: a ${KIND_KO[k]} script on this chapter's theme, about 1–2 minutes when read aloud (roughly 400–600 characters), in natural spoken Korean for that situation. It will be read aloud by text-to-speech, so write numbers the way they are said and avoid symbols. Then 5 TOPIK II listening-style multiple-choice questions, with the correct choice placed at varied positions.`+avoidLine()};
+  }
+  const t=val("wtask");
+  const how={essay:"a TOPIK Q54-style essay task (600–700 characters, about 50 minutes) on a debatable or reflective question from this chapter's theme, with 2–3 points the essay must cover. Leave data empty.",
+    chart:"a TOPIK Q53-style task (200–300 characters, about 20 minutes): describe a survey or statistics on this chapter's theme. Fill data with a title, a unit and 3–8 data points, plus 1–3 notes such as causes or a forecast. Leave points empty.",
+    fill:"a TOPIK Q51/52-style task (about 10 minutes): a short notice, message or explanatory paragraph on this chapter's theme with two blanks (㉠) and (㉡), each needing one clause the learner writes. Leave points and data empty; set min_chars 0 and max_chars 0."}[t];
+  return {I,task:t,user:infoText(I)+`\n\nWrite ${how}`+avoidLine()};
+}
+async function generate(){
+  const btn=document.getElementById("ggen"),msg=document.getElementById("gmsg");
+  const r=request();btn.disabled=true;msg.textContent=T.generating;
+  try{
+    const item=await claude({system:sysPrompt(r.I),user:r.user,schema:SCHEMA[MODE]});
+    if(MODE==="write")item.task=r.task;
+    remember(item.title);
+    const rec={item,sel:{},checked:false};store.put(lastKey(),rec);
+    msg.textContent="";showSet(rec);
+  }catch(e){msg.innerHTML=errText(e)}
+  btn.disabled=false;
+}
+function copyPrompt(){
+  const r=request(),I=r.I;
+  let ask;
+  if(MODE==="read")ask=`Please write a new ${GENRE_KO[r.genre]} in Korean (about ${LEN[val("rlen")].join("–")} characters) on this chapter's theme, using as many of the chapter's words and grammar points as fit naturally, and bold them. Then give me 5 TOPIK II-style multiple-choice questions in Korean. Don't show the answers. When I reply with mine, grade them and explain in ${LANGNAME[L]}, and give me a translation.`;
+  else if(MODE==="listen")ask=`Please write a ${KIND_KO[r.kind]} listening script in Korean (about 1–2 minutes spoken) on this chapter's theme, using the chapter's words and grammar. First list 5 TOPIK II listening-style multiple-choice questions in Korean, then put the script at the very end so I can play it with text-to-speech before reading it. When I reply with my answers, grade them and explain in ${LANGNAME[L]}.`;
+  else ask=`Please give me ${{essay:"a TOPIK Q54-style essay task (600–700 characters)",chart:"a TOPIK Q53-style data description task (200–300 characters), with the data as a table",fill:"a TOPIK Q51/52-style fill-in task with blanks (㉠) and (㉡)"}[r.task]} on this chapter's theme, in Korean. Wait for my answer. Then give an estimated TOPIK score, list every correction (paying close attention to particles, word choice and collocations), say which chapter words and grammar I used, and write a model answer. Explain in ${LANGNAME[L]}.`;
+  const text=`I'm studying Korean at Yonsei Korean Language Institute, level ${I.lv}급.\n${infoText(I)}\n\n${ask}`+avoidLine();
+  const done=()=>{document.getElementById("gmsg").textContent=T.copied};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done));else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}
+function save(rec){store.put(lastKey(),rec)}
+function showSet(rec){
+  const out=document.getElementById("pout");
+  if(MODE==="read")readView(out,rec);else if(MODE==="listen")listenView(out,rec);else writeView(out,rec);
+}
+
+// ---- shared question block ----
+function questionsHTML(item,rec){
+  return `<ol class="pqlist">${item.questions.map((q,i)=>`<li><p lang="ko">${esc(q.question)}</p><div class="opts">${q.options.map((o,j)=>{
+    let cls="opt";if(rec.sel[i]===j)cls+=" sel";if(rec.checked){if(j===q.answer)cls+=" right";else if(rec.sel[i]===j)cls+=" bad"}
+    return `<button class="${cls}" data-q="${i}" data-o="${j}" lang="ko" ${rec.checked?"disabled":""}><span class="k">${"①②③④"[j]||j+1}</span>${esc(o)}</button>`}).join("")}</div>
+    ${rec.checked?`<div class="pexp">${esc(q.explanation)}</div>`:""}</li>`).join("")}</ol>
+   ${rec.checked?`<div class="pscore">${T.score(item.questions.filter((q,i)=>rec.sel[i]===q.answer).length,item.questions.length)}</div>`:`<div class="prow"><button class="pbtn primary" id="qcheck">${T.checkAnswers}</button></div>`}`;
+}
+function bindQuestions(out,rec,redraw){
+  out.querySelectorAll(".opt[data-q]").forEach(b=>b.onclick=()=>{rec.sel[b.dataset.q]=+b.dataset.o;save(rec);
+    out.querySelectorAll(`.opt[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.toggle("sel",x===b))});
+  const c=out.querySelector("#qcheck");if(c)c.onclick=()=>{rec.checked=true;save(rec);redraw()};
+}
+function glossHTML(item){
+  return item.glossary&&item.glossary.length?`<details class="pgloss"><summary>${T.glossary}</summary><ul>${item.glossary.map(g=>`<li><b lang="ko">${esc(g.word)}</b> ${esc(g.meaning)}</li>`).join("")}</ul></details>`:"";
+}
+function trHTML(item){
+  return `<details class="pgloss"><summary>${T.showTr}</summary>${paras(item.translation)}</details>`;
+}
+
+// ---- reading ----
+function readView(out,rec){
+  const it=rec.item,hl=store.get("kli.hl")!=="0";
+  out.innerHTML=`<article class="passage ${hl?"":"nohl"}" lang="ko"><div class="ptitle"><h3>${esc(it.title)}</h3><span class="tag">${esc(it.genre)}</span></div>${paras(it.passage)}</article>
+   <div class="prow"><label class="pck"><input type="checkbox" id="rhl" ${hl?"checked":""}> ${T.highlights}</label></div>
+   ${glossHTML(it)}${rec.checked?trHTML(it):""}${questionsHTML(it,rec)}`;
+  out.querySelector("#rhl").onchange=e=>{store.set("kli.hl",e.target.checked?"1":"0");out.querySelector(".passage").classList.toggle("nohl",!e.target.checked)};
+  bindQuestions(out,rec,()=>readView(out,rec));
+}
+
+// ---- listening ----
+let voices=[];
+function loadVoices(){if(!("speechSynthesis" in window))return;voices=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang))}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+const FEMALE=/female|여|yuna|sunhi|heami|seoyeon|jimin|sora|yujin/i,MALE=/male(?!.*female)|남|injoon|hyunsu|minsang|bongjin|gookmin/i;
+function voiceFor(it,speaker){
+  const sp=(it.speakers||[]).find(s=>s.name===speaker),g=sp?sp.gender:null;
+  const idx=Math.max(0,(it.speakers||[]).findIndex(s=>s.name===speaker));
+  let v=null;
+  if(voices.length>1){
+    const match=voices.filter(x=>g==="female"?FEMALE.test(x.name)&&!/male(?!.*female)/i.test(x.name.replace(/female/i,"")):g==="male"?MALE.test(x.name):false);
+    v=match[0]||voices[idx%voices.length];
+  }else v=voices[0]||null;
+  // with one voice, separate speakers by pitch
+  const pitch=voices.length>1&&v&&(g==="female"?FEMALE:MALE).test(v.name)?1:(g==="male"?0.8:g==="female"?1.15:1);
+  return {v,pitch};
+}
+let playing=false,playToken=0;
+// browser text-to-speech, used when there is no Google key or the Google call fails
+function speakBrowser(it,lines,token,onDone){
+  const rate=+(store.get("kli.rate")||"1");let i=0;
+  const next=()=>{
+    if(token!==playToken||i>=lines.length){if(token===playToken){playing=false;onDone&&onDone()}return}
+    const ln=lines[i++],{v,pitch}=voiceFor(it,ln.speaker);
+    const u=new SpeechSynthesisUtterance(ln.text.replace(/\*\*/g,""));
+    u.lang="ko-KR";if(v)u.voice=v;u.rate=rate;u.pitch=pitch;
+    u.onend=()=>setTimeout(next,350);u.onerror=()=>{playing=false;onDone&&onDone()};
+    speechSynthesis.speak(u);
+  };
+  next();
+}
+// ---- Google Cloud Text-to-Speech (each user's own key) ----
+const GTTS="https://texttospeech.googleapis.com/v1";
+const gAudio=typeof Audio!=="undefined"?new Audio():null,audioCache=new Map();
+// a tiny silent WAV, played inside the click so mobile browsers let the later audio play
+const SILENT=(()=>{const b=new Uint8Array(46);const dv=new DataView(b.buffer);const w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+  w(0,"RIFF");dv.setUint32(4,38,true);w(8,"WAVEfmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,16000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,2,true);
+  return "data:audio/wav;base64,"+btoa(String.fromCharCode(...b))})();
+function unlockAudio(){if(!gAudio)return;try{gAudio.src=SILENT;const p=gAudio.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+async function gFetch(url,init){
+  let r;try{r=await fetch(url,init)}catch(e){throw new Error(T.errNet)}
+  if(!r.ok){let m="HTTP "+r.status;try{const j=await r.json();if(j.error&&j.error.message)m=j.error.message}catch(e){}throw new Error(m)}
+  return r.json();
+}
+// best Korean voices this key can use: Chirp 3 HD first, then Neural2, WaveNet, Standard
+async function googleVoices(key){
+  const c=store.json("kli.gvoices",null);if(c&&c.k===key.slice(-6))return c.v;
+  const j=await gFetch(`${GTTS}/voices?languageCode=ko-KR&key=${encodeURIComponent(key)}`);
+  const list=(j.voices||[]).filter(v=>(v.languageCodes||[]).includes("ko-KR"));
+  const rank=n=>/Chirp3-HD/.test(n)?0:/Neural2/.test(n)?1:/Wavenet/i.test(n)?2:/Standard/.test(n)?4:3;
+  const by=(g,pref)=>{const l=list.filter(v=>v.ssmlGender===g).sort((a,b)=>rank(a.name)-rank(b.name)||a.name.localeCompare(b.name)).map(v=>v.name);
+    const top=l.filter(n=>rank(n)===rank(l[0]||""));const i=top.findIndex(n=>n.endsWith(pref));if(i>0)top.unshift(top.splice(i,1)[0]);return top};
+  const v={female:by("FEMALE","-Kore"),male:by("MALE","-Charon")};
+  if(!v.female.length&&!v.male.length)throw new Error("no Korean voices");
+  store.put("kli.gvoices",{k:key.slice(-6),v});return v;
+}
+function gVoiceName(v,it,speaker){
+  const sps=it.speakers||[],sp=sps.find(s=>s.name===speaker),g=sp&&sp.gender==="male"?"male":"female";
+  const same=sps.filter(s=>(s.gender==="male"?"male":"female")===g),i=Math.max(0,same.indexOf(sp));
+  const l=v[g].length?v[g]:v[g==="male"?"female":"male"];return l[i%l.length];
+}
+async function synth(key,text,name,rate){
+  const k=name+"|"+rate+"|"+text;if(audioCache.has(k))return audioCache.get(k);
+  const j=await gFetch(`${GTTS}/text:synthesize?key=${encodeURIComponent(key)}`,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({input:{text},voice:{languageCode:"ko-KR",name},audioConfig:{audioEncoding:"MP3",speakingRate:rate}})});
+  const src="data:audio/mp3;base64,"+j.audioContent;audioCache.set(k,src);return src;
+}
+function playSrc(src){return new Promise(res=>{gAudio.onended=res;gAudio.onerror=res;gAudio.src=src;const p=gAudio.play();if(p&&p.catch)p.catch(res)})}
+async function speakGoogle(it,lines,token,status){
+  const key=store.get("kli.gttsKey"),rate=+(store.get("kli.rate")||"1"),v=await googleVoices(key);
+  status(T.loadingAudio);
+  const names=lines.map(ln=>gVoiceName(v,it,ln.speaker));
+  const srcs=await Promise.all(lines.map((ln,i)=>synth(key,ln.text.replace(/\*\*/g,""),names[i],rate)));
+  status(T.voicesUsed([...new Set(names)].join(", ")));
+  for(const s of srcs){if(token!==playToken)return;await playSrc(s);await new Promise(r=>setTimeout(r,350))}
+}
+function stopAudio(){playToken++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();if(gAudio)gAudio.pause()}
+function speak(it,lines,status,onDone){
+  stopAudio();playing=true;const token=playToken;
+  const browser=()=>{if("speechSynthesis" in window&&voices.length)speakBrowser(it,lines,token,onDone);else{playing=false;onDone&&onDone()}};
+  if(store.get("kli.gttsKey")&&gAudio){
+    unlockAudio();
+    speakGoogle(it,lines,token,status).then(()=>{if(token===playToken){playing=false;onDone&&onDone()}},e=>{
+      if(token!==playToken)return;status(T.ttsErr+" ("+esc(e.message)+")");browser()});
+  }else browser();
+}
+function listenView(out,rec){
+  const it=rec.item,canPlay=!!(store.get("kli.gttsKey")&&gAudio)||("speechSynthesis" in window&&voices.length>0);
+  rec.plays=rec.plays||0;
+  const script=`<div class="pscript" lang="ko">${it.lines.map((l,i)=>`<div class="pline"><button class="plink" data-l="${i}" aria-label="▶">▶</button><b>${esc(l.speaker)}</b> ${hlAI(l.text)}</div>`).join("")}</div>`;
+  out.innerHTML=`<div class="pcard"><div class="ptitle"><h3 lang="ko">${rec.checked?esc(it.title):"🎧"}</h3><span class="tag" lang="ko">${esc(it.kind)}</span></div>
+   ${canPlay?`<div class="prow"><button class="pbtn primary" id="lplay">${T.play}</button><label class="pf inline"><span>${T.speed}</span><select id="lrate">${["0.8","0.9","1","1.1","1.2"].map(r=>`<option ${r===(store.get("kli.rate")||"1")?"selected":""}>${r}</option>`).join("")}</select></label><span class="pmsg" id="lplays">${rec.plays?T.plays(rec.plays):""}</span></div><p class="pnote" id="lstatus"></p>`:`<p class="perr">${T.noVoice}</p>`}
+   <details class="pgloss" id="lscript" ${rec.checked||!canPlay?"open":""}><summary>${T.script}</summary>${script}</details>
+   ${rec.checked?glossHTML(it)+trHTML(it):""}</div>${questionsHTML(it,rec)}`;
+  if(canPlay){
+    const btn=out.querySelector("#lplay"),status=m=>{const el=out.querySelector("#lstatus");if(el)el.innerHTML=m};
+    btn.onclick=()=>{
+      if(playing){stopAudio();btn.textContent=T.play;return}
+      btn.textContent=T.stop;rec.plays++;save(rec);out.querySelector("#lplays").textContent=T.plays(rec.plays);
+      speak(it,it.lines,status,()=>{btn.textContent=T.play});
+    };
+    out.querySelector("#lrate").onchange=e=>store.set("kli.rate",e.target.value);
+    out.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{btn.textContent=T.stop;speak(it,[it.lines[+b.dataset.l]],status,()=>{btn.textContent=T.play})});
+  }else out.querySelectorAll("[data-l]").forEach(b=>b.remove());
+  bindQuestions(out,rec,()=>{stopAudio();listenView(out,rec)});
+}
+
+// ---- writing ----
+let timer=null;
+function count(s){return [String(s).replace(/\n/g,"").length,String(s).replace(/\s/g,"").length]}
+function chartHTML(d){
+  if(!d||!d.groups||!d.groups.length)return "";
+  const max=Math.max(...d.groups.map(g=>g.value),1);
+  return `<figure class="pchart"><figcaption lang="ko">${esc(d.title)}${d.unit?` (${esc(d.unit)})`:""}</figcaption>
+   ${d.groups.map(g=>`<div class="pbarrow"><span lang="ko">${esc(g.label)}</span><div class="pbar"><i style="width:${100*g.value/max}%"></i></div><b>${esc(g.value)}</b></div>`).join("")}
+   ${d.notes&&d.notes.length?`<ul lang="ko">${d.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</figure>`;
+}
+function writeView(out,rec){
+  const it=rec.item,fill=it.task==="fill";
+  rec.draft=rec.draft||(fill?{a:"",b:""}:"");
+  out.innerHTML=`<div class="pcard"><div class="ptitle"><h3 lang="ko">${esc(it.title)}</h3><span class="tag">${esc(T["w_"+it.task]||"")}</span></div>
+   <p class="pinst" lang="ko">${esc(it.instructions)}</p><div class="pprompt" lang="ko">${paras(it.prompt)}</div>
+   ${it.points&&it.points.length?`<ul class="ppoints" lang="ko">${it.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
+   ${chartHTML(it.data)}
+   <p class="pnote">${it.max_chars?T.target(it.min_chars,it.max_chars)+" · ":""}${it.minutes?T.minutes(it.minutes):""}</p>
+   ${it.tips&&it.tips.length?`<details class="pgloss"><summary>${T.tips}</summary><ul>${it.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}</div>
+   <div class="pcard"><div class="sec-label">${T.yourAnswer}</div>
+   ${fill?`<label class="pf"><span>㉠</span><input id="wa" lang="ko" value="${esc(rec.draft.a)}"></label><label class="pf"><span>㉡</span><input id="wb" lang="ko" value="${esc(rec.draft.b)}"></label>`
+     :`<textarea id="wt" lang="ko" rows="12" spellcheck="false">${esc(rec.draft)}</textarea><div class="prow"><span class="pmsg" id="wc"></span><button class="pbtn ghost" id="wtimer">${T.timer}</button><span class="pmsg" id="wtv"></span></div>`}
+   <div class="prow"><button class="pbtn primary" id="wfb">${T.feedback}</button><span class="pmsg" id="wmsg"></span></div></div>
+   <div id="wout">${rec.fb?fbHTML(rec.fb):""}</div>`;
+  const upd=()=>{if(fill)rec.draft={a:out.querySelector("#wa").value,b:out.querySelector("#wb").value};else{rec.draft=out.querySelector("#wt").value;const[c1,c2]=count(rec.draft);out.querySelector("#wc").textContent=T.chars(c1,c2)}save(rec)};
+  out.querySelectorAll("#wa,#wb,#wt").forEach(x=>x.oninput=upd);if(!fill)upd();
+  const tb=out.querySelector("#wtimer");
+  if(tb)tb.onclick=()=>{
+    if(timer){clearInterval(timer);timer=null;tb.textContent=T.timer;return}
+    const t0=Date.now(),lim=(it.minutes||0)*60;tb.textContent=T.timerStop;
+    timer=setInterval(()=>{const el=document.getElementById("wtv");if(!el){clearInterval(timer);timer=null;return}
+      const s=Math.floor((Date.now()-t0)/1000),left=lim?lim-s:s,a=Math.abs(left);
+      el.textContent=(left<0?"-":"")+Math.floor(a/60)+":"+String(a%60).padStart(2,"0");el.classList.toggle("over",lim&&left<0)},500);
+  };
+  out.querySelector("#wfb").onclick=async()=>{
+    upd();const ans=fill?`㉠: ${rec.draft.a}\n㉡: ${rec.draft.b}`:rec.draft;
+    if(!norm(ans.replace(/[㉠㉡:]/g,"")))return;
+    const btn=out.querySelector("#wfb"),msg=out.querySelector("#wmsg");btn.disabled=true;msg.textContent=T.feedbackLoading;
+    const I=chapterInfo(CTX),max={essay:50,chart:30,fill:10}[it.task];
+    const rubric={essay:"TOPIK Q54 rubric out of 50: content and task completion 12, organization 12, language use 26.",chart:"TOPIK Q53 rubric out of 30: content and task completion 7, organization 7, language use 16.",fill:"Out of 10: 5 per blank, judged on fitting the context and natural, correct written Korean."}[it.task];
+    try{
+      const fb=await claude({system:sysPrompt(I),schema:SCHEMA.feedback,
+        user:infoText(I)+`\n\nThe learner answered this writing task.\nTask: ${it.instructions}\n${it.prompt}\n${(it.points||[]).join("\n")}\n${it.data&&it.data.groups&&it.data.groups.length?"Data: "+JSON.stringify(it.data):""}\n\nLearner's answer:\n<answer>\n${ans}\n</answer>\n\nGrade it with the ${rubric} Set max_score to ${max}. List every error with a correction, paying close attention to particles, word choice and collocations, which advanced learners get wrong most. TOPIK writing expects written style (-다 체); flag spoken endings as register errors. Note which chapter words and grammar were used well.`});
+      rec.fb=fb;save(rec);out.querySelector("#wout").innerHTML=fbHTML(fb);msg.textContent="";
+    }catch(e){msg.innerHTML=errText(e)}
+    btn.disabled=false;
+  };
+}
+function fbHTML(f){
+  return `<div class="pcard"><div class="pscore">${T.fbScore}: ${esc(f.score)} / ${esc(f.max_score)} <span class="tag" lang="ko">${esc(f.level)}</span></div><p>${esc(f.summary)}</p>
+   ${f.corrections.length?`<div class="sec-label">${T.corrections}</div><ul class="pcorr">${f.corrections.map(c=>`<li><span class="tag">${esc(T.cat[c.category]||c.category)}</span> <del lang="ko">${esc(c.original)}</del> → <ins lang="ko">${esc(c.corrected)}</ins><div class="pnote">${esc(c.explanation)}</div></li>`).join("")}</ul>`:""}
+   ${f.strengths.length?`<div class="sec-label">${T.strengths}</div><ul>${f.strengths.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
+   ${f.improvements.length?`<div class="sec-label">${T.improve}</div><ul>${f.improvements.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
+   ${f.used.length?`<div class="sec-label">${T.targetsUsed}</div><p lang="ko">${f.used.map(esc).join(" · ")}</p>`:""}
+   <details class="pgloss" open><summary>${T.corrected}</summary><div lang="ko">${paras(f.corrected_text)}</div></details>
+   <details class="pgloss"><summary>${T.modelAns}</summary><div lang="ko">${paras(f.model_answer)}</div></details></div>`;
+}
+
+// ---------- entry ----------
+function rerender(){render(MODE,CTX)}
+function render(mode,ctx){
+  main=document.getElementById("main");
+  if(mode!==MODE||!CTX||ctx.lv!==CTX.lv||ctx.n!==CTX.n){st.test=null;stopAudio();if(timer){clearInterval(timer);timer=null}}
+  MODE=mode;CTX=ctx;L=P[ctx.lang]?ctx.lang:"en";T=P[L];
+  if(!ctx.chapter){main.innerHTML="";return}
+  if(mode==="test"){if(st.test)showQ();else testSetup()}
+  else genSetup();
+}
+// The Anthropic SDK is bundled in vendor/ and only loaded the first time something is generated
+window.PRACTICE={render,label:(lang,m)=>(P[lang]||P.en).modes[m],loadSdk:()=>import("./vendor/anthropic-sdk.js")};
+})();
