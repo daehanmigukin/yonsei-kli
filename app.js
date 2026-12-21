@@ -5,12 +5,14 @@ const UI={
  en:{html:"en",hideBars:"Hide top bar",showBars:"Show top bar",hide:"Hide English",show:"Show English",collapse:"Collapse grammar",expand:"Expand grammar",ph:"Search all chapters: 도록, 저렴하다, fluent…",g:"Grammar",dv:"Dialogue vocab",xv:"Extended vocab",ch:n=>"Chapter "+n,search:"Search",count:(g,v)=>g+" grammar · "+v+" vocab",none:"No matches. Try the dictionary form (저렴하다) or an English word.",ext:"확장",fail:"Couldn't load this language. Check that the data folder was uploaded."},
  ja:{html:"ja",hideBars:"上部バーを隠す",showBars:"上部バーを表示",hide:"訳を隠す",show:"訳を表示",collapse:"文法を閉じる",expand:"文法を開く",ph:"全課を検索：도록、저렴하다、流暢…",g:"文法",dv:"会話語彙",xv:"拡張語彙",ch:n=>"第"+n+"課",search:"検索",count:(g,v)=>"文法 "+g+" · 語彙 "+v,none:"見つかりませんでした。辞書形（저렴하다）や日本語の単語で検索してみてください。",ext:"확장",fail:"この言語のデータを読み込めませんでした。"},
  zh:{html:"zh-CN",hideBars:"隐藏顶部栏",showBars:"显示顶部栏",hide:"隐藏译文",show:"显示译文",collapse:"收起语法",expand:"展开语法",ph:"搜索全部课：도록、저렴하다、流利…",g:"语法",dv:"会话词汇",xv:"扩展词汇",ch:n=>"第"+n+"课",search:"搜索",count:(g,v)=>"语法 "+g+" · 词汇 "+v,none:"没有结果。请试试词典形（저렴하다）或中文词语。",ext:"확장",fail:"无法加载该语言的数据。"},
+ tw:{html:"zh-TW",hideBars:"隱藏頂端列",showBars:"顯示頂端列",hide:"隱藏譯文",show:"顯示譯文",collapse:"收起文法",expand:"展開文法",ph:"搜尋全部課：도록、저렴하다、流利…",g:"文法",dv:"會話詞彙",xv:"延伸詞彙",ch:n=>"第"+n+"課",search:"搜尋",count:(g,v)=>"文法 "+g+" · 詞彙 "+v,none:"沒有結果。請試試字典形（저렴하다）或中文詞語。",ext:"확장",fail:"無法載入這個語言的資料。"},
  tr:{html:"tr",hideBars:"Üst çubuğu gizle",showBars:"Üst çubuğu göster",hide:"Çeviriyi gizle",show:"Çeviriyi göster",collapse:"Dilbilgisini daralt",expand:"Dilbilgisini genişlet",ph:"Tüm bölümlerde ara: 도록, 저렴하다, akıcı…",g:"Dilbilgisi",dv:"Diyalog kelimeleri",xv:"Ek kelimeler",ch:n=>n+". Bölüm",search:"Arama",count:(g,v)=>g+" dilbilgisi · "+v+" kelime",none:"Sonuç yok. Sözlük biçimini (저렴하다) ya da Türkçe bir kelimeyi deneyin.",ext:"확장",fail:"Bu dilin verileri yüklenemedi."}
 };
 // Short labels for the bottom bar; the full names from practice.js stay as the accessible name
 const NAV={en:{guide:"Guide",test:"Vocab",read:"Reading",listen:"Listening",write:"Writing"},
  ja:{guide:"ガイド",test:"単語",read:"読解",listen:"聞き取り",write:"作文"},
  zh:{guide:"指南",test:"单词",read:"阅读",listen:"听力",write:"写作"},
+ tw:{guide:"指南",test:"單字",read:"閱讀",listen:"聽力",write:"寫作"},
  tr:{guide:"Rehber",test:"Kelime",read:"Okuma",listen:"Dinleme",write:"Yazma"}};
 const $=s=>document.querySelector(s);
 const main=$("#main"),chips=$("#chips"),q=$("#q"),sel=$("#lang"),quizBtn=$("#quiz"),expBtn=$("#expand");
@@ -21,6 +23,12 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 // and push chapters 11–20 into the guide5-*.js files.
 const BOOKS=[{id:"4-1",lv:4,from:1,to:10},{id:"4-2",lv:4,from:11,to:20},{id:"5-1",lv:5,from:1,to:10}];
 const SRC={4:{file:"guide-",data:l=>GUIDE[l]},5:{file:"guide5-",data:l=>GUIDE5[l]}};
+// Traditional Chinese (Taiwan) has its own files only for some levels so far. Anything it doesn't have yet,
+// a whole level or single chapters, shows the Simplified Chinese version instead.
+const ALT={tw:{base:"zh",levels:[5]}};
+const langsFor=(L,l)=>{const a=ALT[l];return !a?[l]:a.levels.includes(L)?[a.base,l]:[a.base]};
+const dataFor=(L,l)=>{const ls=langsFor(L,l),base=SRC[L].data(ls[0]);if(ls.length<2)return base;
+  const own=new Map((SRC[L].data(ls[1])||[]).map(c=>[c.n,c]));return (base||[]).map(c=>own.get(c.n)||c)};
 const bookOf=(lv,n)=>BOOKS.find(b=>b.lv===lv&&n>=b.from&&n<=b.to)||BOOKS[0];
 const valid=(lv,n)=>BOOKS.some(b=>b.lv===lv&&n>=b.from&&n<=b.to);
 let lang="en",lv=5,cur=1,allOpen=true,DATA={},t=UI.en;
@@ -119,8 +127,8 @@ function load(L,l){
 }
 function setLang(l){
   if(!UI[l])l="en";
-  Promise.all(Object.keys(SRC).map(L=>load(+L,l))).then(()=>{
-    lang=l;t=UI[l];DATA={};Object.keys(SRC).forEach(L=>DATA[L]=SRC[L].data(l));
+  Promise.all(Object.keys(SRC).flatMap(L=>langsFor(+L,l).map(x=>load(+L,x)))).then(()=>{
+    lang=l;t=UI[l];DATA={};Object.keys(SRC).forEach(L=>DATA[L]=dataFor(+L,l));
     store.set("lang",l);applyUI();render();
   },()=>{main.innerHTML=`<p class="empty">${(UI[l]||UI.en).fail}</p>`});
 }
@@ -146,7 +154,8 @@ else if(saved&&valid(+saved[1],+saved[2])){lv=+saved[1];cur=+saved[2]}
 // starting language: ?lang=ja in the URL, else last used, else browser language
 let start=null;
 try{start=new URLSearchParams(location.search).get("lang")}catch(e){}
+if(start&&/^zh-(tw|hk|mo|hant)/i.test(start))start="tw";
 if(!UI[start])start=store.get("lang");
-if(!UI[start]){const nav=(navigator.language||"en").slice(0,2).toLowerCase();start=UI[nav]?nav:"en"}
+if(!UI[start]){const full=(navigator.language||"en").toLowerCase(),nav=/^zh-(tw|hk|mo|hant)/.test(full)?"tw":full.slice(0,2);start=UI[nav]?nav:"en"}
 setLang(start);
 })();

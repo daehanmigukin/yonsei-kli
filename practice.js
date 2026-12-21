@@ -96,6 +96,36 @@ zh:{
  emptyHint:"点击“生成新题”，根据本课主题、单词和语法生成新的练习。",newSentences:"每次由 AI 生成新例句。",needKey:"需要 API 密钥（在阅读页的 AI 设置里）。",
  vocab:"本课单词",grammar:"本课语法"
 },
+tw:{
+ modes:{guide:"學習指南",test:"單字測試",read:"閱讀",listen:"聽力",write:"寫作"},
+ scope:"出題範圍",sc_ch:"本課",sc_upto:(a,b)=>`第${a}–${b}課`,sc_level:l=>`${l}級全部`,sc_missed:"常錯的單字",
+ sets:"單字表",set_v:"會話詞彙",set_x:"延伸詞彙",
+ qtype:"題型",q_mix:"混合",q_m2w:"詞義 → 單字",q_w2m:"單字 → 詞義",q_cloze:"填空（課本例句）",q_type:"寫出單字",q_ai:"填空（AI 新例句）",
+ count:"題數",all:"全部",quit:"結束測試",start:"開始測試",next:"下一題",finish:"查看結果",check:"檢查",
+ correct:"正確",wrong:"不太對",answerWas:"答案",typeHere:"輸入韓語單字",hint:"提示",iWasRight:"我答對了，算正確",
+ result:(r,n)=>`${n}題中答對${r}題`,missed:"需要複習的單字",retryMissed:"重做錯題",again:"新測試",perfect:"全部答對。완벽!",
+ noMissed:"還沒有錯題。請先做一次測試。",tooFew:"依目前的設定單字不夠。",
+ stats:(s,a)=>`已測試${s}個單字 · 正確率${a}%`,resetStats:"重設紀錄",resetAsk:"要重設本裝置上的單字測試紀錄嗎？",
+ m2wQ:"哪個單字是這個意思？",w2mQ:"這個單字是什麼意思？",clozeQ:"哪個單字適合填入空格？",typeQ:"寫出韓語單字",
+ qt:{main_idea:"主旨",detail:"細節",inference:"推斷",fill_blank:"填空",meaning:"含義",attitude:"態度"},qp:{numref:"解析用編號指代選項",multi:"兩道題混在一起",blank:"文中沒有空格標記",options:"選項和答案對不上",type:"題型不對",quote:"引用的句子不在文中",empty:"內容缺失"},legacyNote:n=>`這個已儲存的題組中有${n}道題有舊版本的問題。`,replaceBad:"重新生成這些題",replacing:"正在生成新題…",droppedNote:n=>`有${n}道題兩次都沒通過檢查，已去掉。`,flagged:"問題：",savedSets:n=>`已儲存的題組（${n}）`,retry:"重做這個題組",del:"刪除題組",delAsk:"要刪除這個已儲存的題組嗎？",retryAsk:"要重做這個題目嗎？你的答案和批改會被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的題組都會儲存在這個瀏覽器裡（每課每個頁籤最多${n}個），可以免費重做。`,evicted:n=>`瀏覽器儲存空間已滿，已刪除${n}個最早儲存的題組。`,provider:"用於生成的 AI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini API 金鑰",gemNote:"只儲存在這個瀏覽器裡，生成時只發送到 generativelanguage.googleapis.com。費用和用量上限都按該金鑰所在的 Google 專案計算。",gm_flash:"Gemini 3.8 Flash（推薦）",gm_argon:"Gemini 4 Argon（最強、較慢）",gm_lite:"Gemini 3.5 Flash-Lite（最便宜、最快）",shTitle:"共用題庫",shPass:"班級密碼",shName:"你的名字（顯示在你分享的題組上）",shNote:"這是班級共用題庫的密碼，由伺服器驗證，只儲存在這個瀏覽器裡。",shAdmin:"管理員密碼（僅網站所有者）",shForget:"刪除密碼",shChecking:"正在驗證…",shOk:"共用題庫已解鎖。",shBad:"密碼不對。",shDown:"無法連線共用題庫。",shForbid:"只有分享這個題組的人或網站所有者才能刪除。",shGone:"這個題組已經不在共用題庫裡了。",shLocked:"在「共用題庫」裡輸入班級密碼後，同學分享的題組會顯示在這裡。",shLoading:"正在載入分享題組…",shNone:"這一課還沒有人分享題組。",sharedSets:n=>`同學分享的（${n}）`,shOpen:"開啟",shDelete:"從共用題庫刪除",shDelAsk:"要從共用題庫刪除這個題組嗎？所有人都將看不到它。",share:"分享給同學",shSharing:"正在分享…",shDone:"已分享，同學現在可以打開了。",shAlready:"這個題組已經在共用題庫裡了。",shNeedName:"請先在「共用題庫」裡填寫名字。",shAudio:"正在播放隨題組分享的錄音。",shAudioErr:"分享的錄音載入失敗，改用其他語音。",shUpAudio:(i,n)=>`正在上傳音訊 ${i}/${n}…`,shDoneAudio:"已連同音訊一起分享。同學不需要任何金鑰就能聽。",shNoAudio:"已分享，但沒有音訊。在 AI 設定裡填入 Google Text-to-Speech 金鑰後，點「分享給同學」會把音訊也上傳。",shAudioFail:"音訊沒有上傳完。再點一次「分享給同學」會接著上傳。",aiSettings:"AI 設定",gkey:"Google Cloud Text-to-Speech API 金鑰（選填）",gkeyNote:"讓聽力頁使用自然的韓語語音。只儲存在這個瀏覽器裡，播放時只發送到 texttospeech.googleapis.com。超出每月免費額度後，Google 會向該金鑰所在的專案收費。",voicesUsed:v=>`語音：${v}`,ttsErr:"Google 語音無法使用，改用瀏覽器語音播放。",loadingAudio:"正在載入音訊…",key:"Anthropic API 金鑰",keyNote:"只儲存在這個瀏覽器裡，生成時只發送到 api.anthropic.com。費用記在該金鑰的帳戶上。",save:"儲存",forget:"刪除金鑰",model:"模型",saved:"已儲存",
+ m_opus:"Claude Opus 5.5（韓語最好）",m_sonnet:"Claude Sonnet 5.5（更便宜）",m_haiku:"Claude Haiku 5.5（最便宜、最快）",
+ noKey:"在 AI 設定裡填入 API 金鑰即可在這裡生成。沒有金鑰的話，可以複製提示詞貼上到 Claude 或 Gemini 的聊天裡。",
+ generate:"生成新題",generating:"正在生成…最多需要一分鐘左右。",copyPrompt:"複製給 AI 聊天的提示詞",copied:"已複製。請貼上到 Claude 或 Gemini 的新聊天中。",
+ genre:"文章類型",length:"長度",len_s:"短",len_m:"中",len_l:"長",any:"隨機",
+ g_expo:"說明文",g_news:"新聞報導",g_column:"評論",g_essay:"隨筆",g_interview:"採訪",
+ kind:"類型",l_dialogue:"對話",l_news:"新聞",l_lecture:"講座",l_interview:"採訪",
+ task:"題目",w_essay:"作文（TOPIK 第54題）",w_chart:"圖表說明（TOPIK 第53題）",w_fill:"句子填空（TOPIK 第51–52題）",
+ checkAnswers:"核對答案",score:(r,n)=>`${n}題中答對${r}題`,showTr:"顯示譯文",hideTr:"隱藏譯文",highlights:"標出本課單字",glossary:"文中的其他單字",
+ play:"▶ 播放",stop:"■ 停止",speed:"語速",script:"顯示原文",hideScript:"隱藏原文",plays:n=>`已播放${n}次`,
+ noVoice:"這個瀏覽器沒有韓語語音合成，所以這裡無法播放。原文仍然可以看。",
+ yourAnswer:"你的答案",chars:(a,b)=>`含空格${a}字 · 不含空格${b}字`,target:(a,b)=>`目標：${a}–${b}字`,minutes:m=>`約${m}分鐘`,timer:"開始計時",timerStop:"停止計時",
+ feedback:"取得批改",feedbackLoading:"正在閱讀你的答案…",tips:"提示",
+ fbScore:"估計分數",corrections:"修改",strengths:"寫得好的地方",improve:"需要改進",corrected:"修改後的答案",modelAns:"範文",targetsUsed:"用到的本課單字和文法",
+ cat:{particle:"助詞",grammar:"文法",vocabulary:"用詞",collocation:"搭配",spelling:"拼字",spacing:"空格",register:"書面語",structure:"結構",content:"內容"},
+ errKey:"API 金鑰被拒絕。請在 AI 設定裡檢查。",errRate:"請求太多。請稍等後再試。",errNet:"無法連線 AI 服務。請檢查網路。",errRefusal:"AI 拒絕了這個請求。請重新生成。",errCut:"回答被截斷了。請再試一次。",errOther:"出錯了：",errCredit:"API 帳戶餘額不足。",
+ emptyHint:"點選「生成新題」，根據本課主題、單字和文法生成新的練習。",newSentences:"每次由 AI 生成新例句。",needKey:"需要 API 金鑰（在閱讀頁的 AI 設定裡）。",
+ vocab:"本課單字",grammar:"本課文法"
+},
 tr:{
  modes:{guide:"Çalışma rehberi",test:"Kelime testi",read:"Okuma",listen:"Dinleme",write:"Yazma"},
  scope:"Kelimeler",sc_ch:"Bu bölüm",sc_upto:(a,b)=>`${a}–${b}. bölümler`,sc_level:l=>`Tüm ${l}급`,sc_missed:"Sık yanlış yaptığım kelimeler",
@@ -127,7 +157,7 @@ tr:{
  vocab:"Bölüm kelimeleri",grammar:"Bölüm dilbilgisi"
 }
 };
-const LANGNAME={en:"English",ja:"Japanese",zh:"Simplified Chinese",tr:"Turkish"};
+const LANGNAME={en:"English",ja:"Japanese",zh:"Simplified Chinese",tw:"Traditional Chinese as used in Taiwan (Taiwanese vocabulary and phrasing)",tr:"Turkish"};
 const MODELS=[["claude-opus-5-5","m_opus"],["claude-sonnet-5-5","m_sonnet"],["claude-haiku-5-5","m_haiku"]];
 // Gemini model ids from Google's model list (Dec 2026): 3.8 Flash is what Google suggests for new projects
 // Shared library: after deploying worker/ (see worker/README.md), put the Worker's address here,
@@ -899,6 +929,17 @@ zh:{
  tasks:{essay:"一道TOPIK第54题形式的作文题（600–700字）",chart:"一道TOPIK第53题形式的图表说明题（200–300字，数据用表格给出）",fill:"一道TOPIK第51–52题形式的句子填空题（空格为 (㉠) 和 (㉡)）"},
  spin:"为了增加变化，请按以下设定来写，并让人物的背景和性格影响他们的看法和经历：",
  avoid:t=>`本课之前的题组写过这些内容，请不要重复它们的话题、情境或要点：${t}`
+},
+tw:{
+ intro:lv=>`我在延世大學韓國語學堂學習韓語，現在是${lv}級。`,
+ book:(b,lv)=>`教材：새 연세한국어 어휘와 문법 ${b}（延世大學韓國語學堂 ${lv}級）`,
+ chapter:(n,t,tr)=>`第${n}課：${t}（${tr}）`,unit:(id,t)=>`${id}：${t}`,grammar:"文法",vocab:"詞彙",
+ read:(g,a,b)=>`請根據本課主題，用韓語寫一篇新的${g}（約${a}–${b}字），儘量自然地使用本課的單字和文法，並把它們加粗。然後用韓語出5道TOPIK II形式的四選一題，每道題只考一個點（主旨、細節、推斷、填空、含義或態度）。如果出填空題，請在文中用 ( ㉠ ) 標出空格。先不要給出答案。等我回答後再批改，用繁體中文（台灣用語）解析，引用選項內容而不是用編號指代選項，並附上繁體中文（台灣用語）翻譯。`,
+ listen:k=>`請根據本課主題，用韓語寫一段${k}的聽力原文（朗讀約1–2分鐘），使用本課的單字和文法。先用韓語列出5道TOPIK II聽力形式的四選一題，每道題只考一個點，再把原文放在最後，這樣我可以先用語音朗讀聽一遍再看。等我回答後再批改，用繁體中文（台灣用語）解析，引用選項內容而不是用編號指代選項。`,
+ write:d=>`請根據本課主題，用韓語給我出${d}。等我作答。然後給出TOPIK估計分數，列出所有修改（特別注意助詞、用詞和搭配），說明我用到了哪些本課單字和文法，並寫一篇範文。請用繁體中文（台灣用語）說明。`,
+ tasks:{essay:"一道TOPIK第54題形式的作文題（600–700字）",chart:"一道TOPIK第53題形式的圖表說明題（200–300字，資料用表格給出）",fill:"一道TOPIK第51–52題形式的句子填空題（空格為 (㉠) 和 (㉡)）"},
+ spin:"為了增加變化，請按以下設定來寫，並讓人物的背景和性格影響他們的看法和經歷：",
+ avoid:t=>`本課之前的題組寫過這些內容，請不要重複它們的話題、情境或要點：${t}`
 },
 tr:{
  intro:lv=>`Yonsei Üniversitesi Kore Dili Enstitüsü'nde ${lv}급 seviyesinde Korece öğreniyorum.`,
