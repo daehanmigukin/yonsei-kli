@@ -17,7 +17,7 @@ en:{
  noMissed:"No missed words yet. Take a test first.",tooFew:"Not enough words with these settings.",
  stats:(s,a)=>`${s} words tested so far · ${a}% correct`,resetStats:"Reset my history",resetAsk:"Reset your vocab test history on this device?",
  m2wQ:"Which word means this?",w2mQ:"What does this mean?",clozeQ:"Which word fits the blank?",typeQ:"Write the Korean word",
- qt:{main_idea:"Main idea",detail:"Detail",inference:"Inference",fill_blank:"Fill the blank",meaning:"Meaning",attitude:"Attitude"},qp:{numref:"the explanation refers to choices by number",multi:"two questions are merged into one",blank:"the blank isn't marked in the text",options:"the choices or the answer don't line up",type:"wrong question type",quote:"the quoted phrase isn't in the text",empty:"something is missing"},legacyNote:n=>`${n} question${n>1?"s":""} in this saved set ${n>1?"have":"has"} a problem from the older version.`,replaceBad:"Replace those questions",replacing:"Writing new questions…",droppedNote:n=>`${n} question${n>1?"s":""} failed the checks twice and ${n>1?"were":"was"} left out.`,flagged:"Problem:",aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
+ qt:{main_idea:"Main idea",detail:"Detail",inference:"Inference",fill_blank:"Fill the blank",meaning:"Meaning",attitude:"Attitude"},qp:{numref:"the explanation refers to choices by number",multi:"two questions are merged into one",blank:"the blank isn't marked in the text",options:"the choices or the answer don't line up",type:"wrong question type",quote:"the quoted phrase isn't in the text",empty:"something is missing"},legacyNote:n=>`${n} question${n>1?"s":""} in this saved set ${n>1?"have":"has"} a problem from the older version.`,replaceBad:"Replace those questions",replacing:"Writing new questions…",droppedNote:n=>`${n} question${n>1?"s":""} failed the checks twice and ${n>1?"were":"was"} left out.`,flagged:"Problem:",savedSets:n=>`Saved sets (${n})`,retry:"Try this set again",del:"Delete set",delAsk:"Delete this saved set?",retryAsk:"Start this task again? Your answer and feedback on it will be cleared.",notTried:"not tried",draftSaved:"draft",libNote:n=>`Every set you generate is saved in this browser, up to ${n} per chapter and tab, so you can redo it for free.`,evicted:n=>n>1?`Browser storage was full, so the ${n} oldest saved sets were removed.`:"Browser storage was full, so the oldest saved set was removed.",aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
  m_opus:"Claude Opus 5.5 (best Korean)",m_sonnet:"Claude Sonnet 5.5 (cheaper)",m_haiku:"Claude Haiku 5.5 (cheapest, fastest)",
  noKey:"Add an API key in AI settings to generate sets here. Without one, copy the prompt and paste it into a Claude chat.",
  generate:"Generate new set",generating:"Making a new set… this can take up to a minute.",copyPrompt:"Copy prompt for Claude chat",copied:"Copied. Paste it into a new Claude chat.",
@@ -47,7 +47,7 @@ ja:{
  noMissed:"間違えた単語はまだありません。先にテストを受けてください。",tooFew:"この設定では単語が足りません。",
  stats:(s,a)=>`これまで${s}語をテスト · 正答率${a}%`,resetStats:"履歴をリセット",resetAsk:"この端末の単語テスト履歴をリセットしますか？",
  m2wQ:"この意味の単語は？",w2mQ:"この単語の意味は？",clozeQ:"空欄に入る単語は？",typeQ:"韓国語の単語を書いてください",
- qt:{main_idea:"主旨",detail:"内容一致",inference:"推論",fill_blank:"空欄補充",meaning:"意味",attitude:"態度"},qp:{numref:"解説が選択肢を番号で示している",multi:"2つの問題が1つに混ざっている",blank:"本文に空欄の印がない",options:"選択肢と正解が合わない",type:"問題の種類が違う",quote:"引用された語句が本文にない",empty:"内容が欠けている"},legacyNote:n=>`この保存済みセットの${n}問に、旧バージョンの問題があります。`,replaceBad:"その問題を作り直す",replacing:"新しい問題を作成中…",droppedNote:n=>`${n}問は2回とも検証に通らなかったので外しました。`,flagged:"問題点：",aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
+ qt:{main_idea:"主旨",detail:"内容一致",inference:"推論",fill_blank:"空欄補充",meaning:"意味",attitude:"態度"},qp:{numref:"解説が選択肢を番号で示している",multi:"2つの問題が1つに混ざっている",blank:"本文に空欄の印がない",options:"選択肢と正解が合わない",type:"問題の種類が違う",quote:"引用された語句が本文にない",empty:"内容が欠けている"},legacyNote:n=>`この保存済みセットの${n}問に、旧バージョンの問題があります。`,replaceBad:"その問題を作り直す",replacing:"新しい問題を作成中…",droppedNote:n=>`${n}問は2回とも検証に通らなかったので外しました。`,flagged:"問題点：",savedSets:n=>`保存したセット（${n}）`,retry:"このセットをもう一度",del:"セットを削除",delAsk:"この保存済みセットを削除しますか？",retryAsk:"この課題をやり直しますか？答えと添削は消えます。",notTried:"未挑戦",draftSaved:"下書き",libNote:n=>`作ったセットはこのブラウザに保存されます（課・タブごとに最大${n}件）。無料でやり直せます。`,evicted:n=>`ブラウザの保存容量がいっぱいだったので、古い保存セットを${n}件削除しました。`,aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
  m_opus:"Claude Opus 5.5（韓国語が最も自然）",m_sonnet:"Claude Sonnet 5.5（安い）",m_haiku:"Claude Haiku 5.5（最も安く速い）",
  noKey:"ここで生成するにはAI設定でAPIキーを入れてください。キーがない場合は、プロンプトをコピーしてClaudeのチャットに貼り付けてください。",
  generate:"新しく作る",generating:"作成中…最大1分ほどかかります。",copyPrompt:"Claudeチャット用プロンプトをコピー",copied:"コピーしました。新しいClaudeチャットに貼り付けてください。",
@@ -77,7 +77,7 @@ zh:{
  noMissed:"还没有错题。请先做一次测试。",tooFew:"按当前设置单词不够。",
  stats:(s,a)=>`已测试${s}个单词 · 正确率${a}%`,resetStats:"重置记录",resetAsk:"要重置本设备上的单词测试记录吗？",
  m2wQ:"哪个单词是这个意思？",w2mQ:"这个单词是什么意思？",clozeQ:"哪个单词适合填入空格？",typeQ:"写出韩语单词",
- qt:{main_idea:"主旨",detail:"细节",inference:"推断",fill_blank:"填空",meaning:"含义",attitude:"态度"},qp:{numref:"解析用编号指代选项",multi:"两道题混在一起",blank:"文中没有空格标记",options:"选项和答案对不上",type:"题型不对",quote:"引用的句子不在文中",empty:"内容缺失"},legacyNote:n=>`这个已保存的题组中有${n}道题有旧版本的问题。`,replaceBad:"重新生成这些题",replacing:"正在生成新题…",droppedNote:n=>`有${n}道题两次都没通过检查，已去掉。`,flagged:"问题：",aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
+ qt:{main_idea:"主旨",detail:"细节",inference:"推断",fill_blank:"填空",meaning:"含义",attitude:"态度"},qp:{numref:"解析用编号指代选项",multi:"两道题混在一起",blank:"文中没有空格标记",options:"选项和答案对不上",type:"题型不对",quote:"引用的句子不在文中",empty:"内容缺失"},legacyNote:n=>`这个已保存的题组中有${n}道题有旧版本的问题。`,replaceBad:"重新生成这些题",replacing:"正在生成新题…",droppedNote:n=>`有${n}道题两次都没通过检查，已去掉。`,flagged:"问题：",savedSets:n=>`已保存的题组（${n}）`,retry:"重做这个题组",del:"删除题组",delAsk:"要删除这个已保存的题组吗？",retryAsk:"要重做这个题目吗？你的答案和批改会被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的题组都会保存在这个浏览器里（每课每个页签最多${n}个），可以免费重做。`,evicted:n=>`浏览器存储空间已满，已删除${n}个最早保存的题组。`,aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
  m_opus:"Claude Opus 5.5（韩语最好）",m_sonnet:"Claude Sonnet 5.5（更便宜）",m_haiku:"Claude Haiku 5.5（最便宜、最快）",
  noKey:"在 AI 设置里填入 API 密钥即可在这里生成。没有密钥的话，可以复制提示词粘贴到 Claude 聊天里。",
  generate:"生成新题",generating:"正在生成…最多需要一分钟左右。",copyPrompt:"复制给 Claude 聊天的提示词",copied:"已复制。请粘贴到新的 Claude 聊天中。",
@@ -107,7 +107,7 @@ tr:{
  noMissed:"Henüz yanlış kelime yok. Önce bir test çöz.",tooFew:"Bu ayarlarla yeterli kelime yok.",
  stats:(s,a)=>`Şimdiye kadar ${s} kelime · %${a} doğru`,resetStats:"Geçmişimi sıfırla",resetAsk:"Bu cihazdaki kelime testi geçmişin sıfırlansın mı?",
  m2wQ:"Bu anlama gelen kelime hangisi?",w2mQ:"Bu kelime ne demek?",clozeQ:"Boşluğa hangi kelime gelir?",typeQ:"Korece kelimeyi yaz",
- qt:{main_idea:"Ana fikir",detail:"Ayrıntı",inference:"Çıkarım",fill_blank:"Boşluk doldurma",meaning:"Anlam",attitude:"Tutum"},qp:{numref:"açıklama şıklara numarayla atıf yapıyor",multi:"iki soru tek soruda birleşmiş",blank:"boşluk metinde işaretli değil",options:"şıklar ile cevap uyuşmuyor",type:"yanlış soru türü",quote:"alıntılanan ifade metinde yok",empty:"bir kısım eksik"},legacyNote:n=>`Kayıtlı bu setteki ${n} soruda eski sürümden kalan bir sorun var.`,replaceBad:"Bu soruları yeniden üret",replacing:"Yeni sorular yazılıyor…",droppedNote:n=>`${n} soru kontrolleri iki kez geçemediği için çıkarıldı.`,flagged:"Sorun:",aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
+ qt:{main_idea:"Ana fikir",detail:"Ayrıntı",inference:"Çıkarım",fill_blank:"Boşluk doldurma",meaning:"Anlam",attitude:"Tutum"},qp:{numref:"açıklama şıklara numarayla atıf yapıyor",multi:"iki soru tek soruda birleşmiş",blank:"boşluk metinde işaretli değil",options:"şıklar ile cevap uyuşmuyor",type:"yanlış soru türü",quote:"alıntılanan ifade metinde yok",empty:"bir kısım eksik"},legacyNote:n=>`Kayıtlı bu setteki ${n} soruda eski sürümden kalan bir sorun var.`,replaceBad:"Bu soruları yeniden üret",replacing:"Yeni sorular yazılıyor…",droppedNote:n=>`${n} soru kontrolleri iki kez geçemediği için çıkarıldı.`,flagged:"Sorun:",savedSets:n=>`Kayıtlı setler (${n})`,retry:"Bu seti tekrar çöz",del:"Seti sil",delAsk:"Bu kayıtlı set silinsin mi?",retryAsk:"Bu görevi baştan yapmak ister misin? Cevabın ve geri bildirim silinecek.",notTried:"denenmedi",draftSaved:"taslak",libNote:n=>`Ürettiğin her set bu tarayıcıda saklanır (bölüm ve sekme başına en fazla ${n}), böylece ücretsiz tekrar çözebilirsin.`,evicted:n=>`Tarayıcı depolaması dolduğu için en eski ${n} kayıtlı set silindi.`,aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
  m_opus:"Claude Opus 5.5 (en iyi Korece)",m_sonnet:"Claude Sonnet 5.5 (daha ucuz)",m_haiku:"Claude Haiku 5.5 (en ucuz, en hızlı)",
  noKey:"Burada üretmek için AI ayarlarına bir API anahtarı ekle. Anahtar yoksa istemi kopyalayıp bir Claude sohbetine yapıştırabilirsin.",
  generate:"Yeni set üret",generating:"Yeni set hazırlanıyor… bir dakikaya kadar sürebilir.",copyPrompt:"Claude sohbeti için istemi kopyala",copied:"Kopyalandı. Yeni bir Claude sohbetine yapıştır.",
@@ -526,6 +526,80 @@ document.addEventListener("keydown",e=>{
 // GENERATED SETS: reading, listening, writing
 // =====================================================================
 const lastKey=()=>`kli.last.${MODE}.${CTX.lv}-${CTX.n}`;
+// ---- saved sets: every generated set is kept per chapter and mode, so it can be reopened and redone for free ----
+const LIB_MAX=30; // per chapter and mode; the oldest beyond this are dropped
+const libKey=()=>`kli.lib.${MODE}.${CTX.lv}-${CTX.n}`,curKey=()=>`kli.cur.${MODE}.${CTX.lv}-${CTX.n}`;
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let evicted=0;
+function quotaErr(e){return e&&(e.name==="QuotaExceededError"||e.name==="NS_ERROR_DOM_QUOTA_REACHED"||e.code===22||e.code===1014)}
+// the oldest saved set in another chapter or tab
+function oldestElsewhere(keepId){
+  let best=null;
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^kli\.lib\./.test(k)||k===libKey())continue;
+    (store.json(k,[])||[]).forEach(r=>{if(r.id!==keepId&&(!best||(r.at||0)<best.at))best={k,id:r.id,at:r.at||0}})}
+  return best;
+}
+// writes this chapter's list; when browser storage is full, removes the oldest saved sets (here or
+// elsewhere, never the one being saved) until it fits, and counts them so the page can say so
+function writeLib(list,keepId){
+  for(;;){
+    try{localStorage.setItem(libKey(),JSON.stringify(list));return true}
+    catch(e){
+      if(!quotaErr(e))return false;
+      let own=null;list.forEach(r=>{if(r.id!==keepId&&(!own||(r.at||0)<(own.at||0)))own=r});
+      const other=oldestElsewhere(keepId);
+      if(!own&&!other)return false;
+      if(own&&(!other||(own.at||0)<=other.at))list=list.filter(r=>r!==own);
+      else store.put(other.k,store.json(other.k,[]).filter(r=>r.id!==other.id));
+      evicted++;
+    }
+  }
+}
+function loadLib(){
+  let list=store.json(libKey(),[]);
+  // the single "last set" kept by earlier versions moves into the library
+  const last=store.json(lastKey(),null);
+  if(last&&last.item){last.id=last.id||newId();last.at=last.at||Date.now();if(!list.some(r=>r.id===last.id))list.unshift(last);
+    writeLib(list,last.id);store.set(curKey(),last.id);store.del(lastKey())}
+  return list;
+}
+function addToLib(rec){
+  rec.id=newId();rec.at=Date.now();
+  const list=[rec,...loadLib()].slice(0,LIB_MAX);
+  writeLib(list,rec.id);store.set(curKey(),rec.id);
+}
+function save(rec){
+  const list=loadLib(),i=list.findIndex(r=>r.id===rec.id);
+  if(i<0)list.unshift(rec);else list[i]=rec;
+  writeLib(list,rec.id);
+  const o=document.querySelector(`#glib option[value="${rec.id}"]`);if(o)o.textContent=setLabel(rec);
+}
+function deleteSet(id){
+  writeLib(loadLib().filter(r=>r.id!==id));
+  if(store.get(curKey())===id)store.del(curKey());
+}
+// a fresh attempt at a saved set: clear answers, and shuffle the choices again
+function resetSet(rec){
+  rec.sel={};rec.checked=false;rec.plays=0;rec.draft=undefined;rec.fb=null;
+  const qs=rec.item&&rec.item.questions;
+  if(qs)rec.item.questions=qs.map(q=>q.answerText!=null&&q.answer>=0?finalize(q):q);
+  rec.tries=(rec.tries||1)+1;save(rec);
+}
+function setLabel(r){
+  const d=new Date(r.at||0),date=`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  const it=r.item||{};
+  let state;
+  if(MODE==="write")state=r.fb?`${r.fb.score}/${r.fb.max_score}`:(r.draft&&(typeof r.draft==="string"?r.draft.trim():(r.draft.a||r.draft.b)))?T.draftSaved:T.notTried;
+  else state=r.checked?T.score((it.questions||[]).filter((q,i)=>r.sel[i]===q.answer).length,(it.questions||[]).length):T.notTried;
+  const title=MODE==="listen"&&!r.checked?`🎧 ${it.kind||""}`:(it.title||"");
+  return `${date} · ${title} · ${state}`;
+}
+function libHTML(list,cur){
+  if(!list.length)return "";
+  return `<div class="ppanel plib"><label class="pf"><span>${T.savedSets(list.length)}</span><select id="glib">${list.map(r=>`<option value="${esc(r.id)}" ${r.id===cur?"selected":""}>${esc(setLabel(r))}</option>`).join("")}</select></label>
+   <div class="prow"><button class="pbtn" id="gretry">${T.retry}</button><button class="pbtn ghost" id="gdel">${T.del}</button><span class="pmsg" id="glibmsg">${evicted?T.evicted(evicted):""}</span></div>
+   <p class="pnote">${T.libNote(LIB_MAX)}</p></div>`;
+}
 const OPTS={
  read:()=>[["rgenre",T.genre,[["any",T.any],["expo",T.g_expo],["news",T.g_news],["column",T.g_column],["essay",T.g_essay],["interview",T.g_interview]]],["rlen",T.length,[["m",T.len_m],["s",T.len_s],["l",T.len_l]]]],
  listen:()=>[["lkind",T.kind,[["any",T.any],["dialogue",T.l_dialogue],["news",T.l_news],["lecture",T.l_lecture],["interview",T.l_interview]]]],
@@ -541,13 +615,24 @@ function genSetup(){
   const key=store.get("kli.apiKey");
   main.innerHTML=head()+settingsHTML()+`<div class="ppanel">${opts}
    <div class="prow"><button class="pbtn primary" id="ggen" ${key?"":"disabled"}>${T.generate}</button><button class="pbtn" id="gcopy">${T.copyPrompt}</button><span class="pmsg" id="gmsg">${key?"":T.noKey}</span></div></div>
-   <div id="pout"></div>`;
+   ${libHTML(loadLib(),store.get(curKey()))}<div id="pout"></div>`;
+  evicted=0;
   bindSettings();
   OPTS[MODE]().forEach(([id])=>document.getElementById(id).onchange=()=>{const c=store.json(`kli.cfg.${MODE}`,{});c[id]=val(id);store.put(`kli.cfg.${MODE}`,c)});
   document.getElementById("ggen").onclick=generate;
   document.getElementById("gcopy").onclick=copyPrompt;
-  const last=store.json(lastKey(),null);
-  if(last&&last.item)showSet(last);else document.getElementById("pout").innerHTML=`<p class="empty">${T.emptyHint}</p>`;
+  const list=loadLib(),cur=list.find(r=>r.id===store.get(curKey()))||list[0];
+  if(cur&&cur.item)showSet(cur);else document.getElementById("pout").innerHTML=`<p class="empty">${T.emptyHint}</p>`;
+  const sel=document.getElementById("glib");
+  if(sel){
+    sel.onchange=()=>{store.set(curKey(),sel.value);stopAudio();const r=loadLib().find(x=>x.id===sel.value);if(r)showSet(r)};
+    document.getElementById("gretry").onclick=()=>{
+      const r=loadLib().find(x=>x.id===sel.value);if(!r)return;
+      if(MODE==="write"&&(r.fb||(r.draft&&JSON.stringify(r.draft).replace(/[\s"{}:ab,]/g,"")))&&!confirm(T.retryAsk))return;
+      resetSet(r);stopAudio();genSetup();
+    };
+    document.getElementById("gdel").onclick=()=>{if(!confirm(T.delAsk))return;deleteSet(sel.value);stopAudio();genSetup()};
+  }
 }
 function choice(id,map){const v=val(id);return v==="any"?pick(Object.keys(map)):v}
 function request(){
@@ -578,8 +663,8 @@ async function generate(){
     if(r.plan)dropped=await buildQuestions(r.I,item,MODE,r.plan);
     remember(item.title,item.summary);
     if(r.spin)rememberSpin(r.spin);
-    const rec={item,sel:{},checked:false,v:2,dropped,spin:r.spin};store.put(lastKey(),rec);
-    msg.textContent="";showSet(rec);
+    const rec={item,sel:{},checked:false,v:2,dropped,spin:r.spin};addToLib(rec);
+    genSetup();
   }catch(e){msg.innerHTML=errText(e)}
   btn.disabled=false;
 }
@@ -648,7 +733,6 @@ function copyPrompt(){
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done));else fallbackCopy(text,done);
 }
 function fallbackCopy(text,done){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}
-function save(rec){store.put(lastKey(),rec)}
 function showSet(rec){
   const out=document.getElementById("pout");
   if(MODE!=="write")checkSaved(rec);

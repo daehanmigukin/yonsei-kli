@@ -19,7 +19,7 @@ The tabs under the title switch between the study guide and four practice modes.
 
 To keep sets from feeling the same, each new reading or listening set gets random picks the page makes, favouring ones it hasn't used lately for that chapter: which unit to focus on, an angle (18, such as a personal story, survey results, a debate, a comparison with other countries, an unexpected side effect), a tone (16, such as reflective, funny, surprising, sad, satirical) and the people in it (20 backgrounds, each with two of 24 personality traits that shape their opinion and experience). Each set also saves a one-line summary, and the last 10 summaries for that chapter are sent as things not to repeat. The picks show as tags once you check your answers. History is kept per browser, so a phone and a laptop don't know about each other's sets.
 
-The last set for each chapter stays on the page (with your answers and writing draft) until you generate a new one.
+Every generated set is saved in the browser (localStorage), up to 30 per chapter and tab, with your answers, writing draft and feedback. **Saved sets** lists them with the date, title and your score; picking one opens it without a new API call, **Try this set again** clears your answers (and shuffles the choices again) for another attempt, and **Delete set** removes it. Browsers usually allow about 5 MB per site; if storage fills up, the oldest saved sets anywhere on the site are removed first and the page says how many. A listening set reopened later plays through Google again if a Google key is set (the audio itself isn't stored); the browser voice costs nothing.
 
 ### Keys
 
