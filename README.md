@@ -15,7 +15,7 @@ The tabs under the title switch between the study guide and four practice modes.
 - **Reading** makes a new passage on the chapter's theme (explanatory text, news article, column, essay or interview) that uses the chapter's words and grammar, with 5 TOPIK II-style questions, explanations, a glossary and a translation.
 - **Listening** makes a new conversation, news report, lecture or interview script with 5 TOPIK II-style questions. Play it, then check your answers; the script and translation open after checking.
 - **Writing** makes a TOPIK-style task on the chapter's theme: Q54 essay, Q53 data description (with a chart) or Q51–52 fill-in. Write your answer with a live character count and an optional timer, then get an estimated score, every correction (particles, word choice, collocations, written style), the chapter words and grammar you used, your text corrected and a model answer.
-- The vocab test can also use **new sentences by Claude** each time instead of the textbook ones.
+- The vocab test can also use **new sentences by the AI** (Claude or Gemini) each time instead of the textbook ones.
 
 To keep sets from feeling the same, each new reading or listening set gets random picks the page makes, favouring ones it hasn't used lately for that chapter: which unit to focus on, an angle (18, such as a personal story, survey results, a debate, a comparison with other countries, an unexpected side effect), a tone (16, such as reflective, funny, surprising, sad, satirical) and the people in it (20 backgrounds, each with two of 24 personality traits that shape their opinion and experience). Each set also saves a one-line summary, and the last 10 summaries for that chapter are sent as things not to repeat. The picks show as tags once you check your answers. History is kept per browser, so a phone and a laptop don't know about each other's sets.
 
@@ -23,23 +23,25 @@ Every generated set is saved in the browser (localStorage), up to 30 per chapter
 
 ### Keys
 
-Reading, listening, writing and the new-sentence vocab test call Claude directly from your browser with your own API key. Open **AI settings** on any of those tabs:
+Reading, listening, writing and the new-sentence vocab test call an AI directly from your browser with your own API key. Open **AI settings** on any of those tabs and pick the **AI provider**: Claude (Anthropic) or Gemini (Google). Everything works the same with either one: the answer checks, the fix-only-the-broken-questions retry, prompts in your language, the random angle/tone/characters and saved sets.
 
-- **Anthropic API key** (needed for generating). Get one from the Claude Console at https://platform.claude.com. Usage is billed to that account per request; a claude.ai subscription doesn't cover it.
+- **Anthropic API key** (for Claude). Get one from the Claude Console at https://platform.claude.com. Usage is billed to that account per request; a claude.ai subscription doesn't cover it.
 - **Model**: Claude Opus 5.5 (default, best Korean), Claude Sonnet 5.5 or Claude Haiku 5.5 (cheaper and faster).
+- **Gemini API key** (for Gemini). Make one in Google AI Studio on its API Keys page (https://aistudio.google.com/apikey) with **Create API key**. Usage limits and billing are set by Google for that key.
+- **Gemini model**: Gemini 3.8 Flash (default), Gemini 4 Argon (Google's top model, slower and pricier) or Gemini 3.5 Flash-Lite (cheapest). Both keys can be saved; switching the provider doesn't delete the other key.
 - **Google Cloud Text-to-Speech API key** (optional). With it, listening scripts are read by Google's Korean voices: Chirp 3 HD where your key has them, otherwise Neural2, WaveNet or Standard, with a female and a male voice for two speakers. To make one, create a Google Cloud project, enable the Cloud Text-to-Speech API, and create an API key under Credentials. Google asks for a billing account, and bills past its monthly free amount. It's a good idea to restrict the key to the Text-to-Speech API and to this site's address.
 - Without a Google key, listening uses the browser's own Korean text-to-speech voice, if the device has one.
 
-Keys are saved only in that browser (localStorage) and sent only to `api.anthropic.com` and `texttospeech.googleapis.com`. Each person who uses the site enters their own keys. **Remove keys** deletes them.
+Keys are saved only in that browser (localStorage) and sent only to `api.anthropic.com`, `generativelanguage.googleapis.com` (Gemini) and `texttospeech.googleapis.com`. Each person who uses the site enters their own keys. **Remove keys** deletes them.
 
-Without an Anthropic key, **Copy prompt for Claude chat** copies a ready prompt with the chapter's theme, words and grammar to paste into a Claude chat, which then quizzes you there.
+Without a key for the chosen provider, **Copy prompt for an AI chat** copies a ready prompt with the chapter's theme, words and grammar to paste into a Claude or Gemini chat, which then quizzes you there.
 
 ## Files
 
 - `index.html` – the page
 - `app.js` – page logic (books, chapters, search, language switch, hide-translation quiz mode, practice tabs)
-- `practice.js` – the practice tabs: vocab test, and reading / listening / writing sets generated by Claude
-- `vendor/anthropic-sdk.js` – the Anthropic SDK bundled for the browser (see `vendor/README.md`)
+- `practice.js` – the practice tabs: vocab test, and reading / listening / writing sets generated by Claude or Gemini
+- `vendor/anthropic-sdk.js`, `vendor/gemini-sdk.js` – the Anthropic and Google Gen AI SDKs bundled for the browser (see `vendor/README.md`)
 - `guide-en.js`, `guide-ja.js`, `guide-zh.js`, `guide-tr.js` – 4급 content, one file per language
 - `guide5-en.js`, `guide5-ja.js`, `guide5-zh.js`, `guide5-tr.js` – 5급 content, one file per language
 

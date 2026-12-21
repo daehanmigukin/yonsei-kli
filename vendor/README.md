@@ -13,3 +13,12 @@ export { betaJSONSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/beta/json-
 JS
 npx esbuild entry.mjs --bundle --format=esm --platform=browser --minify --legal-comments=eof --outfile=../vendor/anthropic-sdk.js
 ```
+
+`gemini-sdk.js` is Google's official Gen AI SDK (`@google/genai` 3.12.0, Apache-2.0, license in `gemini-sdk.LICENSE`) bundled the same way. `practice.js` loads it only when the provider is Gemini.
+
+```sh
+mkdir gemini-build && cd gemini-build
+npm init -y && npm i @google/genai@3.12.0 esbuild
+echo "export { GoogleGenAI, ApiError } from '@google/genai';" > entry.mjs
+npx esbuild entry.mjs --bundle --format=esm --platform=browser --minify --legal-comments=eof --outfile=../vendor/gemini-sdk.js
+```
