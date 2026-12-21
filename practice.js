@@ -17,7 +17,7 @@ en:{
  noMissed:"No missed words yet. Take a test first.",tooFew:"Not enough words with these settings.",
  stats:(s,a)=>`${s} words tested so far · ${a}% correct`,resetStats:"Reset my history",resetAsk:"Reset your vocab test history on this device?",
  m2wQ:"Which word means this?",w2mQ:"What does this mean?",clozeQ:"Which word fits the blank?",typeQ:"Write the Korean word",
- aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
+ qt:{main_idea:"Main idea",detail:"Detail",inference:"Inference",fill_blank:"Fill the blank",meaning:"Meaning",attitude:"Attitude"},qp:{numref:"the explanation refers to choices by number",multi:"two questions are merged into one",blank:"the blank isn't marked in the text",options:"the choices or the answer don't line up",type:"wrong question type",quote:"the quoted phrase isn't in the text",empty:"something is missing"},legacyNote:n=>`${n} question${n>1?"s":""} in this saved set ${n>1?"have":"has"} a problem from the older version.`,replaceBad:"Replace those questions",replacing:"Writing new questions…",droppedNote:n=>`${n} question${n>1?"s":""} failed the checks twice and ${n>1?"were":"was"} left out.`,flagged:"Problem:",aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
  m_opus:"Claude Opus 5.5 (best Korean)",m_sonnet:"Claude Sonnet 5.5 (cheaper)",m_haiku:"Claude Haiku 5.5 (cheapest, fastest)",
  noKey:"Add an API key in AI settings to generate sets here. Without one, copy the prompt and paste it into a Claude chat.",
  generate:"Generate new set",generating:"Making a new set… this can take up to a minute.",copyPrompt:"Copy prompt for Claude chat",copied:"Copied. Paste it into a new Claude chat.",
@@ -47,7 +47,7 @@ ja:{
  noMissed:"間違えた単語はまだありません。先にテストを受けてください。",tooFew:"この設定では単語が足りません。",
  stats:(s,a)=>`これまで${s}語をテスト · 正答率${a}%`,resetStats:"履歴をリセット",resetAsk:"この端末の単語テスト履歴をリセットしますか？",
  m2wQ:"この意味の単語は？",w2mQ:"この単語の意味は？",clozeQ:"空欄に入る単語は？",typeQ:"韓国語の単語を書いてください",
- aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
+ qt:{main_idea:"主旨",detail:"内容一致",inference:"推論",fill_blank:"空欄補充",meaning:"意味",attitude:"態度"},qp:{numref:"解説が選択肢を番号で示している",multi:"2つの問題が1つに混ざっている",blank:"本文に空欄の印がない",options:"選択肢と正解が合わない",type:"問題の種類が違う",quote:"引用された語句が本文にない",empty:"内容が欠けている"},legacyNote:n=>`この保存済みセットの${n}問に、旧バージョンの問題があります。`,replaceBad:"その問題を作り直す",replacing:"新しい問題を作成中…",droppedNote:n=>`${n}問は2回とも検証に通らなかったので外しました。`,flagged:"問題点：",aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
  m_opus:"Claude Opus 5.5（韓国語が最も自然）",m_sonnet:"Claude Sonnet 5.5（安い）",m_haiku:"Claude Haiku 5.5（最も安く速い）",
  noKey:"ここで生成するにはAI設定でAPIキーを入れてください。キーがない場合は、プロンプトをコピーしてClaudeのチャットに貼り付けてください。",
  generate:"新しく作る",generating:"作成中…最大1分ほどかかります。",copyPrompt:"Claudeチャット用プロンプトをコピー",copied:"コピーしました。新しいClaudeチャットに貼り付けてください。",
@@ -77,7 +77,7 @@ zh:{
  noMissed:"还没有错题。请先做一次测试。",tooFew:"按当前设置单词不够。",
  stats:(s,a)=>`已测试${s}个单词 · 正确率${a}%`,resetStats:"重置记录",resetAsk:"要重置本设备上的单词测试记录吗？",
  m2wQ:"哪个单词是这个意思？",w2mQ:"这个单词是什么意思？",clozeQ:"哪个单词适合填入空格？",typeQ:"写出韩语单词",
- aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
+ qt:{main_idea:"主旨",detail:"细节",inference:"推断",fill_blank:"填空",meaning:"含义",attitude:"态度"},qp:{numref:"解析用编号指代选项",multi:"两道题混在一起",blank:"文中没有空格标记",options:"选项和答案对不上",type:"题型不对",quote:"引用的句子不在文中",empty:"内容缺失"},legacyNote:n=>`这个已保存的题组中有${n}道题有旧版本的问题。`,replaceBad:"重新生成这些题",replacing:"正在生成新题…",droppedNote:n=>`有${n}道题两次都没通过检查，已去掉。`,flagged:"问题：",aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
  m_opus:"Claude Opus 5.5（韩语最好）",m_sonnet:"Claude Sonnet 5.5（更便宜）",m_haiku:"Claude Haiku 5.5（最便宜、最快）",
  noKey:"在 AI 设置里填入 API 密钥即可在这里生成。没有密钥的话，可以复制提示词粘贴到 Claude 聊天里。",
  generate:"生成新题",generating:"正在生成…最多需要一分钟左右。",copyPrompt:"复制给 Claude 聊天的提示词",copied:"已复制。请粘贴到新的 Claude 聊天中。",
@@ -107,7 +107,7 @@ tr:{
  noMissed:"Henüz yanlış kelime yok. Önce bir test çöz.",tooFew:"Bu ayarlarla yeterli kelime yok.",
  stats:(s,a)=>`Şimdiye kadar ${s} kelime · %${a} doğru`,resetStats:"Geçmişimi sıfırla",resetAsk:"Bu cihazdaki kelime testi geçmişin sıfırlansın mı?",
  m2wQ:"Bu anlama gelen kelime hangisi?",w2mQ:"Bu kelime ne demek?",clozeQ:"Boşluğa hangi kelime gelir?",typeQ:"Korece kelimeyi yaz",
- aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
+ qt:{main_idea:"Ana fikir",detail:"Ayrıntı",inference:"Çıkarım",fill_blank:"Boşluk doldurma",meaning:"Anlam",attitude:"Tutum"},qp:{numref:"açıklama şıklara numarayla atıf yapıyor",multi:"iki soru tek soruda birleşmiş",blank:"boşluk metinde işaretli değil",options:"şıklar ile cevap uyuşmuyor",type:"yanlış soru türü",quote:"alıntılanan ifade metinde yok",empty:"bir kısım eksik"},legacyNote:n=>`Kayıtlı bu setteki ${n} soruda eski sürümden kalan bir sorun var.`,replaceBad:"Bu soruları yeniden üret",replacing:"Yeni sorular yazılıyor…",droppedNote:n=>`${n} soru kontrolleri iki kez geçemediği için çıkarıldı.`,flagged:"Sorun:",aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
  m_opus:"Claude Opus 5.5 (en iyi Korece)",m_sonnet:"Claude Sonnet 5.5 (daha ucuz)",m_haiku:"Claude Haiku 5.5 (en ucuz, en hızlı)",
  noKey:"Burada üretmek için AI ayarlarına bir API anahtarı ekle. Anahtar yoksa istemi kopyalayıp bir Claude sohbetine yapıştırabilirsin.",
  generate:"Yeni set üret",generating:"Yeni set hazırlanıyor… bir dakikaya kadar sürebilir.",copyPrompt:"Claude sohbeti için istemi kopyala",copied:"Kopyalandı. Yeni bir Claude sohbetine yapıştır.",
@@ -250,12 +250,18 @@ function remember(title){
 const S=(props,req)=>({type:"object",properties:props,required:req||Object.keys(props),additionalProperties:false});
 const str=d=>d?{type:"string",description:d}:{type:"string"};
 const arr=(items,d)=>d?{type:"array",items,description:d}:{type:"array",items};
-const Q=()=>arr(S({
-  question:str("The question, in Korean, TOPIK II style"),
-  options:arr(str(),"Exactly 4 answer choices in Korean"),
-  answer:{type:"integer",description:"0-based index of the correct choice"},
-  explanation:str("Why the answer is right and the others are wrong, in the learner's language")
-}),"5 multiple-choice questions mixing main idea, details and inference");
+// Each question has exactly one type. The answer is given as the text of the correct choice (the page
+// shuffles the choices and works out the number itself), and explanations quote choices instead of
+// numbering them, so the numbers in an explanation can never disagree with the ①–④ on screen.
+const QTYPES=["main_idea","detail","inference","fill_blank","meaning","attitude"];
+const QITEM=()=>S({
+  type:{type:"string",enum:QTYPES,description:"The one thing this question tests"},
+  question:str("One TOPIK II-style question in Korean that asks exactly one thing"),
+  options:arr(str(),"Exactly 4 answer choices in Korean, all different"),
+  answer:str("The correct choice, copied exactly from options"),
+  explanation:str("Why the correct choice is right and the others are wrong, in the learner's language. Refer to choices only by quoting their text; never by number, letter or position")
+});
+const Q=()=>arr(QITEM(),"The questions, one per planned type, in the planned order");
 const GLOSS=arr(S({word:str("Korean word"),meaning:str("Meaning in the learner's language")}),"Words in the text that are above this level or not in the chapter list, up to 8");
 const SCHEMA={
  read:S({title:str("Korean title"),genre:str("Text type, in Korean"),
@@ -510,11 +516,13 @@ function request(){
   const I=chapterInfo(CTX);
   if(MODE==="read"){
     const g=choice("rgenre",GENRE_KO),len=LEN[val("rlen")];
-    return {I,genre:g,user:infoText(I)+`\n\nWrite a new reading set: a ${GENRE_KO[g]} of about ${len[0]}–${len[1]} Korean characters on this chapter's theme, in written style (-다 체 for expository texts and articles). Then 5 TOPIK II-style multiple-choice questions on it, with the correct choice placed at varied positions.`+avoidLine()};
+    const plan=planTypes("read");
+    return {I,genre:g,plan,user:infoText(I)+`\n\nWrite a new reading set: a ${GENRE_KO[g]} of about ${len[0]}–${len[1]} Korean characters on this chapter's theme, in written style (-다 체 for expository texts and articles). Then TOPIK II-style multiple-choice questions on it.\n${qRules("read",plan)}`+avoidLine()};
   }
   if(MODE==="listen"){
     const k=choice("lkind",KIND_KO);
-    return {I,kind:k,user:infoText(I)+`\n\nWrite a new listening set: a ${KIND_KO[k]} script on this chapter's theme, about 1–2 minutes when read aloud (roughly 400–600 characters), in natural spoken Korean for that situation. It will be read aloud by text-to-speech, so write numbers the way they are said and avoid symbols. Then 5 TOPIK II listening-style multiple-choice questions, with the correct choice placed at varied positions.`+avoidLine()};
+    const plan=planTypes("listen");
+    return {I,kind:k,plan,user:infoText(I)+`\n\nWrite a new listening set: a ${KIND_KO[k]} script on this chapter's theme, about 1–2 minutes when read aloud (roughly 400–600 characters), in natural spoken Korean for that situation. It will be read aloud by text-to-speech, so write numbers the way they are said and avoid symbols. Then TOPIK II listening-style multiple-choice questions on it.\n${qRules("listen",plan)}`+avoidLine()};
   }
   const t=val("wtask");
   const how={essay:"a TOPIK Q54-style essay task (600–700 characters, about 50 minutes) on a debatable or reflective question from this chapter's theme, with 2–3 points the essay must cover. Leave data empty.",
@@ -528,8 +536,10 @@ async function generate(){
   try{
     const item=await claude({system:sysPrompt(r.I),user:r.user,schema:SCHEMA[MODE]});
     if(MODE==="write")item.task=r.task;
+    let dropped=0;
+    if(r.plan)dropped=await buildQuestions(r.I,item,MODE,r.plan);
     remember(item.title);
-    const rec={item,sel:{},checked:false};store.put(lastKey(),rec);
+    const rec={item,sel:{},checked:false,v:2,dropped};store.put(lastKey(),rec);
     msg.textContent="";showSet(rec);
   }catch(e){msg.innerHTML=errText(e)}
   btn.disabled=false;
@@ -537,8 +547,8 @@ async function generate(){
 function copyPrompt(){
   const r=request(),I=r.I;
   let ask;
-  if(MODE==="read")ask=`Please write a new ${GENRE_KO[r.genre]} in Korean (about ${LEN[val("rlen")].join("–")} characters) on this chapter's theme, using as many of the chapter's words and grammar points as fit naturally, and bold them. Then give me 5 TOPIK II-style multiple-choice questions in Korean. Don't show the answers. When I reply with mine, grade them and explain in ${LANGNAME[L]}, and give me a translation.`;
-  else if(MODE==="listen")ask=`Please write a ${KIND_KO[r.kind]} listening script in Korean (about 1–2 minutes spoken) on this chapter's theme, using the chapter's words and grammar. First list 5 TOPIK II listening-style multiple-choice questions in Korean, then put the script at the very end so I can play it with text-to-speech before reading it. When I reply with my answers, grade them and explain in ${LANGNAME[L]}.`;
+  if(MODE==="read")ask=`Please write a new ${GENRE_KO[r.genre]} in Korean (about ${LEN[val("rlen")].join("–")} characters) on this chapter's theme, using as many of the chapter's words and grammar points as fit naturally, and bold them. Then give me 5 TOPIK II-style multiple-choice questions in Korean, each asking exactly one thing (main idea, detail, inference, fill the blank, meaning or attitude). If you use a fill-in-the-blank question, mark the blank in the text as ( ㉠ ). Don't show the answers. When I reply with mine, grade them and explain in ${LANGNAME[L]}, quoting the choices rather than numbering them, and give me a translation.`;
+  else if(MODE==="listen")ask=`Please write a ${KIND_KO[r.kind]} listening script in Korean (about 1–2 minutes spoken) on this chapter's theme, using the chapter's words and grammar. First list 5 TOPIK II listening-style multiple-choice questions in Korean, each asking exactly one thing, then put the script at the very end so I can play it with text-to-speech before reading it. When I reply with my answers, grade them and explain in ${LANGNAME[L]}.`;
   else ask=`Please give me ${{essay:"a TOPIK Q54-style essay task (600–700 characters)",chart:"a TOPIK Q53-style data description task (200–300 characters), with the data as a table",fill:"a TOPIK Q51/52-style fill-in task with blanks (㉠) and (㉡)"}[r.task]} on this chapter's theme, in Korean. Wait for my answer. Then give an estimated TOPIK score, list every correction (paying close attention to particles, word choice and collocations), say which chapter words and grammar I used, and write a model answer. Explain in ${LANGNAME[L]}.`;
   const text=`I'm studying Korean at Yonsei Korean Language Institute, level ${I.lv}급.\n${infoText(I)}\n\n${ask}`+avoidLine();
   const done=()=>{document.getElementById("gmsg").textContent=T.copied};
@@ -548,12 +558,109 @@ function fallbackCopy(text,done){const ta=document.createElement("textarea");ta.
 function save(rec){store.put(lastKey(),rec)}
 function showSet(rec){
   const out=document.getElementById("pout");
+  if(MODE!=="write")checkSaved(rec);
   if(MODE==="read")readView(out,rec);else if(MODE==="listen")listenView(out,rec);else writeView(out,rec);
+}
+
+// ---- question checks: one type per question, answers by text, no numbered explanations ----
+const QRULES={
+ main_idea:"asks for the main idea or topic (e.g. 이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.)",
+ detail:"asks which choice matches the content (e.g. 들은 내용과 같은 것을 고르십시오.)",
+ inference:"asks what can be inferred, such as the reason, purpose or what comes next (e.g. 이 글을 통해 알 수 있는 것을 고르십시오.)",
+ fill_blank:"asks what fits the blank ( ㉠ ), which appears exactly once in the text (e.g. ( ㉠ )에 들어갈 내용으로 가장 알맞은 것을 고르십시오.)",
+ meaning:"asks what a phrase means, quoting a phrase that appears word for word in the text (e.g. '…'의 의미로 가장 알맞은 것을 고르십시오.)",
+ attitude:"asks about the writer's or speaker's attitude or feeling (e.g. 글쓴이의 태도로 가장 알맞은 것을 고르십시오.)"
+};
+function planTypes(mode){
+  const extra=mode==="read"?["fill_blank","meaning","attitude","detail"]:["detail","attitude","meaning"];
+  return ["main_idea","detail","inference",...shuffle(extra).slice(0,2)];
+}
+function qRules(mode,plan){
+  return `Write exactly ${plan.length} questions, in this order, one per type: ${plan.join(", ")}.
+Each question asks exactly one thing, in one sentence: never join two questions or two instructions in one item.
+Types: ${plan.filter((t,i)=>plan.indexOf(t)===i).map(t=>`${t} ${QRULES[t]}`).join("; ")}.
+${mode==="read"?(plan.includes("fill_blank")?"Mark the blank in the passage as ( ㉠ ), exactly once, and don't mark it with ** or any circled number like ①–④. ":"Don't put any blank in the passage. "):"Listening has no fill-in-the-blank questions. "}Give 4 different choices per question and put the correct one's exact text in answer. In explanations, quote the choices' text; never refer to them by number, letter or position, because the page shuffles them.`;
+}
+const NUMREF=/[①②③④⑤]|\b(?:option|choice|answer|alternative)\s*#?\(?\s*(?:[1-5]|[a-e])\b|\(\s*(?:[1-5]|[a-d])\s*\)|\b(?:first|second|third|fourth|last)\s+(?:option|choice|answer)\b|(?:選択肢|选项|선택지|보기|答案|seçenek|şık)\s*[1-5a-eA-E]|[1-5]\s*(?:번|番|号|つ目)|第\s*[一二三四1-5]\s*(?:个|項|项|番)|\b[1-5]\.\s*(?:seçenek|şık)|(?:첫|두|세|네)\s*번째/i;
+const unquote=s=>String(s).replace(/'[^']*'|‘[^’]*’|“[^”]*”|"[^"]*"|「[^」]*」|『[^』]*』/g," ");
+const quotes=s=>[...String(s).matchAll(/'([^']+)'|‘([^’]+)’|“([^”]+)”|"([^"]+)"|「([^」]+)」|『([^』]+)』/g)].map(m=>m.slice(1).find(Boolean));
+const ASK=/(고르십시오|고르세요|답하십시오\s*$|무엇|어느|어떤|어떻|왜|누구|언제|어디|몇|것은\s*$|습니까\s*$|까\s*$)/;
+function askCount(q){
+  return unquote(q).split(/[.?!。？]+/).map(x=>x.trim()).filter(x=>x&&ASK.test(x)&&!/^다음을\s*(듣고|읽고)/.test(x)).length;
+}
+function setText(item){return String(item.passage||(item.lines||[]).map(l=>l.text).join("\n")).replace(/\*\*/g,"")}
+// returns a problem key from T.qp, or "" when the question is fine
+function qProblem(q,text,mode,want,legacy){
+  if(!q||!q.question||!q.explanation||!Array.isArray(q.options))return "empty";
+  if(!legacy&&(!QTYPES.includes(q.type)||(want&&q.type!==want)||(mode==="listen"&&q.type==="fill_blank")))return "type";
+  const opts=q.options.map(norm),ans=norm(q.answerText!=null?q.answerText:q.answer);
+  if(q.options.length!==4||opts.some(o=>!o)||new Set(opts).size!==4||opts.filter(o=>o===ans).length!==1)return "options";
+  if(askCount(q.question)>1)return "multi";
+  const t=norm(text),marks=String(q.question).match(/[㉠㉡㉢①②③④⑤]/g)||[];
+  if(q.type==="fill_blank"||marks.length){
+    if(!marks.length||marks.some(m=>!text.includes(m)))return "blank";
+    if(!legacy&&(q.type!=="fill_blank"||marks.some(m=>m!=="㉠")||text.split("㉠").length!==2))return q.type==="fill_blank"?"blank":"multi";
+  }
+  if(q.type==="meaning"){const qs=quotes(q.question);if(!qs.length||!qs.some(x=>t.includes(norm(x))))return "quote"}
+  if(NUMREF.test(q.explanation))return "numref";
+  return "";
+}
+// shuffle the choices and point answer at the right one; keeps the correct text in answerText
+function finalize(q){
+  const at=q.answerText!=null?q.answerText:q.answer;
+  const opts=shuffle(q.options);
+  return {type:q.type,question:q.question,options:opts,answer:opts.findIndex(o=>norm(o)===norm(at)),answerText:at,explanation:q.explanation};
+}
+// keeps good questions; asks Claude again only for the ones that failed, at most twice
+async function repairQuestions(I,item,slots,mode){
+  const text=setText(item);let dropped=0;
+  for(let round=0;round<2&&slots.some(s=>!s.q);round++){
+    const need=slots.filter(s=>!s.q),plan=need.map(s=>s.want||"detail");
+    const keep=slots.filter(s=>s.q).map(s=>s.q.question);
+    const out=await claude({system:sysPrompt(I),schema:S({questions:Q()}),
+      user:infoText(I)+`\n\nHere is the ${mode==="read"?"reading passage":"listening script"} you wrote:\n<text>\n${text}\n</text>\n${keep.length?`\nThese questions are already set, so don't repeat them:\n${keep.join("\n")}\n`:""}\n${qRules(mode,plan).replace(/Mark the blank in the passage[^.]*\.|Don't put any blank in the passage\./,"")}`});
+    const got=out.questions||[];
+    need.forEach((s,i)=>{const q=got[i];if(q&&!qProblem(q,text,mode,s.want))s.q=q});
+  }
+  slots.forEach(s=>{if(!s.q)dropped++});
+  return dropped;
+}
+async function buildQuestions(I,item,mode,plan){
+  const text=setText(item),raw=item.questions||[];
+  // with ( ㉠ ) in the passage, keep a fill_blank slot so the blank gets asked about
+  if(mode==="read"&&text.includes("㉠")&&!plan.includes("fill_blank"))plan[plan.length-1]="fill_blank";
+  const slots=plan.map((want,i)=>{const q=raw[i];return {want,q:q&&!qProblem(q,text,mode,want)?q:null}});
+  const dropped=await repairQuestions(I,item,slots,mode);
+  item.questions=slots.filter(s=>s.q).map(s=>finalize(s.q));
+  return dropped;
+}
+// saved sets from before these checks: keep the answer key, flag what fails, offer to replace
+function checkSaved(rec){
+  if(!rec.item||!rec.item.questions||rec.v===2)return;
+  const text=setText(rec.item);
+  rec.item.questions.forEach(q=>{if(q.answerText==null&&Number.isInteger(q.answer))q.answerText=q.options[q.answer];q.flag=qProblem(q,text,MODE,null,true)});
+  rec.v=2;save(rec);
+}
+async function replaceFlagged(rec,redraw,msgEl){
+  const I=chapterInfo(CTX),it=rec.item,text=setText(it);
+  const bad=it.questions.map((q,i)=>q.flag?i:-1).filter(i=>i>=0);
+  const cycle=["detail","inference","main_idea","attitude","meaning"];
+  const slots=bad.map((i,k)=>({i,want:MODE==="read"&&text.includes("㉠")&&/㉠/.test(it.questions[i].question)?"fill_blank":cycle[k%cycle.length],q:null}));
+  msgEl.textContent=T.replacing;
+  try{
+    const dropped=await repairQuestions(I,it,slots,MODE);
+    const fresh=new Map(slots.filter(s=>s.q).map(s=>[s.i,finalize(s.q)]));
+    it.questions=it.questions.map((q,i)=>fresh.has(i)?fresh.get(i):q).filter((q,i)=>!bad.includes(i)||fresh.has(i));
+    rec.sel={};rec.checked=false;rec.dropped=dropped;save(rec);redraw();
+  }catch(e){msgEl.innerHTML=errText(e)}
 }
 
 // ---- shared question block ----
 function questionsHTML(item,rec){
-  return `<ol class="pqlist">${item.questions.map((q,i)=>`<li><p lang="ko">${esc(q.question)}</p><div class="opts">${q.options.map((o,j)=>{
+  const nbad=item.questions.filter(q=>q.flag).length;
+  return (nbad?`<div class="pwarn"><p>${T.legacyNote(nbad)}</p>${store.get("kli.apiKey")?`<div class="prow"><button class="pbtn" id="qfix">${T.replaceBad}</button><span class="pmsg" id="qfixmsg"></span></div>`:`<p class="pnote">${T.needKey}</p>`}</div>`:"")+
+   (rec.dropped?`<p class="pnote">${T.droppedNote(rec.dropped)}</p>`:"")+
+   `<ol class="pqlist">${item.questions.map((q,i)=>`<li>${q.type&&T.qt[q.type]?`<span class="tag">${T.qt[q.type]}</span>`:""}${q.flag?` <span class="pflag">⚠ ${T.flagged} ${T.qp[q.flag]||q.flag}</span>`:""}<p lang="ko">${esc(q.question)}</p><div class="opts">${q.options.map((o,j)=>{
     let cls="opt";if(rec.sel[i]===j)cls+=" sel";if(rec.checked){if(j===q.answer)cls+=" right";else if(rec.sel[i]===j)cls+=" bad"}
     return `<button class="${cls}" data-q="${i}" data-o="${j}" lang="ko" ${rec.checked?"disabled":""}><span class="k">${"①②③④"[j]||j+1}</span>${esc(o)}</button>`}).join("")}</div>
     ${rec.checked?`<div class="pexp">${esc(q.explanation)}</div>`:""}</li>`).join("")}</ol>
@@ -563,6 +670,7 @@ function bindQuestions(out,rec,redraw){
   out.querySelectorAll(".opt[data-q]").forEach(b=>b.onclick=()=>{rec.sel[b.dataset.q]=+b.dataset.o;save(rec);
     out.querySelectorAll(`.opt[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.toggle("sel",x===b))});
   const c=out.querySelector("#qcheck");if(c)c.onclick=()=>{rec.checked=true;save(rec);redraw()};
+  const f=out.querySelector("#qfix");if(f)f.onclick=()=>{f.disabled=true;replaceFlagged(rec,redraw,out.querySelector("#qfixmsg"))};
 }
 function glossHTML(item){
   return item.glossary&&item.glossary.length?`<details class="pgloss"><summary>${T.glossary}</summary><ul>${item.glossary.map(g=>`<li><b lang="ko">${esc(g.word)}</b> ${esc(g.meaning)}</li>`).join("")}</ul></details>`:"";
