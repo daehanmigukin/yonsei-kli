@@ -5,7 +5,7 @@ Grammar explanations, vocabulary usage notes and example sentences for the Yonse
 - **4-1** and **4-2**: all 20 chapters of 4급 (4-1: chapters 1–10, 4-2: chapters 11–20)
 - **5-1**: chapters 1–10 of 5급 (the first half of the term, up to the midterm)
 
-The explanations are available in English, 日本語, 中文 (简体) and Türkçe.
+The explanations are available in English, 日本語, 中文 (简体), 繁體中文 (台灣) and Türkçe. 繁體中文 covers 5급 so far; anything not translated yet shows the 简体 version.
 
 ## Practice tabs
 
@@ -55,7 +55,7 @@ Classmates can also share the sets they generate with each other, behind one cla
 - `worker/` – the optional shared-library server (Cloudflare Worker + D1) and how to deploy it
 - `vendor/anthropic-sdk.js`, `vendor/gemini-sdk.js` – the Anthropic and Google Gen AI SDKs bundled for the browser (see `vendor/README.md`)
 - `guide-en.js`, `guide-ja.js`, `guide-zh.js`, `guide-tr.js` – 4급 content, one file per language
-- `guide5-en.js`, `guide5-ja.js`, `guide5-zh.js`, `guide5-tr.js` – 5급 content, one file per language
+- `guide5-en.js`, `guide5-ja.js`, `guide5-zh.js`, `guide5-tr.js`, `guide5-tw.js` – 5급 content, one file per language (`tw` is Traditional Chinese with Taiwan usage)
 
 It's a plain static site with no build step. When you change any `.js` file, bump `window.V` in `index.html` (it's added to every script address as `?v=`), so visitors' browsers fetch the new copy instead of a cached one. Opening `index.html` directly in a browser also works for the guide and the vocab test. Generating sets needs the page to be served over http(s), such as on GitHub Pages or with `python3 -m http.server`, because the SDK loads as a module.
 
@@ -70,7 +70,7 @@ Push chapters 11–20 into the `guide5-*.js` files, then add `{id:"5-2",lv:5,fro
 
 ## Sharing links
 
-- Open in a specific language: add `?lang=ja`, `?lang=zh`, `?lang=tr` or `?lang=en`
+- Open in a specific language: add `?lang=ja`, `?lang=zh`, `?lang=tw` (繁體中文), `?lang=tr` or `?lang=en`
 - Jump to a 5급 chapter: add `#5-ch3` (chapters 1–10)
 - Jump to a 4급 chapter: add `#ch3` (chapters 1–20)
 - Both: `index.html?lang=tr#5-ch7`
