@@ -544,13 +544,62 @@ async function generate(){
   }catch(e){msg.innerHTML=errText(e)}
   btn.disabled=false;
 }
-function copyPrompt(){
-  const r=request(),I=r.I;
+// Copy-prompt text in the site's language. The passage and questions Claude writes stay Korean;
+// the request, the chapter labels and the language of explanations follow the language setting.
+const CP={
+en:{
+ intro:lv=>`I'm studying Korean at Yonsei Korean Language Institute, level ${lv}급.`,
+ book:(b,lv)=>`Textbook: 새 연세한국어 어휘와 문법 ${b} (Yonsei Korean Language Institute, level ${lv}급)`,
+ chapter:(n,t,tr)=>`Chapter ${n}: ${t} (${tr})`,unit:(id,t)=>`Unit ${id}: ${t}`,grammar:"Grammar",vocab:"Vocabulary",
+ read:(g,a,b)=>`Please write a new ${g.toLowerCase()} in Korean (about ${a}–${b} characters) on this chapter's theme, using as many of the chapter's words and grammar points as fit naturally, and bold them. Then give me 5 TOPIK II-style multiple-choice questions in Korean, each asking exactly one thing (main idea, detail, inference, fill the blank, meaning or attitude). If you use a fill-in-the-blank question, mark the blank in the text as ( ㉠ ). Don't show the answers. When I reply with mine, grade them and explain in English, quoting the choices rather than numbering them, and give me an English translation.`,
+ listen:k=>`Please write a ${k.toLowerCase()} listening script in Korean (about 1–2 minutes spoken) on this chapter's theme, using the chapter's words and grammar. First list 5 TOPIK II listening-style multiple-choice questions in Korean, each asking exactly one thing, then put the script at the very end so I can play it with text-to-speech before reading it. When I reply with my answers, grade them and explain in English, quoting the choices rather than numbering them.`,
+ write:d=>`Please give me ${d} on this chapter's theme, in Korean. Wait for my answer. Then give an estimated TOPIK score, list every correction (paying close attention to particles, word choice and collocations), say which chapter words and grammar I used, and write a model answer. Explain in English.`,
+ tasks:{essay:"a TOPIK Q54-style essay task (600–700 characters)",chart:"a TOPIK Q53-style data description task (200–300 characters), with the data as a table",fill:"a TOPIK Q51/52-style fill-in task with blanks (㉠) and (㉡)"},
+ avoid:t=>`Earlier sets for this chapter used these titles, so choose a different angle: ${t}`
+},
+ja:{
+ intro:lv=>`延世大学韓国語学堂の${lv}級で韓国語を勉強しています。`,
+ book:(b,lv)=>`教科書：새 연세한국어 어휘와 문법 ${b}（延世大学韓国語学堂 ${lv}級）`,
+ chapter:(n,t,tr)=>`第${n}課：${t}（${tr}）`,unit:(id,t)=>`${id}：${t}`,grammar:"文法",vocab:"語彙",
+ read:(g,a,b)=>`この課のテーマで、新しい${g}を韓国語で書いてください（約${a}〜${b}字）。この課の単語と文法をできるだけ自然に使い、太字にしてください。そのあと、TOPIK II形式の4択問題を韓国語で5問出してください。1問で問うことは1つだけにしてください（主旨、内容一致、推論、空欄補充、意味、態度のどれか）。空欄補充を出す場合は、本文の空欄を ( ㉠ ) と書いてください。答えはまだ見せないでください。私が答えたら採点して日本語で解説してください。選択肢は番号ではなく、その文を引用して示してください。日本語訳もつけてください。`,
+ listen:k=>`この課のテーマで、${k}の聞き取り用スクリプトを韓国語で書いてください（読み上げて1〜2分程度）。この課の単語と文法を使ってください。先にTOPIK II聞き取り形式の4択問題を韓国語で5問、1問で1つのことだけを問う形で出し、スクリプトは最後に置いてください。読む前に音声読み上げで聞きたいからです。私が答えたら採点して日本語で解説してください。選択肢は番号ではなく、その文を引用して示してください。`,
+ write:d=>`この課のテーマで、${d}を韓国語で出してください。私の答えを待ってください。そのあと、TOPIKの推定点数、すべての添削（特に助詞、語彙の選択、コロケーション）、使えたこの課の単語と文法、模範解答を出してください。説明は日本語でお願いします。`,
+ tasks:{essay:"TOPIK 54番形式の作文課題（600〜700字）",chart:"TOPIK 53番形式の資料説明課題（200〜300字、資料は表で）",fill:"TOPIK 51・52番形式の文完成課題（空欄は (㉠) と (㉡)）"},
+ avoid:t=>`この課のこれまでのセットでは次のタイトルを使ったので、違う切り口にしてください：${t}`
+},
+zh:{
+ intro:lv=>`我在延世大学韩国语学堂学习韩语，现在是${lv}级。`,
+ book:(b,lv)=>`教材：새 연세한국어 어휘와 문법 ${b}（延世大学韩国语学堂 ${lv}级）`,
+ chapter:(n,t,tr)=>`第${n}课：${t}（${tr}）`,unit:(id,t)=>`${id}：${t}`,grammar:"语法",vocab:"词汇",
+ read:(g,a,b)=>`请根据本课主题，用韩语写一篇新的${g}（约${a}–${b}字），尽量自然地使用本课的单词和语法，并把它们加粗。然后用韩语出5道TOPIK II形式的四选一题，每道题只考一个点（主旨、细节、推断、填空、含义或态度）。如果出填空题，请在文中用 ( ㉠ ) 标出空格。先不要给出答案。等我回答后再批改，用中文解析，引用选项内容而不是用编号指代选项，并附上中文翻译。`,
+ listen:k=>`请根据本课主题，用韩语写一段${k}的听力原文（朗读约1–2分钟），使用本课的单词和语法。先用韩语列出5道TOPIK II听力形式的四选一题，每道题只考一个点，再把原文放在最后，这样我可以先用语音朗读听一遍再看。等我回答后再批改，用中文解析，引用选项内容而不是用编号指代选项。`,
+ write:d=>`请根据本课主题，用韩语给我出${d}。等我作答。然后给出TOPIK估计分数，列出所有修改（特别注意助词、用词和搭配），说明我用到了哪些本课单词和语法，并写一篇范文。请用中文说明。`,
+ tasks:{essay:"一道TOPIK第54题形式的作文题（600–700字）",chart:"一道TOPIK第53题形式的图表说明题（200–300字，数据用表格给出）",fill:"一道TOPIK第51–52题形式的句子填空题（空格为 (㉠) 和 (㉡)）"},
+ avoid:t=>`本课之前的题组用过这些标题，请换一个角度：${t}`
+},
+tr:{
+ intro:lv=>`Yonsei Üniversitesi Kore Dili Enstitüsü'nde ${lv}급 seviyesinde Korece öğreniyorum.`,
+ book:(b,lv)=>`Ders kitabı: 새 연세한국어 어휘와 문법 ${b} (Yonsei Kore Dili Enstitüsü, ${lv}급)`,
+ chapter:(n,t,tr)=>`${n}. bölüm: ${t} (${tr})`,unit:(id,t)=>`${id}. ünite: ${t}`,grammar:"Dilbilgisi",vocab:"Kelimeler",
+ read:(g,a,b)=>`Lütfen bu bölümün konusunda Korece yeni bir metin yaz (${g.toLocaleLowerCase("tr")}, yaklaşık ${a}–${b} karakter). Bölümün kelimelerini ve dilbilgisi yapılarını doğal olduğu kadar çok kullan ve kalın yaz. Sonra Korece 5 tane TOPIK II tarzı çoktan seçmeli soru sor; her soru yalnızca tek bir şeyi sorsun (ana fikir, ayrıntı, çıkarım, boşluk doldurma, anlam ya da tutum). Boşluk doldurma sorusu kullanırsan boşluğu metinde ( ㉠ ) olarak işaretle. Cevapları gösterme. Ben cevaplarımı yazınca puanla ve Türkçe açıkla; şıkları numarayla değil metinlerini alıntılayarak belirt ve Türkçe çeviri de ver.`,
+ listen:k=>`Lütfen bu bölümün konusunda Korece bir dinleme metni yaz (${k.toLocaleLowerCase("tr")}, sesli okununca 1–2 dakika), bölümün kelimelerini ve dilbilgisini kullan. Önce Korece 5 tane TOPIK II dinleme tarzı çoktan seçmeli soru yaz, her biri yalnızca tek bir şeyi sorsun; metni en sona koy ki okumadan önce seslendirmeyle dinleyebileyim. Ben cevaplarımı yazınca puanla ve Türkçe açıkla; şıkları numarayla değil metinlerini alıntılayarak belirt.`,
+ write:d=>`Lütfen bu bölümün konusunda Korece ${d} ver. Cevabımı bekle. Sonra tahmini TOPIK puanını ver, tüm düzeltmeleri listele (özellikle eklere (조사), kelime seçimine ve eşdizimlere dikkat et), kullandığım bölüm kelimelerini ve dilbilgisini söyle ve örnek bir cevap yaz. Açıklamaları Türkçe yap.`,
+ tasks:{essay:"TOPIK 54. soru tarzında bir kompozisyon görevi (600–700 karakter)",chart:"TOPIK 53. soru tarzında bir veri açıklama görevi (200–300 karakter, veriler tablo halinde)",fill:"TOPIK 51–52. soru tarzında, (㉠) ve (㉡) boşluklu bir cümle tamamlama görevi"},
+ avoid:t=>`Bu bölümün önceki setlerinde şu başlıklar kullanıldı, bu yüzden farklı bir açı seç: ${t}`
+}
+};
+function copyText(r){
+  const C=CP[L]||CP.en,I=r.I;
+  const info=[C.book(I.book,I.lv),C.chapter(I.n,I.title,I.en),...I.units.map((u,i)=>`${C.unit(`${I.n}-${i+1}`,u.title)}\n  ${C.grammar}: ${u.grammar.join("; ")}\n  ${C.vocab}: ${u.vocab.join(", ")}`)].join("\n");
   let ask;
-  if(MODE==="read")ask=`Please write a new ${GENRE_KO[r.genre]} in Korean (about ${LEN[val("rlen")].join("–")} characters) on this chapter's theme, using as many of the chapter's words and grammar points as fit naturally, and bold them. Then give me 5 TOPIK II-style multiple-choice questions in Korean, each asking exactly one thing (main idea, detail, inference, fill the blank, meaning or attitude). If you use a fill-in-the-blank question, mark the blank in the text as ( ㉠ ). Don't show the answers. When I reply with mine, grade them and explain in ${LANGNAME[L]}, quoting the choices rather than numbering them, and give me a translation.`;
-  else if(MODE==="listen")ask=`Please write a ${KIND_KO[r.kind]} listening script in Korean (about 1–2 minutes spoken) on this chapter's theme, using the chapter's words and grammar. First list 5 TOPIK II listening-style multiple-choice questions in Korean, each asking exactly one thing, then put the script at the very end so I can play it with text-to-speech before reading it. When I reply with my answers, grade them and explain in ${LANGNAME[L]}.`;
-  else ask=`Please give me ${{essay:"a TOPIK Q54-style essay task (600–700 characters)",chart:"a TOPIK Q53-style data description task (200–300 characters), with the data as a table",fill:"a TOPIK Q51/52-style fill-in task with blanks (㉠) and (㉡)"}[r.task]} on this chapter's theme, in Korean. Wait for my answer. Then give an estimated TOPIK score, list every correction (paying close attention to particles, word choice and collocations), say which chapter words and grammar I used, and write a model answer. Explain in ${LANGNAME[L]}.`;
-  const text=`I'm studying Korean at Yonsei Korean Language Institute, level ${I.lv}급.\n${infoText(I)}\n\n${ask}`+avoidLine();
+  if(MODE==="read"){const len=LEN[val("rlen")];ask=C.read(`${T["g_"+r.genre]}${L==="en"?"":` (${GENRE_KO[r.genre]})`}`,len[0],len[1])}
+  else if(MODE==="listen")ask=C.listen(`${T["l_"+r.kind]}${L==="en"?"":` (${KIND_KO[r.kind]})`}`);
+  else ask=C.write(C.tasks[r.task]);
+  const h=store.json(histKey(),[]);
+  return `${C.intro(I.lv)}\n${info}\n\n${ask}`+(h.length?`\n${C.avoid(h.join(" / "))}`:"");
+}
+function copyPrompt(){
+  const text=copyText(request());
   const done=()=>{document.getElementById("gmsg").textContent=T.copied};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done));else fallbackCopy(text,done);
 }
