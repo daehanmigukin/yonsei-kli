@@ -297,9 +297,27 @@ body.practice.quiz .en{filter:none;cursor:auto}
 </div>
 <main class="wrap" id="main"></main>
 <nav class="modes" id="modes" aria-label="Mode"></nav>
-<script src="guide-en.js"></script>
-<script src="guide5-en.js"></script>
-<script src="practice.js"></script>
-<script src="app.js"></script>
+<script>
+// Hide / show the top bar. Kept here, next to the buttons, so a browser that still has an older app.js
+// cached can't end up with buttons that do nothing. The choice is saved per browser.
+(function(){
+  var root=document.documentElement,btn=document.getElementById("bars"),pill=document.getElementById("showbars");
+  function get(){try{return localStorage.getItem("bars")}catch(e){return null}}
+  function set(h,focus){
+    root.classList.toggle("nobars",h);pill.hidden=!h;btn.setAttribute("aria-expanded",String(!h));
+    try{localStorage.setItem("bars",h?"hidden":"shown")}catch(e){}
+    if(focus)(h?pill:btn).focus();
+  }
+  btn.addEventListener("click",function(){set(true,true)});
+  pill.addEventListener("click",function(){set(false,true)});
+  set(get()==="hidden");
+})();
+// Bump V whenever a .js file changes, so browsers fetch the new copy instead of a cached one.
+window.V="20261221c";
+</script>
+<script src="guide-en.js?v=20261221c"></script>
+<script src="guide5-en.js?v=20261221c"></script>
+<script src="practice.js?v=20261221c"></script>
+<script src="app.js?v=20261221c"></script>
 </body>
 </html>

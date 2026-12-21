@@ -46,7 +46,7 @@ Without a key for the chosen provider, **Copy prompt for an AI chat** copies a r
 - `guide-en.js`, `guide-ja.js`, `guide-zh.js`, `guide-tr.js` – 4급 content, one file per language
 - `guide5-en.js`, `guide5-ja.js`, `guide5-zh.js`, `guide5-tr.js` – 5급 content, one file per language
 
-It's a plain static site with no build step. Opening `index.html` directly in a browser also works for the guide and the vocab test. Generating sets needs the page to be served over http(s), such as on GitHub Pages or with `python3 -m http.server`, because the SDK loads as a module.
+It's a plain static site with no build step. When you change any `.js` file, bump `window.V` in `index.html` (it's added to every script address as `?v=`), so visitors' browsers fetch the new copy instead of a cached one. Opening `index.html` directly in a browser also works for the guide and the vocab test. Generating sets needs the page to be served over http(s), such as on GitHub Pages or with `python3 -m http.server`, because the SDK loads as a module.
 
 ### Adding 5-2 later
 
