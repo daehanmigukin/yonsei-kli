@@ -237,13 +237,49 @@ Build every set on the chapter's theme. Use the chapter's grammar points with th
 Write every explanation, translation, tip and gloss in ${LANGNAME[L]}. Keep Korean examples in Korean.
 Each request asks for a fresh set: pick a new angle, situation or sub-topic so repeated sets on the same chapter don't feel the same.`;
 }
-const histKey=()=>`kli.hist.${MODE}.${CTX.lv}-${CTX.n}`;
-function avoidLine(){
-  const h=store.json(histKey(),[]);
-  return h.length?`\nEarlier sets for this chapter used these titles, so choose a different angle: ${h.join(" / ")}`:"";
+// ---- variety: the page picks an angle, a tone and the people in each set, favouring picks not used lately ----
+const SPIN={
+ angle:["개인적인 경험담","설문 조사나 통계 결과","찬성과 반대 의견의 대립","다른 나라와의 비교","과거와 현재의 변화","앞으로의 전망","문제점과 해결 방안","전문가의 분석","한 사람이나 한 장소의 사례","흔한 오해 바로잡기","세대 간의 차이","제도나 정책","예상하지 못한 부작용","평범한 일상의 한 장면","돈과 경제의 측면","윤리적인 딜레마","작은 실패에서 얻은 교훈","지역 공동체의 이야기"],
+ tone:["진지하고 차분한","성찰적인","유머러스한","놀라운 반전이 있는","슬프고 아쉬운","희망적인","비판적인","따뜻한","회의적인","열정적인","담담한","긴장감 있는","향수를 불러일으키는","풍자적인","감동적인","현실적인 조언 위주의"],
+ persona:["대학 신입생","취업 준비생","입사 2년 차 회사원","아이를 키우는 맞벌이 부모","은퇴한 초등학교 교사","동네에서 가게를 하는 자영업자","한국에 온 지 1년 된 유학생","고등학생","시골에서 농사를 짓는 70대","프리랜서 디자이너","대학 연구원","병원 간호사","스타트업 대표","경력 20년의 기자","10년 만에 다시 일을 시작한 사람","도시를 떠나 귀농한 30대","외국인 근로자 지원 센터 직원","구독자 만 명의 유튜버","동네 도서관 사서","택시 기사"],
+ trait:["신중한","충동적인","낙천적인","걱정이 많은","전통을 중시하는","새로운 것을 좋아하는","실용적인","이상주의적인","내성적인","사교적인","고집이 센","귀가 얇은","꼼꼼한","덜렁대는","의심이 많은","감성적인","논리적인","경쟁심이 강한","느긋한","완벽주의적인","솔직한","겸손한","호기심이 많은","냉소적인"]
+};
+const spinKey=()=>`kli.spin.${MODE}.${CTX.lv}-${CTX.n}`;
+// pick from a list, skipping what the last few sets used when possible
+function fresh(list,used,n){
+  const out=[];
+  for(let k=0;k<n;k++){const ok=list.filter(x=>!used.includes(x)&&!out.includes(x));out.push(pick(ok.length?ok:list.filter(x=>!out.includes(x))))}
+  return out;
 }
-function remember(title){
-  const h=store.json(histKey(),[]);h.unshift(title);store.put(histKey(),h.slice(0,10));
+function pickSpin(kind){
+  const recent=store.json(spinKey(),[]).slice(0,6);
+  const used=f=>recent.flatMap(r=>[].concat(r[f]||[]));
+  const nPeople=MODE==="listen"&&(kind==="dialogue"||kind==="interview")?2:1;
+  const personas=fresh(SPIN.persona,used("persona"),nPeople),traits=fresh(SPIN.trait,used("trait"),nPeople*2);
+  return {unit:pick([0,1,2]),angle:fresh(SPIN.angle,used("angle"),1)[0],tone:fresh(SPIN.tone,used("tone"),1)[0],
+    people:personas.map((p,i)=>({persona:p,traits:traits.slice(i*2,i*2+2)}))};
+}
+function rememberSpin(sp){
+  const h=store.json(spinKey(),[]);
+  h.unshift({angle:sp.angle,tone:sp.tone,persona:sp.people.map(p=>p.persona),trait:sp.people.flatMap(p=>p.traits)});
+  store.put(spinKey(),h.slice(0,10));
+}
+function spinLines(sp,I){
+  const focus=sp.unit?`${I.n}-${sp.unit} ${I.units[sp.unit-1].title}`:`${I.n}-1, ${I.n}-2`;
+  return [`초점: ${focus}`,`각도: ${sp.angle}`,`분위기: ${sp.tone}`,...sp.people.map((p,i)=>`등장인물${sp.people.length>1?" "+(i+1):""}: ${p.persona}, ${p.traits.join("·")} 성격`)];
+}
+function spinText(sp,I){
+  return `\nFor variety, build this set around these picks (in Korean):\n${spinLines(sp,I).map(l=>"- "+l).join("\n")}\nUse the focus unit's topic, take the angle, and keep the tone clear without overdoing it. Let each person's background and personality shape their opinion and what happened to them. For an expository text, article or lecture, make them the writer or speaker, or someone the text quotes or describes.`;
+}
+const histKey=()=>`kli.hist.${MODE}.${CTX.lv}-${CTX.n}`;
+// history entries are {t:title, s:one-line summary}; older entries are plain title strings
+const histLines=()=>store.json(histKey(),[]).map(e=>typeof e==="string"?e:e.s?`${e.t}: ${e.s}`:e.t);
+function avoidLine(){
+  const h=histLines();
+  return h.length?`\nEarlier sets for this chapter covered these, so don't repeat their topic, situation or main point:\n${h.map(x=>"- "+x).join("\n")}`:"";
+}
+function remember(title,summary){
+  const h=store.json(histKey(),[]);h.unshift(summary?{t:title,s:summary}:title);store.put(histKey(),h.slice(0,10));
 }
 
 // ---------- schemas ----------
@@ -266,10 +302,12 @@ const GLOSS=arr(S({word:str("Korean word"),meaning:str("Meaning in the learner's
 const SCHEMA={
  read:S({title:str("Korean title"),genre:str("Text type, in Korean"),
    passage:str("The Korean text. Separate paragraphs with a blank line. Wrap every chapter vocabulary word and chapter grammar form you use in **double asterisks**."),
+   summary:str("One Korean sentence on this text's angle, situation and main point, so later sets can avoid repeating it"),
    translation:str("Full translation in the learner's language"),glossary:GLOSS,questions:Q()}),
  listen:S({title:str("Korean title"),kind:str("Text type, in Korean"),
    speakers:arr(S({name:str("Speaker label as used in lines, e.g. 남자, 여자, 기자, 교수"),gender:{type:"string",enum:["male","female"]}})),
    lines:arr(S({speaker:str("Speaker label"),text:str("What they say, in Korean. Wrap chapter vocabulary and grammar forms in **double asterisks**.")}),"The script, one turn or sentence group per item"),
+   summary:str("One Korean sentence on this script's angle, situation and main point, so later sets can avoid repeating it"),
    translation:str("Full translation in the learner's language"),glossary:GLOSS,questions:Q()}),
  write:S({title:str("Short Korean title"),
    instructions:str("The TOPIK-style instruction line in Korean"),
@@ -516,13 +554,13 @@ function request(){
   const I=chapterInfo(CTX);
   if(MODE==="read"){
     const g=choice("rgenre",GENRE_KO),len=LEN[val("rlen")];
-    const plan=planTypes("read");
-    return {I,genre:g,plan,user:infoText(I)+`\n\nWrite a new reading set: a ${GENRE_KO[g]} of about ${len[0]}–${len[1]} Korean characters on this chapter's theme, in written style (-다 체 for expository texts and articles). Then TOPIK II-style multiple-choice questions on it.\n${qRules("read",plan)}`+avoidLine()};
+    const plan=planTypes("read"),spin=pickSpin();
+    return {I,genre:g,plan,spin,user:infoText(I)+`\n\nWrite a new reading set: a ${GENRE_KO[g]} of about ${len[0]}–${len[1]} Korean characters on this chapter's theme, in written style (-다 체 for expository texts and articles). Then TOPIK II-style multiple-choice questions on it.\n${qRules("read",plan)}`+spinText(spin,I)+avoidLine()};
   }
   if(MODE==="listen"){
     const k=choice("lkind",KIND_KO);
-    const plan=planTypes("listen");
-    return {I,kind:k,plan,user:infoText(I)+`\n\nWrite a new listening set: a ${KIND_KO[k]} script on this chapter's theme, about 1–2 minutes when read aloud (roughly 400–600 characters), in natural spoken Korean for that situation. It will be read aloud by text-to-speech, so write numbers the way they are said and avoid symbols. Then TOPIK II listening-style multiple-choice questions on it.\n${qRules("listen",plan)}`+avoidLine()};
+    const plan=planTypes("listen"),spin=pickSpin(k);
+    return {I,kind:k,plan,spin,user:infoText(I)+`\n\nWrite a new listening set: a ${KIND_KO[k]} script on this chapter's theme, about 1–2 minutes when read aloud (roughly 400–600 characters), in natural spoken Korean for that situation. It will be read aloud by text-to-speech, so write numbers the way they are said and avoid symbols. Then TOPIK II listening-style multiple-choice questions on it.\n${qRules("listen",plan)}`+spinText(spin,I)+avoidLine()};
   }
   const t=val("wtask");
   const how={essay:"a TOPIK Q54-style essay task (600–700 characters, about 50 minutes) on a debatable or reflective question from this chapter's theme, with 2–3 points the essay must cover. Leave data empty.",
@@ -538,8 +576,9 @@ async function generate(){
     if(MODE==="write")item.task=r.task;
     let dropped=0;
     if(r.plan)dropped=await buildQuestions(r.I,item,MODE,r.plan);
-    remember(item.title);
-    const rec={item,sel:{},checked:false,v:2,dropped};store.put(lastKey(),rec);
+    remember(item.title,item.summary);
+    if(r.spin)rememberSpin(r.spin);
+    const rec={item,sel:{},checked:false,v:2,dropped,spin:r.spin};store.put(lastKey(),rec);
     msg.textContent="";showSet(rec);
   }catch(e){msg.innerHTML=errText(e)}
   btn.disabled=false;
@@ -555,7 +594,8 @@ en:{
  listen:k=>`Please write a ${k.toLowerCase()} listening script in Korean (about 1–2 minutes spoken) on this chapter's theme, using the chapter's words and grammar. First list 5 TOPIK II listening-style multiple-choice questions in Korean, each asking exactly one thing, then put the script at the very end so I can play it with text-to-speech before reading it. When I reply with my answers, grade them and explain in English, quoting the choices rather than numbering them.`,
  write:d=>`Please give me ${d} on this chapter's theme, in Korean. Wait for my answer. Then give an estimated TOPIK score, list every correction (paying close attention to particles, word choice and collocations), say which chapter words and grammar I used, and write a model answer. Explain in English.`,
  tasks:{essay:"a TOPIK Q54-style essay task (600–700 characters)",chart:"a TOPIK Q53-style data description task (200–300 characters), with the data as a table",fill:"a TOPIK Q51/52-style fill-in task with blanks (㉠) and (㉡)"},
- avoid:t=>`Earlier sets for this chapter used these titles, so choose a different angle: ${t}`
+ spin:"For variety, build it around these picks, and let each person's background and personality shape their opinion and experience:",
+ avoid:t=>`Earlier sets for this chapter covered these, so don't repeat their topic, situation or main point: ${t}`
 },
 ja:{
  intro:lv=>`延世大学韓国語学堂の${lv}級で韓国語を勉強しています。`,
@@ -565,7 +605,8 @@ ja:{
  listen:k=>`この課のテーマで、${k}の聞き取り用スクリプトを韓国語で書いてください（読み上げて1〜2分程度）。この課の単語と文法を使ってください。先にTOPIK II聞き取り形式の4択問題を韓国語で5問、1問で1つのことだけを問う形で出し、スクリプトは最後に置いてください。読む前に音声読み上げで聞きたいからです。私が答えたら採点して日本語で解説してください。選択肢は番号ではなく、その文を引用して示してください。`,
  write:d=>`この課のテーマで、${d}を韓国語で出してください。私の答えを待ってください。そのあと、TOPIKの推定点数、すべての添削（特に助詞、語彙の選択、コロケーション）、使えたこの課の単語と文法、模範解答を出してください。説明は日本語でお願いします。`,
  tasks:{essay:"TOPIK 54番形式の作文課題（600〜700字）",chart:"TOPIK 53番形式の資料説明課題（200〜300字、資料は表で）",fill:"TOPIK 51・52番形式の文完成課題（空欄は (㉠) と (㉡)）"},
- avoid:t=>`この課のこれまでのセットでは次のタイトルを使ったので、違う切り口にしてください：${t}`
+ spin:"変化をつけるため、次の設定で作ってください。登場人物の背景と性格が、意見や経験に表れるようにしてください：",
+ avoid:t=>`この課のこれまでのセットでは次の内容を扱ったので、話題・場面・要点が重ならないようにしてください：${t}`
 },
 zh:{
  intro:lv=>`我在延世大学韩国语学堂学习韩语，现在是${lv}级。`,
@@ -575,7 +616,8 @@ zh:{
  listen:k=>`请根据本课主题，用韩语写一段${k}的听力原文（朗读约1–2分钟），使用本课的单词和语法。先用韩语列出5道TOPIK II听力形式的四选一题，每道题只考一个点，再把原文放在最后，这样我可以先用语音朗读听一遍再看。等我回答后再批改，用中文解析，引用选项内容而不是用编号指代选项。`,
  write:d=>`请根据本课主题，用韩语给我出${d}。等我作答。然后给出TOPIK估计分数，列出所有修改（特别注意助词、用词和搭配），说明我用到了哪些本课单词和语法，并写一篇范文。请用中文说明。`,
  tasks:{essay:"一道TOPIK第54题形式的作文题（600–700字）",chart:"一道TOPIK第53题形式的图表说明题（200–300字，数据用表格给出）",fill:"一道TOPIK第51–52题形式的句子填空题（空格为 (㉠) 和 (㉡)）"},
- avoid:t=>`本课之前的题组用过这些标题，请换一个角度：${t}`
+ spin:"为了增加变化，请按以下设定来写，并让人物的背景和性格影响他们的看法和经历：",
+ avoid:t=>`本课之前的题组写过这些内容，请不要重复它们的话题、情境或要点：${t}`
 },
 tr:{
  intro:lv=>`Yonsei Üniversitesi Kore Dili Enstitüsü'nde ${lv}급 seviyesinde Korece öğreniyorum.`,
@@ -585,7 +627,8 @@ tr:{
  listen:k=>`Lütfen bu bölümün konusunda Korece bir dinleme metni yaz (${k.toLocaleLowerCase("tr")}, sesli okununca 1–2 dakika), bölümün kelimelerini ve dilbilgisini kullan. Önce Korece 5 tane TOPIK II dinleme tarzı çoktan seçmeli soru yaz, her biri yalnızca tek bir şeyi sorsun; metni en sona koy ki okumadan önce seslendirmeyle dinleyebileyim. Ben cevaplarımı yazınca puanla ve Türkçe açıkla; şıkları numarayla değil metinlerini alıntılayarak belirt.`,
  write:d=>`Lütfen bu bölümün konusunda Korece ${d} ver. Cevabımı bekle. Sonra tahmini TOPIK puanını ver, tüm düzeltmeleri listele (özellikle eklere (조사), kelime seçimine ve eşdizimlere dikkat et), kullandığım bölüm kelimelerini ve dilbilgisini söyle ve örnek bir cevap yaz. Açıklamaları Türkçe yap.`,
  tasks:{essay:"TOPIK 54. soru tarzında bir kompozisyon görevi (600–700 karakter)",chart:"TOPIK 53. soru tarzında bir veri açıklama görevi (200–300 karakter, veriler tablo halinde)",fill:"TOPIK 51–52. soru tarzında, (㉠) ve (㉡) boşluklu bir cümle tamamlama görevi"},
- avoid:t=>`Bu bölümün önceki setlerinde şu başlıklar kullanıldı, bu yüzden farklı bir açı seç: ${t}`
+ spin:"Çeşitlilik için şu seçimlere göre kur; kişilerin geçmişi ve kişiliği görüşlerine ve yaşadıklarına yansısın:",
+ avoid:t=>`Bu bölümün önceki setleri şunları işledi; konularını, durumlarını ve ana fikirlerini tekrarlama: ${t}`
 }
 };
 function copyText(r){
@@ -595,8 +638,9 @@ function copyText(r){
   if(MODE==="read"){const len=LEN[val("rlen")];ask=C.read(`${T["g_"+r.genre]}${L==="en"?"":` (${GENRE_KO[r.genre]})`}`,len[0],len[1])}
   else if(MODE==="listen")ask=C.listen(`${T["l_"+r.kind]}${L==="en"?"":` (${KIND_KO[r.kind]})`}`);
   else ask=C.write(C.tasks[r.task]);
-  const h=store.json(histKey(),[]);
-  return `${C.intro(I.lv)}\n${info}\n\n${ask}`+(h.length?`\n${C.avoid(h.join(" / "))}`:"");
+  const h=histLines();
+  const sp=r.spin?`\n${C.spin}\n${spinLines(r.spin,I).map(l=>"- "+l).join("\n")}`:"";
+  return `${C.intro(I.lv)}\n${info}\n\n${ask}${sp}`+(h.length?`\n${C.avoid(h.join(" / "))}`:"");
 }
 function copyPrompt(){
   const text=copyText(request());
@@ -721,6 +765,11 @@ function bindQuestions(out,rec,redraw){
   const c=out.querySelector("#qcheck");if(c)c.onclick=()=>{rec.checked=true;save(rec);redraw()};
   const f=out.querySelector("#qfix");if(f)f.onclick=()=>{f.disabled=true;replaceFlagged(rec,redraw,out.querySelector("#qfixmsg"))};
 }
+// the picks behind a set, shown once the answers are checked so they don't give anything away
+function spinTags(rec){
+  const sp=rec.spin;if(!sp||!rec.checked)return "";
+  return `<p class="pspin" lang="ko">${[sp.angle,sp.tone,...sp.people.map(p=>`${p.persona} (${p.traits.join("·")})`)].map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}</p>`;
+}
 function glossHTML(item){
   return item.glossary&&item.glossary.length?`<details class="pgloss"><summary>${T.glossary}</summary><ul>${item.glossary.map(g=>`<li><b lang="ko">${esc(g.word)}</b> ${esc(g.meaning)}</li>`).join("")}</ul></details>`:"";
 }
@@ -731,7 +780,7 @@ function trHTML(item){
 // ---- reading ----
 function readView(out,rec){
   const it=rec.item,hl=store.get("kli.hl")!=="0";
-  out.innerHTML=`<article class="passage ${hl?"":"nohl"}" lang="ko"><div class="ptitle"><h3>${esc(it.title)}</h3><span class="tag">${esc(it.genre)}</span></div>${paras(it.passage)}</article>
+  out.innerHTML=`<article class="passage ${hl?"":"nohl"}" lang="ko"><div class="ptitle"><h3>${esc(it.title)}</h3><span class="tag">${esc(it.genre)}</span></div>${paras(it.passage)}${spinTags(rec)}</article>
    <div class="prow"><label class="pck"><input type="checkbox" id="rhl" ${hl?"checked":""}> ${T.highlights}</label></div>
    ${glossHTML(it)}${rec.checked?trHTML(it):""}${questionsHTML(it,rec)}`;
   out.querySelector("#rhl").onchange=e=>{store.set("kli.hl",e.target.checked?"1":"0");out.querySelector(".passage").classList.toggle("nohl",!e.target.checked)};
@@ -828,7 +877,7 @@ function listenView(out,rec){
   const it=rec.item,canPlay=!!(store.get("kli.gttsKey")&&gAudio)||("speechSynthesis" in window&&voices.length>0);
   rec.plays=rec.plays||0;
   const script=`<div class="pscript" lang="ko">${it.lines.map((l,i)=>`<div class="pline"><button class="plink" data-l="${i}" aria-label="▶">▶</button><b>${esc(l.speaker)}</b> ${hlAI(l.text)}</div>`).join("")}</div>`;
-  out.innerHTML=`<div class="pcard"><div class="ptitle"><h3 lang="ko">${rec.checked?esc(it.title):"🎧"}</h3><span class="tag" lang="ko">${esc(it.kind)}</span></div>
+  out.innerHTML=`<div class="pcard"><div class="ptitle"><h3 lang="ko">${rec.checked?esc(it.title):"🎧"}</h3><span class="tag" lang="ko">${esc(it.kind)}</span></div>${spinTags(rec)}
    ${canPlay?`<div class="prow"><button class="pbtn primary" id="lplay">${T.play}</button><label class="pf inline"><span>${T.speed}</span><select id="lrate">${["0.8","0.9","1","1.1","1.2"].map(r=>`<option ${r===(store.get("kli.rate")||"1")?"selected":""}>${r}</option>`).join("")}</select></label><span class="pmsg" id="lplays">${rec.plays?T.plays(rec.plays):""}</span></div><p class="pnote" id="lstatus"></p>`:`<p class="perr">${T.noVoice}</p>`}
    <details class="pgloss" id="lscript" ${rec.checked||!canPlay?"open":""}><summary>${T.script}</summary>${script}</details>
    ${rec.checked?glossHTML(it)+trHTML(it):""}</div>${questionsHTML(it,rec)}`;
