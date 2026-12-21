@@ -17,7 +17,9 @@ The tabs under the title switch between the study guide and four practice modes.
 - **Writing** makes a TOPIK-style task on the chapter's theme: Q54 essay, Q53 data description (with a chart) or Q51–52 fill-in. Write your answer with a live character count and an optional timer, then get an estimated score, every correction (particles, word choice, collocations, written style), the chapter words and grammar you used, your text corrected and a model answer.
 - The vocab test can also use **new sentences by Claude** each time instead of the textbook ones.
 
-Every new set avoids the titles of the last few sets for that chapter, and the last set for each chapter stays on the page (with your answers and writing draft) until you generate a new one.
+To keep sets from feeling the same, each new reading or listening set gets random picks the page makes, favouring ones it hasn't used lately for that chapter: which unit to focus on, an angle (18, such as a personal story, survey results, a debate, a comparison with other countries, an unexpected side effect), a tone (16, such as reflective, funny, surprising, sad, satirical) and the people in it (20 backgrounds, each with two of 24 personality traits that shape their opinion and experience). Each set also saves a one-line summary, and the last 10 summaries for that chapter are sent as things not to repeat. The picks show as tags once you check your answers. History is kept per browser, so a phone and a laptop don't know about each other's sets.
+
+The last set for each chapter stays on the page (with your answers and writing draft) until you generate a new one.
 
 ### Keys
 
