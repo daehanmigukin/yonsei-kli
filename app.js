@@ -103,15 +103,17 @@ function applyUI(){
   q.placeholder=t.ph;
   quizBtn.textContent=document.body.classList.contains("quiz")?t.show:t.hide;
   expBtn.textContent=allOpen?t.collapse:t.expand;
-  barsBtn.setAttribute("aria-label",t.hideBars);barsBtn.title=t.hideBars;
-  document.getElementById("showbars-l").textContent=t.showBars;
+  // hide / show top bar buttons (their click handling is inline in index.html); missing in an older cached index.html
+  const barsBtn=document.getElementById("bars"),barsLbl=document.getElementById("showbars-l");
+  if(barsBtn){barsBtn.setAttribute("aria-label",t.hideBars);barsBtn.title=t.hideBars}
+  if(barsLbl)barsLbl.textContent=t.showBars;
   sel.value=lang;
 }
 function load(L,l){
   return new Promise((ok,bad)=>{
     if(SRC[L].data(l))return ok();
     const s=document.createElement("script");
-    s.src=SRC[L].file+l+".js";s.onload=ok;s.onerror=bad;
+    s.src=SRC[L].file+l+".js"+(window.V?"?v="+window.V:"");s.onload=ok;s.onerror=bad;
     document.head.appendChild(s);
   });
 }
@@ -124,18 +126,6 @@ function setLang(l){
 }
 
 const booksEl=document.getElementById("books"),modesEl=document.getElementById("modes");
-// Hide the sticky top bar for more reading room (asked for on laptops). The choice is kept per browser;
-// the floating "Show top bar" button brings it back.
-const barsBtn=document.getElementById("bars"),showBars=document.getElementById("showbars");
-function setBars(hidden,focus){
-  document.documentElement.classList.toggle("nobars",hidden);showBars.hidden=!hidden;
-  barsBtn.setAttribute("aria-expanded",String(!hidden));
-  store.set("bars",hidden?"hidden":"shown");
-  if(focus)(hidden?showBars:barsBtn).focus();
-}
-barsBtn.addEventListener("click",()=>setBars(true,true));
-showBars.addEventListener("click",()=>setBars(false,true));
-setBars(store.get("bars")==="hidden");
 modesEl.addEventListener("click",e=>{const x=e.target.closest(".mode");if(!x)return;mode=x.dataset.m;store.set("mode",mode);q.value="";render();setHash();window.scrollTo({top:0})});
 booksEl.innerHTML=BOOKS.map(b=>`<button class="book" data-b="${b.id}" aria-pressed="false">${b.id}</button>`).join("");
 booksEl.addEventListener("click",e=>{const x=e.target.closest(".book");if(!x)return;const b=BOOKS.find(y=>y.id===x.dataset.b);if(bookOf(lv,cur)!==b||q.value)go(b.from,true,b.lv)});
