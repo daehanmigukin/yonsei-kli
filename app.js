@@ -7,6 +7,11 @@ const UI={
  zh:{html:"zh-CN",hide:"隐藏译文",show:"显示译文",collapse:"收起语法",expand:"展开语法",ph:"搜索全部课：도록、저렴하다、流利…",g:"语法",dv:"会话词汇",xv:"扩展词汇",ch:n=>"第"+n+"课",search:"搜索",count:(g,v)=>"语法 "+g+" · 词汇 "+v,none:"没有结果。请试试词典形（저렴하다）或中文词语。",ext:"확장",fail:"无法加载该语言的数据。"},
  tr:{html:"tr",hide:"Çeviriyi gizle",show:"Çeviriyi göster",collapse:"Dilbilgisini daralt",expand:"Dilbilgisini genişlet",ph:"Tüm bölümlerde ara: 도록, 저렴하다, akıcı…",g:"Dilbilgisi",dv:"Diyalog kelimeleri",xv:"Ek kelimeler",ch:n=>n+". Bölüm",search:"Arama",count:(g,v)=>g+" dilbilgisi · "+v+" kelime",none:"Sonuç yok. Sözlük biçimini (저렴하다) ya da Türkçe bir kelimeyi deneyin.",ext:"확장",fail:"Bu dilin verileri yüklenemedi."}
 };
+// Short labels for the bottom bar; the full names from practice.js stay as the accessible name
+const NAV={en:{guide:"Guide",test:"Vocab",read:"Reading",listen:"Listening",write:"Writing"},
+ ja:{guide:"ガイド",test:"単語",read:"読解",listen:"聞き取り",write:"作文"},
+ zh:{guide:"指南",test:"单词",read:"阅读",listen:"听力",write:"写作"},
+ tr:{guide:"Rehber",test:"Kelime",read:"Okuma",listen:"Dinleme",write:"Yazma"}};
 const $=s=>document.querySelector(s);
 const main=$("#main"),chips=$("#chips"),q=$("#q"),sel=$("#lang"),quizBtn=$("#quiz"),expBtn=$("#expand");
 const hl=s=>s.replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>");
@@ -74,8 +79,16 @@ function render(){
   else if(mode==="guide"||!window.PRACTICE)chapter(cur);
   else PRACTICE.render(mode,{lv,n:cur,chapter:D().find(x=>x.n===cur),book:bookOf(lv,cur),data:DATA,lang});
 }
+// Icons for the mode bar (24px line icons, drawn here so the site needs no icon font)
+const ICON={
+ guide:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
+ test:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 5-5"/>',
+ read:'<path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5z"/><path d="M9 12h6M9 15.5h6M13.5 4v4h4"/>',
+ listen:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>',
+ write:'<path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M12.5 7.5l4 4"/>'
+};
 function renderModes(){
-  modesEl.innerHTML=MODES.map(m=>`<button class="mode" data-m="${m}" aria-pressed="${m===mode&&!q.value.trim()}">${window.PRACTICE?PRACTICE.label(lang,m):m}</button>`).join("");
+  modesEl.innerHTML=MODES.map(m=>{const on=m===mode&&!q.value.trim();const full=window.PRACTICE?PRACTICE.label(lang,m):m;return `<button class="mode" data-m="${m}" aria-pressed="${on}"${on?' aria-current="page"':""} aria-label="${full}" title="${full}"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[m]}</svg></span><span class="ml" aria-hidden="true">${(NAV[lang]||NAV.en)[m]}</span></button>`}).join("");
 }
 function setHash(){
   history.replaceState(null,"",location.pathname+location.search+(lv===4?"#ch"+cur:"#"+lv+"-ch"+cur)+(mode==="guide"?"":"/"+mode));
