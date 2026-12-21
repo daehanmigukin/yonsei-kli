@@ -132,7 +132,7 @@ const MODELS=[["claude-opus-5-5","m_opus"],["claude-sonnet-5-5","m_sonnet"],["cl
 // Gemini model ids from Google's model list (Dec 2026): 3.8 Flash is what Google suggests for new projects
 // Shared library: after deploying worker/ (see worker/README.md), put the Worker's address here,
 // e.g. "https://yonsei-kli-shared.<your-subdomain>.workers.dev". Empty means the feature is hidden.
-const SHARE_API="";
+const SHARE_API="https://yonsei-kli-shared.daehanmigukin.workers.dev";
 const GMODELS=[["gemini-3.8-flash","gm_flash"],["gemini-4-argon","gm_argon"],["gemini-3.5-flash-lite","gm_lite"]];
 
 // ---------- helpers ----------
