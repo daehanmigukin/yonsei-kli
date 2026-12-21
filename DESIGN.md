@@ -25,7 +25,8 @@ The university emblem itself is a registered trademark, so the site doesn't use 
 
 ## Layout
 
-- Top bar (sticky): name, language, search, book switch and chapter chips. The current chapter chip is gold on Yonsei Blue.
+- Top bar (sticky): name, language, search, book switch and chapter chips. The current chapter chip is gold on Yonsei Blue. From 840px wide, name, search and language share one row, so the bar is two rows.
+- The hide button at the end of the top bar's first row hides the whole bar; a floating **Show top bar** pill (gold outline) brings it back. The choice is saved in localStorage as `bars`.
 - Mode tabs (study guide, vocab test, reading, listening, writing): a bottom bar on phones and a side rail from 840px wide, following Android's guidance that a navigation bar holds 3–5 destinations and turns into a rail on large screens.
 - Section headings are big and bold, with a short blue bar before each list label.
 - Vocab on phones is one grouped list with dividers; on wide screens it's cards in a grid.

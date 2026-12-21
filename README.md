@@ -9,7 +9,7 @@ The explanations are available in English, 日本語, 中文 (简体) and Türk�
 
 ## Practice tabs
 
-The bar at the bottom of the screen (a rail on the left on a wide screen) switches between the study guide and four practice modes. Each one works on the chapter selected in the chapter bar.
+The bar at the bottom of the screen (a rail on the left on a wide screen) switches between the study guide and four practice modes. The button at the top right (an arrow pointing up) hides the top bar for more reading room; **Show top bar** brings it back, and the browser remembers the choice. Each one works on the chapter selected in the chapter bar.
 
 - **Vocab test** works with no setup. Pick the words (this chapter, the book up to this chapter, the whole level, or the words you keep missing), the lists (dialogue / extended vocab) and the question type: meaning → word, word → meaning, fill the blank in the textbook sentence, type the word, or mixed. Each answer shows the word's usage note with its collocations and example. Results are saved in the browser, so missed words come up more often and "Words I keep missing" quizzes only those. Keys 1–4 pick an answer and Enter goes on.
 - **Reading** makes a new passage on the chapter's theme (explanatory text, news article, column, essay or interview) that uses the chapter's words and grammar, with 5 TOPIK II-style questions, explanations, a glossary and a translation.
