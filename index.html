@@ -79,6 +79,30 @@ button,select,input,textarea{font:inherit}
 .chip[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#00205B}
 .chip[aria-selected="true"] b{color:#00205B}
 
+/* hide / show the top bar (remembered per browser) */
+.ibtn{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--bar-line);background:var(--bar-field);color:var(--bar-ink);cursor:pointer;padding:0}
+.ibtn svg{width:20px;height:20px}
+.brand .lang{margin-left:auto}
+.showbars{position:fixed;z-index:7;top:calc(8px + env(safe-area-inset-top,0px));right:12px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid var(--gold);background:var(--bar);color:var(--bar-ink);font-size:.85rem;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.showbars svg{width:18px;height:18px}
+.showbars[hidden]{display:none}
+.showbars:focus-visible{outline-color:var(--gold)}
+html.nobars .bar{display:none}
+html.nobars,html.nobars body{scroll-padding-top:16px}
+html.nobars .gtools{padding-right:170px}
+html.nobars body.practice main{padding-top:64px}
+/* wide screens: name, search, language and the hide button share one row */
+@media (min-width:840px){
+  .bar .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:12px;row-gap:10px;padding-block:10px}
+  .brand{display:contents}
+  .bt{grid-column:1;grid-row:1}
+  .tools{grid-column:2;grid-row:1}
+  .brand .lang{grid-column:3;grid-row:1;margin-left:0}
+  .ibtn{grid-column:4;grid-row:1}
+  .navrow{grid-column:1/-1;grid-row:2}
+  html:not(.nobars){scroll-padding-top:120px}
+}
+
 /* guide toggles: sit above the chapter, not in the sticky bar */
 .gtools{display:flex;gap:8px;flex-wrap:wrap;padding-top:16px}
 .toggle{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
@@ -253,11 +277,12 @@ body.practice.quiz .en{filter:none;cursor:auto}
 
 </head>
 <body>
-<header class="bar">
+<header class="bar" id="topbar">
   <div class="wrap">
     <div class="brand">
       <div class="bt"><span class="logo" aria-hidden="true">연</span><div><h1>4·5급 Study Guide</h1><span id="sub">문법 · 대화 어휘 · 확장 어휘</span></div></div>
       <select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="tr">Türkçe</option></select>
+      <button class="ibtn" id="bars" aria-controls="topbar" aria-expanded="true" aria-label="Hide top bar" title="Hide top bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/><path d="M5 19h14"/></svg></button>
     </div>
     <div class="tools">
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search all chapters: 도록, 저렴하다, fluent…" aria-label="Search all chapters"></div>
@@ -265,6 +290,7 @@ body.practice.quiz .en{filter:none;cursor:auto}
     <div class="navrow"><div class="books" id="books" role="group" aria-label="Book"></div><nav class="chips" id="chips" role="tablist" aria-label="Chapters"></nav></div>
   </div>
 </header>
+<button class="showbars" id="showbars" aria-controls="topbar" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 10 6 6 6-6"/><path d="M5 5h14"/></svg><span id="showbars-l">Show top bar</span></button>
 <div class="wrap gtools guide-only">
   <button class="toggle" id="quiz" aria-pressed="false">Hide English</button>
   <button class="toggle" id="expand">Collapse grammar</button>

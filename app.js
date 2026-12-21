@@ -2,10 +2,10 @@
 "use strict";
 window.GUIDE=window.GUIDE||{};window.GUIDE5=window.GUIDE5||{};
 const UI={
- en:{html:"en",hide:"Hide English",show:"Show English",collapse:"Collapse grammar",expand:"Expand grammar",ph:"Search all chapters: 도록, 저렴하다, fluent…",g:"Grammar",dv:"Dialogue vocab",xv:"Extended vocab",ch:n=>"Chapter "+n,search:"Search",count:(g,v)=>g+" grammar · "+v+" vocab",none:"No matches. Try the dictionary form (저렴하다) or an English word.",ext:"확장",fail:"Couldn't load this language. Check that the data folder was uploaded."},
- ja:{html:"ja",hide:"訳を隠す",show:"訳を表示",collapse:"文法を閉じる",expand:"文法を開く",ph:"全課を検索：도록、저렴하다、流暢…",g:"文法",dv:"会話語彙",xv:"拡張語彙",ch:n=>"第"+n+"課",search:"検索",count:(g,v)=>"文法 "+g+" · 語彙 "+v,none:"見つかりませんでした。辞書形（저렴하다）や日本語の単語で検索してみてください。",ext:"확장",fail:"この言語のデータを読み込めませんでした。"},
- zh:{html:"zh-CN",hide:"隐藏译文",show:"显示译文",collapse:"收起语法",expand:"展开语法",ph:"搜索全部课：도록、저렴하다、流利…",g:"语法",dv:"会话词汇",xv:"扩展词汇",ch:n=>"第"+n+"课",search:"搜索",count:(g,v)=>"语法 "+g+" · 词汇 "+v,none:"没有结果。请试试词典形（저렴하다）或中文词语。",ext:"확장",fail:"无法加载该语言的数据。"},
- tr:{html:"tr",hide:"Çeviriyi gizle",show:"Çeviriyi göster",collapse:"Dilbilgisini daralt",expand:"Dilbilgisini genişlet",ph:"Tüm bölümlerde ara: 도록, 저렴하다, akıcı…",g:"Dilbilgisi",dv:"Diyalog kelimeleri",xv:"Ek kelimeler",ch:n=>n+". Bölüm",search:"Arama",count:(g,v)=>g+" dilbilgisi · "+v+" kelime",none:"Sonuç yok. Sözlük biçimini (저렴하다) ya da Türkçe bir kelimeyi deneyin.",ext:"확장",fail:"Bu dilin verileri yüklenemedi."}
+ en:{html:"en",hideBars:"Hide top bar",showBars:"Show top bar",hide:"Hide English",show:"Show English",collapse:"Collapse grammar",expand:"Expand grammar",ph:"Search all chapters: 도록, 저렴하다, fluent…",g:"Grammar",dv:"Dialogue vocab",xv:"Extended vocab",ch:n=>"Chapter "+n,search:"Search",count:(g,v)=>g+" grammar · "+v+" vocab",none:"No matches. Try the dictionary form (저렴하다) or an English word.",ext:"확장",fail:"Couldn't load this language. Check that the data folder was uploaded."},
+ ja:{html:"ja",hideBars:"上部バーを隠す",showBars:"上部バーを表示",hide:"訳を隠す",show:"訳を表示",collapse:"文法を閉じる",expand:"文法を開く",ph:"全課を検索：도록、저렴하다、流暢…",g:"文法",dv:"会話語彙",xv:"拡張語彙",ch:n=>"第"+n+"課",search:"検索",count:(g,v)=>"文法 "+g+" · 語彙 "+v,none:"見つかりませんでした。辞書形（저렴하다）や日本語の単語で検索してみてください。",ext:"확장",fail:"この言語のデータを読み込めませんでした。"},
+ zh:{html:"zh-CN",hideBars:"隐藏顶部栏",showBars:"显示顶部栏",hide:"隐藏译文",show:"显示译文",collapse:"收起语法",expand:"展开语法",ph:"搜索全部课：도록、저렴하다、流利…",g:"语法",dv:"会话词汇",xv:"扩展词汇",ch:n=>"第"+n+"课",search:"搜索",count:(g,v)=>"语法 "+g+" · 词汇 "+v,none:"没有结果。请试试词典形（저렴하다）或中文词语。",ext:"확장",fail:"无法加载该语言的数据。"},
+ tr:{html:"tr",hideBars:"Üst çubuğu gizle",showBars:"Üst çubuğu göster",hide:"Çeviriyi gizle",show:"Çeviriyi göster",collapse:"Dilbilgisini daralt",expand:"Dilbilgisini genişlet",ph:"Tüm bölümlerde ara: 도록, 저렴하다, akıcı…",g:"Dilbilgisi",dv:"Diyalog kelimeleri",xv:"Ek kelimeler",ch:n=>n+". Bölüm",search:"Arama",count:(g,v)=>g+" dilbilgisi · "+v+" kelime",none:"Sonuç yok. Sözlük biçimini (저렴하다) ya da Türkçe bir kelimeyi deneyin.",ext:"확장",fail:"Bu dilin verileri yüklenemedi."}
 };
 // Short labels for the bottom bar; the full names from practice.js stay as the accessible name
 const NAV={en:{guide:"Guide",test:"Vocab",read:"Reading",listen:"Listening",write:"Writing"},
@@ -103,6 +103,8 @@ function applyUI(){
   q.placeholder=t.ph;
   quizBtn.textContent=document.body.classList.contains("quiz")?t.show:t.hide;
   expBtn.textContent=allOpen?t.collapse:t.expand;
+  barsBtn.setAttribute("aria-label",t.hideBars);barsBtn.title=t.hideBars;
+  document.getElementById("showbars-l").textContent=t.showBars;
   sel.value=lang;
 }
 function load(L,l){
@@ -122,6 +124,18 @@ function setLang(l){
 }
 
 const booksEl=document.getElementById("books"),modesEl=document.getElementById("modes");
+// Hide the sticky top bar for more reading room (asked for on laptops). The choice is kept per browser;
+// the floating "Show top bar" button brings it back.
+const barsBtn=document.getElementById("bars"),showBars=document.getElementById("showbars");
+function setBars(hidden,focus){
+  document.documentElement.classList.toggle("nobars",hidden);showBars.hidden=!hidden;
+  barsBtn.setAttribute("aria-expanded",String(!hidden));
+  store.set("bars",hidden?"hidden":"shown");
+  if(focus)(hidden?showBars:barsBtn).focus();
+}
+barsBtn.addEventListener("click",()=>setBars(true,true));
+showBars.addEventListener("click",()=>setBars(false,true));
+setBars(store.get("bars")==="hidden");
 modesEl.addEventListener("click",e=>{const x=e.target.closest(".mode");if(!x)return;mode=x.dataset.m;store.set("mode",mode);q.value="";render();setHash();window.scrollTo({top:0})});
 booksEl.innerHTML=BOOKS.map(b=>`<button class="book" data-b="${b.id}" aria-pressed="false">${b.id}</button>`).join("");
 booksEl.addEventListener("click",e=>{const x=e.target.closest(".book");if(!x)return;const b=BOOKS.find(y=>y.id===x.dataset.b);if(bookOf(lv,cur)!==b||q.value)go(b.from,true,b.lv)});
