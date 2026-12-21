@@ -19,6 +19,9 @@ const SRC={4:{file:"guide-",data:l=>GUIDE[l]},5:{file:"guide5-",data:l=>GUIDE5[l
 const bookOf=(lv,n)=>BOOKS.find(b=>b.lv===lv&&n>=b.from&&n<=b.to)||BOOKS[0];
 const valid=(lv,n)=>BOOKS.some(b=>b.lv===lv&&n>=b.from&&n<=b.to);
 let lang="en",lv=5,cur=1,allOpen=true,DATA={},t=UI.en;
+// Modes: the study guide, or one of the practice tabs in practice.js
+const MODES=["guide","test","read","listen","write"];
+let mode=MODES.includes(store.get("mode"))?store.get("mode"):"guide";
 const D=()=>DATA[lv]||[];
 
 function grammar(g,label){
@@ -65,12 +68,20 @@ function renderChips(){
   const sel=chips.querySelector('[aria-selected="true"]');if(sel)chips.scrollLeft=sel.offsetLeft-chips.offsetLeft-(chips.clientWidth-sel.offsetWidth)/2;
 }
 function render(){
-  const term=q.value.trim();renderChips();
-  if(term)search(term);else chapter(cur);
+  const term=q.value.trim();renderChips();renderModes();
+  document.body.classList.toggle("practice",!term&&mode!=="guide");
+  if(term)search(term);
+  else if(mode==="guide"||!window.PRACTICE)chapter(cur);
+  else PRACTICE.render(mode,{lv,n:cur,chapter:D().find(x=>x.n===cur),book:bookOf(lv,cur),data:DATA,lang});
+}
+function renderModes(){
+  modesEl.innerHTML=MODES.map(m=>`<button class="mode" data-m="${m}" aria-pressed="${m===mode&&!q.value.trim()}">${window.PRACTICE?PRACTICE.label(lang,m):m}</button>`).join("");
+}
+function setHash(){
+  history.replaceState(null,"",location.pathname+location.search+(lv===4?"#ch"+cur:"#"+lv+"-ch"+cur)+(mode==="guide"?"":"/"+mode));
 }
 function go(n,scroll,L){
-  if(L)lv=L;cur=n;q.value="";render();store.set("pos",lv+":"+n);
-  history.replaceState(null,"",location.pathname+location.search+(lv===4?"#ch"+n:"#"+lv+"-ch"+n));
+  if(L)lv=L;cur=n;q.value="";render();store.set("pos",lv+":"+n);setHash();
   if(scroll)window.scrollTo({top:0});
   const el=chips.querySelector(`[data-n="${n}"]`);if(el)el.scrollIntoView({inline:"center",block:"nearest"});
 }
@@ -97,7 +108,8 @@ function setLang(l){
   },()=>{main.innerHTML=`<p class="empty">${(UI[l]||UI.en).fail}</p>`});
 }
 
-const booksEl=document.getElementById("books");
+const booksEl=document.getElementById("books"),modesEl=document.getElementById("modes");
+modesEl.addEventListener("click",e=>{const x=e.target.closest(".mode");if(!x)return;mode=x.dataset.m;store.set("mode",mode);q.value="";render();setHash();window.scrollTo({top:0})});
 booksEl.innerHTML=BOOKS.map(b=>`<button class="book" data-b="${b.id}" aria-pressed="false">${b.id}</button>`).join("");
 booksEl.addEventListener("click",e=>{const x=e.target.closest(".book");if(!x)return;const b=BOOKS.find(y=>y.id===x.dataset.b);if(bookOf(lv,cur)!==b||q.value)go(b.from,true,b.lv)});
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)go(+b.dataset.n,true)});
@@ -107,8 +119,10 @@ quizBtn.addEventListener("click",()=>{const on=document.body.classList.toggle("q
 main.addEventListener("click",e=>{const en=e.target.closest(".en");if(en&&document.body.classList.contains("quiz")){e.preventDefault();en.classList.toggle("shown")}});
 expBtn.addEventListener("click",()=>{allOpen=!allOpen;document.querySelectorAll(".gcard").forEach(d=>d.open=allOpen);expBtn.textContent=allOpen?t.collapse:t.expand});
 
-// starting chapter: #5-ch3 (5급) or #ch3 (4급) in the URL, else last visited, else 5-1 chapter 1
-const m=location.hash.match(/^#(?:(\d)-)?ch(\d+)$/);
+// starting chapter: #5-ch3 (5급) or #ch3 (4급) in the URL, else last visited, else 5-1 chapter 1.
+// A practice tab can follow: #5-ch3/test, /read, /listen, /write
+const m=location.hash.match(/^#(?:(\d)-)?ch(\d+)(?:\/(\w+))?$/);
+if(m&&m[3]&&MODES.includes(m[3]))mode=m[3];else if(m)mode="guide";
 const saved=(store.get("pos")||"").match(/^(\d):(\d+)$/);
 if(m&&valid(+(m[1]||4),+m[2])){lv=+(m[1]||4);cur=+m[2]}
 else if(saved&&valid(+saved[1],+saved[2])){lv=+saved[1];cur=+saved[2]}
