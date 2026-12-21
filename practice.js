@@ -17,7 +17,7 @@ en:{
  noMissed:"No missed words yet. Take a test first.",tooFew:"Not enough words with these settings.",
  stats:(s,a)=>`${s} words tested so far · ${a}% correct`,resetStats:"Reset my history",resetAsk:"Reset your vocab test history on this device?",
  m2wQ:"Which word means this?",w2mQ:"What does this mean?",clozeQ:"Which word fits the blank?",typeQ:"Write the Korean word",
- qt:{main_idea:"Main idea",detail:"Detail",inference:"Inference",fill_blank:"Fill the blank",meaning:"Meaning",attitude:"Attitude"},qp:{numref:"the explanation refers to choices by number",multi:"two questions are merged into one",blank:"the blank isn't marked in the text",options:"the choices or the answer don't line up",type:"wrong question type",quote:"the quoted phrase isn't in the text",empty:"something is missing"},legacyNote:n=>`${n} question${n>1?"s":""} in this saved set ${n>1?"have":"has"} a problem from the older version.`,replaceBad:"Replace those questions",replacing:"Writing new questions…",droppedNote:n=>`${n} question${n>1?"s":""} failed the checks twice and ${n>1?"were":"was"} left out.`,flagged:"Problem:",savedSets:n=>`Saved sets (${n})`,retry:"Try this set again",del:"Delete set",delAsk:"Delete this saved set?",retryAsk:"Start this task again? Your answer and feedback on it will be cleared.",notTried:"not tried",draftSaved:"draft",libNote:n=>`Every set you generate is saved in this browser, up to ${n} per chapter and tab, so you can redo it for free.`,evicted:n=>n>1?`Browser storage was full, so the ${n} oldest saved sets were removed.`:"Browser storage was full, so the oldest saved set was removed.",provider:"AI for generating",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API key",gemNote:"Saved only in this browser, and sent only to generativelanguage.googleapis.com when you generate something. Usage is billed to, or counted against the limits of, that key's Google project.",gm_flash:"Gemini 3.8 Flash (recommended)",gm_argon:"Gemini 4 Argon (strongest, slower)",gm_lite:"Gemini 3.5 Flash-Lite (cheapest, fastest)",aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
+ qt:{main_idea:"Main idea",detail:"Detail",inference:"Inference",fill_blank:"Fill the blank",meaning:"Meaning",attitude:"Attitude"},qp:{numref:"the explanation refers to choices by number",multi:"two questions are merged into one",blank:"the blank isn't marked in the text",options:"the choices or the answer don't line up",type:"wrong question type",quote:"the quoted phrase isn't in the text",empty:"something is missing"},legacyNote:n=>`${n} question${n>1?"s":""} in this saved set ${n>1?"have":"has"} a problem from the older version.`,replaceBad:"Replace those questions",replacing:"Writing new questions…",droppedNote:n=>`${n} question${n>1?"s":""} failed the checks twice and ${n>1?"were":"was"} left out.`,flagged:"Problem:",savedSets:n=>`Saved sets (${n})`,retry:"Try this set again",del:"Delete set",delAsk:"Delete this saved set?",retryAsk:"Start this task again? Your answer and feedback on it will be cleared.",notTried:"not tried",draftSaved:"draft",libNote:n=>`Every set you generate is saved in this browser, up to ${n} per chapter and tab, so you can redo it for free.`,evicted:n=>n>1?`Browser storage was full, so the ${n} oldest saved sets were removed.`:"Browser storage was full, so the oldest saved set was removed.",provider:"AI for generating",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API key",gemNote:"Saved only in this browser, and sent only to generativelanguage.googleapis.com when you generate something. Usage is billed to, or counted against the limits of, that key's Google project.",gm_flash:"Gemini 3.8 Flash (recommended)",gm_argon:"Gemini 4 Argon (strongest, slower)",gm_lite:"Gemini 3.5 Flash-Lite (cheapest, fastest)",shTitle:"Shared library",shPass:"Class password",shName:"Your name (shown on sets you share)",shNote:"The password your class uses for the shared library. The server checks it, and it's saved only in this browser.",shAdmin:"Admin password (site owner only)",shForget:"Remove passwords",shChecking:"Checking…",shOk:"Shared library unlocked.",shBad:"That password didn't work.",shDown:"Couldn't reach the shared library.",shForbid:"Only the person who shared this set, or the site owner, can delete it.",shGone:"That set isn't in the shared library anymore.",shLocked:"Sets your classmates shared show up here once you enter the class password under Shared library.",shLoading:"Loading shared sets…",shNone:"No one has shared a set for this chapter yet.",sharedSets:n=>`Shared by classmates (${n})`,shOpen:"Open",shDelete:"Delete from shared library",shDelAsk:"Delete this set from the shared library for everyone?",share:"Share with class",shSharing:"Sharing…",shDone:"Shared. Classmates can open it now.",shAlready:"This set is already in the shared library.",shNeedName:"Add your name under Shared library first.",shAudio:"Playing the recording shared with this set.",shAudioErr:"The shared recording didn't load, so another voice is used.",shUpAudio:(i,n)=>`Uploading audio ${i}/${n}…`,shDoneAudio:"Shared with audio. Classmates can listen without any key.",shNoAudio:"Shared without audio. With a Google Text-to-Speech key in AI settings, Share with class uploads the audio too.",shAudioFail:"The audio didn't finish uploading. Press Share with class again to continue.",aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
  m_opus:"Claude Opus 5.5 (best Korean)",m_sonnet:"Claude Sonnet 5.5 (cheaper)",m_haiku:"Claude Haiku 5.5 (cheapest, fastest)",
  noKey:"Add an API key in AI settings to generate sets here. Without one, copy the prompt and paste it into a chat with Claude or Gemini.",
  generate:"Generate new set",generating:"Making a new set… this can take up to a minute.",copyPrompt:"Copy prompt for an AI chat",copied:"Copied. Paste it into a new chat with Claude or Gemini.",
@@ -47,7 +47,7 @@ ja:{
  noMissed:"間違えた単語はまだありません。先にテストを受けてください。",tooFew:"この設定では単語が足りません。",
  stats:(s,a)=>`これまで${s}語をテスト · 正答率${a}%`,resetStats:"履歴をリセット",resetAsk:"この端末の単語テスト履歴をリセットしますか？",
  m2wQ:"この意味の単語は？",w2mQ:"この単語の意味は？",clozeQ:"空欄に入る単語は？",typeQ:"韓国語の単語を書いてください",
- qt:{main_idea:"主旨",detail:"内容一致",inference:"推論",fill_blank:"空欄補充",meaning:"意味",attitude:"態度"},qp:{numref:"解説が選択肢を番号で示している",multi:"2つの問題が1つに混ざっている",blank:"本文に空欄の印がない",options:"選択肢と正解が合わない",type:"問題の種類が違う",quote:"引用された語句が本文にない",empty:"内容が欠けている"},legacyNote:n=>`この保存済みセットの${n}問に、旧バージョンの問題があります。`,replaceBad:"その問題を作り直す",replacing:"新しい問題を作成中…",droppedNote:n=>`${n}問は2回とも検証に通らなかったので外しました。`,flagged:"問題点：",savedSets:n=>`保存したセット（${n}）`,retry:"このセットをもう一度",del:"セットを削除",delAsk:"この保存済みセットを削除しますか？",retryAsk:"この課題をやり直しますか？答えと添削は消えます。",notTried:"未挑戦",draftSaved:"下書き",libNote:n=>`作ったセットはこのブラウザに保存されます（課・タブごとに最大${n}件）。無料でやり直せます。`,evicted:n=>`ブラウザの保存容量がいっぱいだったので、古い保存セットを${n}件削除しました。`,provider:"生成に使うAI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini APIキー",gemNote:"このブラウザにだけ保存され、生成するときに generativelanguage.googleapis.com にだけ送信されます。料金や利用上限は、そのキーのGoogleプロジェクトに適用されます。",gm_flash:"Gemini 3.8 Flash（おすすめ）",gm_argon:"Gemini 4 Argon（最も高性能、遅め）",gm_lite:"Gemini 3.5 Flash-Lite（最も安く速い）",aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
+ qt:{main_idea:"主旨",detail:"内容一致",inference:"推論",fill_blank:"空欄補充",meaning:"意味",attitude:"態度"},qp:{numref:"解説が選択肢を番号で示している",multi:"2つの問題が1つに混ざっている",blank:"本文に空欄の印がない",options:"選択肢と正解が合わない",type:"問題の種類が違う",quote:"引用された語句が本文にない",empty:"内容が欠けている"},legacyNote:n=>`この保存済みセットの${n}問に、旧バージョンの問題があります。`,replaceBad:"その問題を作り直す",replacing:"新しい問題を作成中…",droppedNote:n=>`${n}問は2回とも検証に通らなかったので外しました。`,flagged:"問題点：",savedSets:n=>`保存したセット（${n}）`,retry:"このセットをもう一度",del:"セットを削除",delAsk:"この保存済みセットを削除しますか？",retryAsk:"この課題をやり直しますか？答えと添削は消えます。",notTried:"未挑戦",draftSaved:"下書き",libNote:n=>`作ったセットはこのブラウザに保存されます（課・タブごとに最大${n}件）。無料でやり直せます。`,evicted:n=>`ブラウザの保存容量がいっぱいだったので、古い保存セットを${n}件削除しました。`,provider:"生成に使うAI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini APIキー",gemNote:"このブラウザにだけ保存され、生成するときに generativelanguage.googleapis.com にだけ送信されます。料金や利用上限は、そのキーのGoogleプロジェクトに適用されます。",gm_flash:"Gemini 3.8 Flash（おすすめ）",gm_argon:"Gemini 4 Argon（最も高性能、遅め）",gm_lite:"Gemini 3.5 Flash-Lite（最も安く速い）",shTitle:"共有ライブラリ",shPass:"クラスのパスワード",shName:"名前（共有したセットに表示）",shNote:"共有ライブラリ用のクラスのパスワードです。確認はサーバーで行われ、このブラウザにだけ保存されます。",shAdmin:"管理者パスワード（サイトの持ち主のみ）",shForget:"パスワードを削除",shChecking:"確認中…",shOk:"共有ライブラリが使えるようになりました。",shBad:"パスワードが違います。",shDown:"共有ライブラリに接続できませんでした。",shForbid:"削除できるのは、このセットを共有した人かサイトの持ち主だけです。",shGone:"このセットはもう共有ライブラリにありません。",shLocked:"「共有ライブラリ」でクラスのパスワードを入れると、クラスメートが共有したセットがここに表示されます。",shLoading:"共有セットを読み込み中…",shNone:"この課で共有されたセットはまだありません。",sharedSets:n=>`クラスメートが共有（${n}）`,shOpen:"開く",shDelete:"共有ライブラリから削除",shDelAsk:"このセットを共有ライブラリから削除しますか？全員の一覧から消えます。",share:"クラスに共有",shSharing:"共有中…",shDone:"共有しました。クラスメートが開けます。",shAlready:"このセットはすでに共有ライブラリにあります。",shNeedName:"先に「共有ライブラリ」で名前を入れてください。",shAudio:"このセットと一緒に共有された音声を再生しています。",shAudioErr:"共有された音声を読み込めなかったので、別の音声を使います。",shUpAudio:(i,n)=>`音声をアップロード中 ${i}/${n}…`,shDoneAudio:"音声付きで共有しました。クラスメートはキーなしで聞けます。",shNoAudio:"音声なしで共有しました。AI設定にGoogle Text-to-Speechキーを入れると、「クラスに共有」で音声もアップロードされます。",shAudioFail:"音声のアップロードが途中で止まりました。もう一度「クラスに共有」を押すと続きから再開します。",aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
  m_opus:"Claude Opus 5.5（韓国語が最も自然）",m_sonnet:"Claude Sonnet 5.5（安い）",m_haiku:"Claude Haiku 5.5（最も安く速い）",
  noKey:"ここで生成するにはAI設定でAPIキーを入れてください。キーがない場合は、プロンプトをコピーしてClaudeやGeminiのチャットに貼り付けてください。",
  generate:"新しく作る",generating:"作成中…最大1分ほどかかります。",copyPrompt:"AIチャット用プロンプトをコピー",copied:"コピーしました。ClaudeやGeminiの新しいチャットに貼り付けてください。",
@@ -77,7 +77,7 @@ zh:{
  noMissed:"还没有错题。请先做一次测试。",tooFew:"按当前设置单词不够。",
  stats:(s,a)=>`已测试${s}个单词 · 正确率${a}%`,resetStats:"重置记录",resetAsk:"要重置本设备上的单词测试记录吗？",
  m2wQ:"哪个单词是这个意思？",w2mQ:"这个单词是什么意思？",clozeQ:"哪个单词适合填入空格？",typeQ:"写出韩语单词",
- qt:{main_idea:"主旨",detail:"细节",inference:"推断",fill_blank:"填空",meaning:"含义",attitude:"态度"},qp:{numref:"解析用编号指代选项",multi:"两道题混在一起",blank:"文中没有空格标记",options:"选项和答案对不上",type:"题型不对",quote:"引用的句子不在文中",empty:"内容缺失"},legacyNote:n=>`这个已保存的题组中有${n}道题有旧版本的问题。`,replaceBad:"重新生成这些题",replacing:"正在生成新题…",droppedNote:n=>`有${n}道题两次都没通过检查，已去掉。`,flagged:"问题：",savedSets:n=>`已保存的题组（${n}）`,retry:"重做这个题组",del:"删除题组",delAsk:"要删除这个已保存的题组吗？",retryAsk:"要重做这个题目吗？你的答案和批改会被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的题组都会保存在这个浏览器里（每课每个页签最多${n}个），可以免费重做。`,evicted:n=>`浏览器存储空间已满，已删除${n}个最早保存的题组。`,provider:"用于生成的 AI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini API 密钥",gemNote:"只保存在这个浏览器里，生成时只发送到 generativelanguage.googleapis.com。费用和用量上限都按该密钥所在的 Google 项目计算。",gm_flash:"Gemini 3.8 Flash（推荐）",gm_argon:"Gemini 4 Argon（最强、较慢）",gm_lite:"Gemini 3.5 Flash-Lite（最便宜、最快）",aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
+ qt:{main_idea:"主旨",detail:"细节",inference:"推断",fill_blank:"填空",meaning:"含义",attitude:"态度"},qp:{numref:"解析用编号指代选项",multi:"两道题混在一起",blank:"文中没有空格标记",options:"选项和答案对不上",type:"题型不对",quote:"引用的句子不在文中",empty:"内容缺失"},legacyNote:n=>`这个已保存的题组中有${n}道题有旧版本的问题。`,replaceBad:"重新生成这些题",replacing:"正在生成新题…",droppedNote:n=>`有${n}道题两次都没通过检查，已去掉。`,flagged:"问题：",savedSets:n=>`已保存的题组（${n}）`,retry:"重做这个题组",del:"删除题组",delAsk:"要删除这个已保存的题组吗？",retryAsk:"要重做这个题目吗？你的答案和批改会被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的题组都会保存在这个浏览器里（每课每个页签最多${n}个），可以免费重做。`,evicted:n=>`浏览器存储空间已满，已删除${n}个最早保存的题组。`,provider:"用于生成的 AI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini API 密钥",gemNote:"只保存在这个浏览器里，生成时只发送到 generativelanguage.googleapis.com。费用和用量上限都按该密钥所在的 Google 项目计算。",gm_flash:"Gemini 3.8 Flash（推荐）",gm_argon:"Gemini 4 Argon（最强、较慢）",gm_lite:"Gemini 3.5 Flash-Lite（最便宜、最快）",shTitle:"共享题库",shPass:"班级密码",shName:"你的名字（显示在你共享的题组上）",shNote:"这是班级共享题库的密码，由服务器验证，只保存在这个浏览器里。",shAdmin:"管理员密码（仅网站所有者）",shForget:"删除密码",shChecking:"正在验证…",shOk:"共享题库已解锁。",shBad:"密码不对。",shDown:"无法连接共享题库。",shForbid:"只有共享这个题组的人或网站所有者才能删除。",shGone:"这个题组已经不在共享题库里了。",shLocked:"在“共享题库”里输入班级密码后，同学共享的题组会显示在这里。",shLoading:"正在加载共享题组…",shNone:"这一课还没有人共享题组。",sharedSets:n=>`同学共享的（${n}）`,shOpen:"打开",shDelete:"从共享题库删除",shDelAsk:"要从共享题库删除这个题组吗？所有人都将看不到它。",share:"共享给同学",shSharing:"正在共享…",shDone:"已共享，同学现在可以打开了。",shAlready:"这个题组已经在共享题库里了。",shNeedName:"请先在“共享题库”里填写名字。",shAudio:"正在播放随题组共享的录音。",shAudioErr:"共享的录音加载失败，改用其他语音。",shUpAudio:(i,n)=>`正在上传音频 ${i}/${n}…`,shDoneAudio:"已连同音频一起共享。同学不需要任何密钥就能听。",shNoAudio:"已共享，但没有音频。在 AI 设置里填入 Google Text-to-Speech 密钥后，点“共享给同学”会把音频也上传。",shAudioFail:"音频没有上传完。再点一次“共享给同学”会接着上传。",aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
  m_opus:"Claude Opus 5.5（韩语最好）",m_sonnet:"Claude Sonnet 5.5（更便宜）",m_haiku:"Claude Haiku 5.5（最便宜、最快）",
  noKey:"在 AI 设置里填入 API 密钥即可在这里生成。没有密钥的话，可以复制提示词粘贴到 Claude 或 Gemini 的聊天里。",
  generate:"生成新题",generating:"正在生成…最多需要一分钟左右。",copyPrompt:"复制给 AI 聊天的提示词",copied:"已复制。请粘贴到 Claude 或 Gemini 的新聊天中。",
@@ -107,7 +107,7 @@ tr:{
  noMissed:"Henüz yanlış kelime yok. Önce bir test çöz.",tooFew:"Bu ayarlarla yeterli kelime yok.",
  stats:(s,a)=>`Şimdiye kadar ${s} kelime · %${a} doğru`,resetStats:"Geçmişimi sıfırla",resetAsk:"Bu cihazdaki kelime testi geçmişin sıfırlansın mı?",
  m2wQ:"Bu anlama gelen kelime hangisi?",w2mQ:"Bu kelime ne demek?",clozeQ:"Boşluğa hangi kelime gelir?",typeQ:"Korece kelimeyi yaz",
- qt:{main_idea:"Ana fikir",detail:"Ayrıntı",inference:"Çıkarım",fill_blank:"Boşluk doldurma",meaning:"Anlam",attitude:"Tutum"},qp:{numref:"açıklama şıklara numarayla atıf yapıyor",multi:"iki soru tek soruda birleşmiş",blank:"boşluk metinde işaretli değil",options:"şıklar ile cevap uyuşmuyor",type:"yanlış soru türü",quote:"alıntılanan ifade metinde yok",empty:"bir kısım eksik"},legacyNote:n=>`Kayıtlı bu setteki ${n} soruda eski sürümden kalan bir sorun var.`,replaceBad:"Bu soruları yeniden üret",replacing:"Yeni sorular yazılıyor…",droppedNote:n=>`${n} soru kontrolleri iki kez geçemediği için çıkarıldı.`,flagged:"Sorun:",savedSets:n=>`Kayıtlı setler (${n})`,retry:"Bu seti tekrar çöz",del:"Seti sil",delAsk:"Bu kayıtlı set silinsin mi?",retryAsk:"Bu görevi baştan yapmak ister misin? Cevabın ve geri bildirim silinecek.",notTried:"denenmedi",draftSaved:"taslak",libNote:n=>`Ürettiğin her set bu tarayıcıda saklanır (bölüm ve sekme başına en fazla ${n}), böylece ücretsiz tekrar çözebilirsin.`,evicted:n=>`Tarayıcı depolaması dolduğu için en eski ${n} kayıtlı set silindi.`,provider:"Üretim için yapay zekâ",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API anahtarı",gemNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca generativelanguage.googleapis.com adresine gönderilir. Ücret ve kullanım sınırları o anahtarın Google projesine göre işler.",gm_flash:"Gemini 3.8 Flash (önerilen)",gm_argon:"Gemini 4 Argon (en güçlü, daha yavaş)",gm_lite:"Gemini 3.5 Flash-Lite (en ucuz, en hızlı)",aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
+ qt:{main_idea:"Ana fikir",detail:"Ayrıntı",inference:"Çıkarım",fill_blank:"Boşluk doldurma",meaning:"Anlam",attitude:"Tutum"},qp:{numref:"açıklama şıklara numarayla atıf yapıyor",multi:"iki soru tek soruda birleşmiş",blank:"boşluk metinde işaretli değil",options:"şıklar ile cevap uyuşmuyor",type:"yanlış soru türü",quote:"alıntılanan ifade metinde yok",empty:"bir kısım eksik"},legacyNote:n=>`Kayıtlı bu setteki ${n} soruda eski sürümden kalan bir sorun var.`,replaceBad:"Bu soruları yeniden üret",replacing:"Yeni sorular yazılıyor…",droppedNote:n=>`${n} soru kontrolleri iki kez geçemediği için çıkarıldı.`,flagged:"Sorun:",savedSets:n=>`Kayıtlı setler (${n})`,retry:"Bu seti tekrar çöz",del:"Seti sil",delAsk:"Bu kayıtlı set silinsin mi?",retryAsk:"Bu görevi baştan yapmak ister misin? Cevabın ve geri bildirim silinecek.",notTried:"denenmedi",draftSaved:"taslak",libNote:n=>`Ürettiğin her set bu tarayıcıda saklanır (bölüm ve sekme başına en fazla ${n}), böylece ücretsiz tekrar çözebilirsin.`,evicted:n=>`Tarayıcı depolaması dolduğu için en eski ${n} kayıtlı set silindi.`,provider:"Üretim için yapay zekâ",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API anahtarı",gemNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca generativelanguage.googleapis.com adresine gönderilir. Ücret ve kullanım sınırları o anahtarın Google projesine göre işler.",gm_flash:"Gemini 3.8 Flash (önerilen)",gm_argon:"Gemini 4 Argon (en güçlü, daha yavaş)",gm_lite:"Gemini 3.5 Flash-Lite (en ucuz, en hızlı)",shTitle:"Ortak kütüphane",shPass:"Sınıf şifresi",shName:"Adın (paylaştığın setlerde görünür)",shNote:"Sınıfının ortak kütüphane için kullandığı şifre. Sunucu kontrol eder ve yalnızca bu tarayıcıda saklanır.",shAdmin:"Yönetici şifresi (yalnızca site sahibi)",shForget:"Şifreleri sil",shChecking:"Kontrol ediliyor…",shOk:"Ortak kütüphane açıldı.",shBad:"Bu şifre çalışmadı.",shDown:"Ortak kütüphaneye ulaşılamadı.",shForbid:"Bu seti yalnızca paylaşan kişi ya da site sahibi silebilir.",shGone:"Bu set artık ortak kütüphanede yok.",shLocked:"Ortak kütüphane bölümüne sınıf şifresini girince sınıf arkadaşlarının paylaştığı setler burada görünür.",shLoading:"Paylaşılan setler yükleniyor…",shNone:"Bu bölüm için henüz kimse set paylaşmadı.",sharedSets:n=>`Sınıf arkadaşlarının paylaştıkları (${n})`,shOpen:"Aç",shDelete:"Ortak kütüphaneden sil",shDelAsk:"Bu set herkes için ortak kütüphaneden silinsin mi?",share:"Sınıfla paylaş",shSharing:"Paylaşılıyor…",shDone:"Paylaşıldı. Sınıf arkadaşların artık açabilir.",shAlready:"Bu set zaten ortak kütüphanede.",shNeedName:"Önce Ortak kütüphane bölümüne adını ekle.",shAudio:"Bu setle paylaşılan kayıt çalınıyor.",shAudioErr:"Paylaşılan kayıt yüklenemedi, bu yüzden başka bir ses kullanılıyor.",shUpAudio:(i,n)=>`Ses yükleniyor ${i}/${n}…`,shDoneAudio:"Sesle birlikte paylaşıldı. Sınıf arkadaşların anahtarsız dinleyebilir.",shNoAudio:"Sessiz paylaşıldı. AI ayarlarına bir Google Text-to-Speech anahtarı eklersen Sınıfla paylaş sesi de yükler.",shAudioFail:"Ses yüklemesi tamamlanmadı. Devam etmek için Sınıfla paylaş'a yeniden bas.",aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
  m_opus:"Claude Opus 5.5 (en iyi Korece)",m_sonnet:"Claude Sonnet 5.5 (daha ucuz)",m_haiku:"Claude Haiku 5.5 (en ucuz, en hızlı)",
  noKey:"Burada üretmek için AI ayarlarına bir API anahtarı ekle. Anahtar yoksa istemi kopyalayıp Claude ya da Gemini ile bir sohbete yapıştırabilirsin.",
  generate:"Yeni set üret",generating:"Yeni set hazırlanıyor… bir dakikaya kadar sürebilir.",copyPrompt:"Yapay zekâ sohbeti için istemi kopyala",copied:"Kopyalandı. Claude ya da Gemini ile yeni bir sohbete yapıştır.",
@@ -130,6 +130,9 @@ tr:{
 const LANGNAME={en:"English",ja:"Japanese",zh:"Simplified Chinese",tr:"Turkish"};
 const MODELS=[["claude-opus-5-5","m_opus"],["claude-sonnet-5-5","m_sonnet"],["claude-haiku-5-5","m_haiku"]];
 // Gemini model ids from Google's model list (Dec 2026): 3.8 Flash is what Google suggests for new projects
+// Shared library: after deploying worker/ (see worker/README.md), put the Worker's address here,
+// e.g. "https://yonsei-kli-shared.<your-subdomain>.workers.dev". Empty means the feature is hidden.
+const SHARE_API="";
 const GMODELS=[["gemini-3.8-flash","gm_flash"],["gemini-4-argon","gm_argon"],["gemini-3.5-flash-lite","gm_lite"]];
 
 // ---------- helpers ----------
@@ -639,13 +642,157 @@ function setLabel(r){
   if(MODE==="write")state=r.fb?`${r.fb.score}/${r.fb.max_score}`:(r.draft&&(typeof r.draft==="string"?r.draft.trim():(r.draft.a||r.draft.b)))?T.draftSaved:T.notTried;
   else state=r.checked?T.score((it.questions||[]).filter((q,i)=>r.sel[i]===q.answer).length,(it.questions||[]).length):T.notTried;
   const title=MODE==="listen"&&!r.checked?`🎧 ${it.kind||""}`:(it.title||"");
-  return `${date} · ${title} · ${state}`;
+  return `${date} · ${title} · ${state}${r.by?` · ${r.by}`:r.sharedId?" · ☁":""}`;
 }
 function libHTML(list,cur){
   if(!list.length)return "";
   return `<div class="ppanel plib"><label class="pf"><span>${T.savedSets(list.length)}</span><select id="glib">${list.map(r=>`<option value="${esc(r.id)}" ${r.id===cur?"selected":""}>${esc(setLabel(r))}</option>`).join("")}</select></label>
-   <div class="prow"><button class="pbtn" id="gretry">${T.retry}</button><button class="pbtn ghost" id="gdel">${T.del}</button><span class="pmsg" id="glibmsg">${evicted?T.evicted(evicted):""}</span></div>
+   <div class="prow"><button class="pbtn" id="gretry">${T.retry}</button>${shareOn()?`<button class="pbtn" id="gshare">${T.share}</button>`:""}<button class="pbtn ghost" id="gdel">${T.del}</button><span class="pmsg" id="glibmsg">${evicted?T.evicted(evicted):""}</span></div>
    <p class="pnote">${T.libNote(LIB_MAX)}</p></div>`;
+}
+// ---- shared library (optional): sets classmates share through the class's own Cloudflare Worker ----
+// The class password is checked by the Worker (worker/), never here. Everything that comes back from it
+// was written by someone else, so cleanShared() keeps only the fields this page uses, with the right types.
+const shareOn=()=>!!SHARE_API&&!!store.get("kli.sharePass");
+async function shareFetch(path,init={},pass){
+  const h={Authorization:"Bearer "+(pass||store.get("kli.sharePass")||""),...(init.headers||{})};
+  if(init.body)h["Content-Type"]="application/json";
+  let r;try{r=await fetch(SHARE_API.replace(/\/+$/,"")+path,{...init,headers:h})}catch(e){throw {kind:"down"}}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(r.status===401)throw {kind:"pass"};
+  if(r.status===403)throw {kind:"forbid"};
+  if(r.status===404)throw {kind:"gone"};
+  if(!r.ok||!j)throw {kind:"down"};
+  return j;
+}
+async function shareBin(path){
+  let r;try{r=await fetch(SHARE_API.replace(/\/+$/,"")+path,{headers:{Authorization:"Bearer "+(store.get("kli.sharePass")||"")}})}catch(e){throw {kind:"down"}}
+  if(!r.ok)throw {kind:r.status===401?"pass":"down"};
+  return r.blob();
+}
+const shErr=e=>({pass:T.shBad,forbid:T.shForbid,gone:T.shGone}[e&&e.kind]||T.shDown);
+function fit(s,v){
+  if(s.type==="object"){const o={};for(const k in s.properties)o[k]=fit(s.properties[k],v&&typeof v==="object"?v[k]:undefined);return o}
+  if(s.type==="array")return Array.isArray(v)?v.slice(0,60).map(x=>fit(s.items,x)):[];
+  if(s.type==="number"||s.type==="integer"){let n=Number(v);if(!isFinite(n))n=0;return s.type==="integer"?Math.round(n):n}
+  const t=(typeof v==="string"?v:v==null?"":String(v)).slice(0,20000);
+  return s.enum&&!s.enum.includes(t)?"":t;
+}
+function cleanShared(mode,set){
+  set=set&&typeof set==="object"?set:{};
+  const raw=set.item&&typeof set.item==="object"?set.item:{},item=fit(SCHEMA[mode],raw);
+  if(mode==="write")item.task=["essay","chart","fill"].includes(raw.task)?raw.task:"essay";
+  else item.questions=(Array.isArray(raw.questions)?raw.questions:[]).slice(0,10).map(q=>{
+    q=q&&typeof q==="object"?q:{};
+    const options=fit(arr(str()),q.options).slice(0,4),a=Number(q.answer);
+    const answerText=fit(str(),q.answerText!=null?q.answerText:Number.isInteger(a)?options[a]:q.answer);
+    return {type:QTYPES.includes(q.type)?q.type:"",question:fit(str(),q.question),options,
+      answer:options.findIndex(o=>norm(o)===norm(answerText)),answerText,explanation:fit(str(),q.explanation)};
+  });
+  const sp=set.spin&&typeof set.spin==="object"?set.spin:null;
+  const spin=sp?{unit:Math.min(2,Math.max(0,Math.round(Number(sp.unit))||0)),angle:fit(str(),sp.angle),tone:fit(str(),sp.tone),
+    people:(Array.isArray(sp.people)?sp.people:[]).slice(0,3).map(p=>({persona:fit(str(),p&&p.persona),traits:fit(arr(str()),p&&p.traits).slice(0,3)}))}:null;
+  return {item,spin,dropped:Math.min(10,Math.max(0,Math.round(Number(set.dropped))||0))};
+}
+function shareSetHTML(){
+  if(!SHARE_API)return "";
+  const p=store.get("kli.sharePass"),a=store.get("kli.shareAdmin"),dots=v=>v?"••••••••":"";
+  return `<details class="pset"><summary>${T.shTitle}${p?" ✓":""}</summary><div class="psetb">
+   <label class="pf"><span>${T.shPass}</span><input id="shpass" type="password" autocomplete="off" spellcheck="false" value="${dots(p)}"></label>
+   <label class="pf"><span>${T.shName}</span><input id="shname" maxlength="40" autocomplete="off" value="${esc(store.get("kli.shareName")||"")}"></label>
+   <p class="pnote">${T.shNote}</p>
+   <label class="pf"><span>${T.shAdmin}</span><input id="shadmin" type="password" autocomplete="off" spellcheck="false" value="${dots(a)}"></label>
+   <div class="prow"><button class="pbtn" id="shsave">${T.save}</button>${p||a?`<button class="pbtn ghost" id="shforget">${T.shForget}</button>`:""}<span class="pmsg" id="shsmsg"></span></div>
+  </div></details>`;
+}
+function bindShareSettings(){
+  const b=document.getElementById("shsave");if(!b)return;
+  const msg=document.getElementById("shsmsg"),done=m=>{rerender();setTimeout(()=>{const s=document.getElementById("shsmsg");if(s)s.textContent=m;const d=s&&s.closest("details");if(d)d.open=true},0)};
+  b.onclick=async()=>{
+    store.set("kli.shareName",document.getElementById("shname").value.trim().slice(0,40));
+    const a=document.getElementById("shadmin").value;if(a&&!/^•+$/.test(a))store.set("kli.shareAdmin",a);
+    const p=document.getElementById("shpass").value;
+    if(!p||/^•+$/.test(p))return done(T.saved);
+    b.disabled=true;msg.textContent=T.shChecking;
+    try{await shareFetch("/api/check",{},p);store.set("kli.sharePass",p);done(T.shOk)}
+    catch(e){msg.textContent=shErr(e);b.disabled=false}
+  };
+  const f=document.getElementById("shforget");if(f)f.onclick=()=>{store.del("kli.sharePass");store.del("kli.shareAdmin");rerender()};
+}
+function sharedHTML(){
+  if(!SHARE_API)return "";
+  return `<div class="ppanel"><div id="pshbody"><p class="pnote">${shareOn()?T.shLoading:T.shLocked}</p></div></div>`;
+}
+function shLabel(s,have){
+  const d=new Date(s.at||0),date=`${d.getMonth()+1}/${d.getDate()}`;
+  return `${date} · ${MODE==="listen"&&!have.has(s.id)?`🎧 ${s.kind||""}`:(s.title||"")} · ${s.by||""}${MODE==="listen"&&s.audio>0?" · 🔊":""}${have.has(s.id)?" · ✓":""}`;
+}
+async function loadShared(){
+  const body=document.getElementById("pshbody");if(!body||!shareOn())return;
+  let j;try{j=await shareFetch(`/api/sets?mode=${MODE}&lv=${CTX.lv}&ch=${CTX.n}`)}
+  catch(e){if(body.isConnected)body.innerHTML=`<p class="perr">${esc(shErr(e))}</p>`;return}
+  if(!body.isConnected)return;
+  const sets=Array.isArray(j.sets)?j.sets:[];
+  if(!sets.length){body.innerHTML=`<p class="pnote">${T.shNone}</p>`;return}
+  const tokens=store.json("kli.shareTokens",{}),admin=store.get("kli.shareAdmin"),have=new Set(loadLib().map(r=>r.sharedId).filter(Boolean));
+  body.innerHTML=`<label class="pf"><span>${T.sharedSets(sets.length)}</span><select id="shsel">${sets.map(s=>`<option value="${esc(s.id)}">${esc(shLabel(s,have))}</option>`).join("")}</select></label>
+   <div class="prow"><button class="pbtn" id="shopen">${T.shOpen}</button><button class="pbtn ghost" id="shdel">${T.shDelete}</button><span class="pmsg" id="shmsg"></span></div>`;
+  const sel=document.getElementById("shsel"),del=document.getElementById("shdel"),msg=document.getElementById("shmsg");
+  const upd=()=>{del.style.display=admin||tokens[sel.value]?"":"none"};sel.onchange=upd;upd();
+  document.getElementById("shopen").onclick=()=>openShared(sel.value,msg);
+  del.onclick=async()=>{
+    if(!confirm(T.shDelAsk))return;
+    const h={};if(tokens[sel.value])h["X-KLI-Token"]=tokens[sel.value];if(admin)h["X-KLI-Admin"]=admin;
+    try{await shareFetch(`/api/sets/${encodeURIComponent(sel.value)}`,{method:"DELETE",headers:h});delete tokens[sel.value];store.put("kli.shareTokens",tokens);loadShared()}
+    catch(e){msg.textContent=shErr(e)}
+  };
+}
+async function openShared(id,msg){
+  const have=loadLib().find(r=>r.sharedId===id);
+  if(have){store.set(curKey(),have.id);stopAudio();genSetup();return}
+  msg.textContent=T.shLoading;
+  let j;try{j=await shareFetch(`/api/sets/${encodeURIComponent(id)}`)}catch(e){msg.textContent=shErr(e);return}
+  if(j.mode!==MODE||+j.lv!==+CTX.lv||+j.ch!==+CTX.n){msg.textContent=T.shDown;return}
+  const rec={...cleanShared(MODE,j.set),sel:{},checked:false,sharedId:id,by:String(j.by||"").slice(0,40),audio:Math.min(60,Math.max(0,Math.round(Number(j.audio))||0))};
+  remember(rec.item.title,rec.item.summary);
+  addToLib(rec);stopAudio();genSetup();
+}
+// a listening set is still missing audio when the sharer can upload it and it isn't all there yet
+const needsAudio=rec=>MODE==="listen"&&rec.sharedId&&store.json("kli.shareTokens",{})[rec.sharedId]&&!(rec.audio>=((rec.item&&rec.item.lines)||[]).length);
+async function shareSet(rec,btn,msg){
+  if(rec.sharedId&&!needsAudio(rec)){msg.textContent=T.shAlready;return}
+  const by=store.get("kli.shareName");if(!by){msg.textContent=T.shNeedName;return}
+  btn.disabled=true;msg.textContent=T.shSharing;
+  try{
+    if(!rec.sharedId){
+      const j=await shareFetch("/api/sets",{method:"POST",body:JSON.stringify({mode:MODE,lv:CTX.lv,ch:CTX.n,by,set:cleanShared(MODE,rec)})});
+      if(j.token){const t=store.json("kli.shareTokens",{});t[j.id]=j.token;store.put("kli.shareTokens",t)}
+      rec.sharedId=j.id;save(rec);
+      if(j.already&&!j.token){msg.textContent=T.shAlready;loadShared();btn.disabled=false;return}
+    }
+    if(MODE!=="listen")msg.textContent=T.shDone;
+    else if(!store.get("kli.gttsKey"))msg.textContent=T.shNoAudio;
+    else{await uploadAudio(rec,msg);msg.textContent=T.shDoneAudio}
+    loadShared();
+  }catch(e){msg.textContent=e&&e.kind?(rec.sharedId&&MODE==="listen"?T.shAudioFail:shErr(e)):T.shAudioFail;loadShared()}
+  btn.disabled=false;
+}
+// records each line with the sharer's Google key at normal speed (reusing audio already made this session)
+// and uploads it in order; picks up where an earlier try stopped
+async function uploadAudio(rec,msg){
+  const id=rec.sharedId,token=store.json("kli.shareTokens",{})[id],it=rec.item,lines=it.lines||[];
+  const j=await shareFetch(`/api/sets/${encodeURIComponent(id)}`);
+  rec.audio=Math.max(0,Number(j.audio)||0);save(rec);
+  const key=store.get("kli.gttsKey"),v=await googleVoices(key);
+  for(let i=rec.audio;i<lines.length;i++){
+    msg.textContent=T.shUpAudio(i+1,lines.length);
+    const src=await synth(key,lines[i].text.replace(/\*\*/g,""),gVoiceName(v,it,lines[i].speaker),1);
+    const bytes=Uint8Array.from(atob(src.slice(src.indexOf(",")+1)),c=>c.charCodeAt(0));
+    let r;try{r=await fetch(SHARE_API.replace(/\/+$/,"")+`/api/sets/${encodeURIComponent(id)}/audio/${i}`,{method:"PUT",
+      headers:{Authorization:"Bearer "+store.get("kli.sharePass"),"Content-Type":"audio/mpeg","X-KLI-Token":token},body:bytes})}catch(e){throw {kind:"down"}}
+    if(!r.ok)throw {kind:"down"};
+    rec.audio=i+1;save(rec);
+  }
 }
 const OPTS={
  read:()=>[["rgenre",T.genre,[["any",T.any],["expo",T.g_expo],["news",T.g_news],["column",T.g_column],["essay",T.g_essay],["interview",T.g_interview]]],["rlen",T.length,[["m",T.len_m],["s",T.len_s],["l",T.len_l]]]],
@@ -660,11 +807,11 @@ function genSetup(){
   const cfg=store.json(`kli.cfg.${MODE}`,{});
   const opts=OPTS[MODE]().map(([id,l,ch])=>opt(id,l,ch,cfg[id]||ch[0][0])).join("");
   const key=hasAIKey();
-  main.innerHTML=head()+settingsHTML()+`<div class="ppanel">${opts}
+  main.innerHTML=head()+settingsHTML()+shareSetHTML()+`<div class="ppanel">${opts}
    <div class="prow"><button class="pbtn primary" id="ggen" ${key?"":"disabled"}>${T.generate}</button><button class="pbtn" id="gcopy">${T.copyPrompt}</button><span class="pmsg" id="gmsg">${key?"":T.noKey}</span></div></div>
-   ${libHTML(loadLib(),store.get(curKey()))}<div id="pout"></div>`;
+   ${libHTML(loadLib(),store.get(curKey()))}${sharedHTML()}<div id="pout"></div>`;
   evicted=0;
-  bindSettings();
+  bindSettings();bindShareSettings();loadShared();
   OPTS[MODE]().forEach(([id])=>document.getElementById(id).onchange=()=>{const c=store.json(`kli.cfg.${MODE}`,{});c[id]=val(id);store.put(`kli.cfg.${MODE}`,c)});
   document.getElementById("ggen").onclick=generate;
   document.getElementById("gcopy").onclick=copyPrompt;
@@ -679,6 +826,8 @@ function genSetup(){
       resetSet(r);stopAudio();genSetup();
     };
     document.getElementById("gdel").onclick=()=>{if(!confirm(T.delAsk))return;deleteSet(sel.value);stopAudio();genSetup()};
+    const sh=document.getElementById("gshare");
+    if(sh)sh.onclick=()=>{const r=loadLib().find(x=>x.id===sel.value);if(r)shareSet(r,sh,document.getElementById("glibmsg"))};
   }
 }
 function choice(id,map){const v=val(id);return v==="any"?pick(Object.keys(map)):v}
@@ -985,7 +1134,7 @@ async function synth(key,text,name,rate){
     body:JSON.stringify({input:{text},voice:{languageCode:"ko-KR",name},audioConfig:{audioEncoding:"MP3",speakingRate:rate}})});
   const src="data:audio/mp3;base64,"+j.audioContent;audioCache.set(k,src);return src;
 }
-function playSrc(src){return new Promise(res=>{gAudio.onended=res;gAudio.onerror=res;gAudio.src=src;const p=gAudio.play();if(p&&p.catch)p.catch(res)})}
+function playSrc(src,rate){return new Promise(res=>{gAudio.onended=res;gAudio.onerror=res;gAudio.src=src;gAudio.defaultPlaybackRate=gAudio.playbackRate=rate||1;const p=gAudio.play();if(p&&p.catch)p.catch(res)})}
 async function speakGoogle(it,lines,token,status){
   const key=store.get("kli.gttsKey"),rate=+(store.get("kli.rate")||"1"),v=await googleVoices(key);
   status(T.loadingAudio);
@@ -995,17 +1144,33 @@ async function speakGoogle(it,lines,token,status){
   for(const s of srcs){if(token!==playToken)return;await playSrc(s);await new Promise(r=>setTimeout(r,350))}
 }
 function stopAudio(){playToken++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();if(gAudio)gAudio.pause()}
-function speak(it,lines,status,onDone){
+// a classmate's recording from the shared library: line by line, starting as soon as the first line arrives
+const sharedAudio=new Map();
+function sharedLine(id,i){
+  const k=id+"|"+i;
+  if(!sharedAudio.has(k))sharedAudio.set(k,shareBin(`/api/sets/${encodeURIComponent(id)}/audio/${i}`).then(b=>URL.createObjectURL(b),e=>{sharedAudio.delete(k);throw e}));
+  return sharedAudio.get(k);
+}
+async function speakShared(id,idx,token){
+  const rate=+(store.get("kli.rate")||"1"),ps=idx.map(i=>sharedLine(id,i));ps.forEach(p=>p.catch(()=>{}));
+  for(const p of ps){const src=await p;if(token!==playToken)return;await playSrc(src,rate);await new Promise(r=>setTimeout(r,350))}
+}
+function speak(it,lines,status,onDone,shared){
   stopAudio();playing=true;const token=playToken;
   const browser=()=>{if("speechSynthesis" in window&&voices.length)speakBrowser(it,lines,token,onDone);else{playing=false;onDone&&onDone()}};
-  if(store.get("kli.gttsKey")&&gAudio){
+  if(shared&&gAudio){
+    unlockAudio();status(T.shAudio);
+    speakShared(shared.id,shared.idx,token).then(()=>{if(token===playToken){playing=false;onDone&&onDone()}},()=>{
+      if(token!==playToken)return;status(T.shAudioErr);speak(it,lines,status,onDone)});
+  }else if(store.get("kli.gttsKey")&&gAudio){
     unlockAudio();
     speakGoogle(it,lines,token,status).then(()=>{if(token===playToken){playing=false;onDone&&onDone()}},e=>{
       if(token!==playToken)return;status(T.ttsErr+" ("+esc(e.message)+")");browser()});
   }else browser();
 }
 function listenView(out,rec){
-  const it=rec.item,canPlay=!!(store.get("kli.gttsKey")&&gAudio)||("speechSynthesis" in window&&voices.length>0);
+  const it=rec.item,sh=SHARE_API&&store.get("kli.sharePass")&&rec.sharedId&&gAudio&&rec.audio>=it.lines.length?rec.sharedId:null;
+  const canPlay=!!sh||!!(store.get("kli.gttsKey")&&gAudio)||("speechSynthesis" in window&&voices.length>0);
   rec.plays=rec.plays||0;
   const script=`<div class="pscript" lang="ko">${it.lines.map((l,i)=>`<div class="pline"><button class="plink" data-l="${i}" aria-label="▶">▶</button><b>${esc(l.speaker)}</b> ${hlAI(l.text)}</div>`).join("")}</div>`;
   out.innerHTML=`<div class="pcard"><div class="ptitle"><h3 lang="ko">${rec.checked?esc(it.title):"🎧"}</h3><span class="tag" lang="ko">${esc(it.kind)}</span></div>${spinTags(rec)}
@@ -1017,10 +1182,10 @@ function listenView(out,rec){
     btn.onclick=()=>{
       if(playing){stopAudio();btn.textContent=T.play;return}
       btn.textContent=T.stop;rec.plays++;save(rec);out.querySelector("#lplays").textContent=T.plays(rec.plays);
-      speak(it,it.lines,status,()=>{btn.textContent=T.play});
+      speak(it,it.lines,status,()=>{btn.textContent=T.play},sh&&{id:sh,idx:it.lines.map((l,i)=>i)});
     };
     out.querySelector("#lrate").onchange=e=>store.set("kli.rate",e.target.value);
-    out.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{btn.textContent=T.stop;speak(it,[it.lines[+b.dataset.l]],status,()=>{btn.textContent=T.play})});
+    out.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{btn.textContent=T.stop;speak(it,[it.lines[+b.dataset.l]],status,()=>{btn.textContent=T.play},sh&&{id:sh,idx:[+b.dataset.l]})});
   }else out.querySelectorAll("[data-l]").forEach(b=>b.remove());
   bindQuestions(out,rec,()=>{stopAudio();listenView(out,rec)});
 }

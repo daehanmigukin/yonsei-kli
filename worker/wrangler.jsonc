@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "yonsei-kli-shared",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-19",
+  "vars": {
+    // The site's address, so browsers only let the study guide call this Worker.
+    // Several can be listed with commas, e.g. "https://daehanmigukin.github.io,http://localhost:8000"
+    "ALLOWED_ORIGINS": "https://daehanmigukin.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yonsei-kli-shared",
+      "database_id": "PASTE-THE-database_id-FROM-wrangler-d1-create-HERE"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "AUDIO",
+      "bucket_name": "yonsei-kli-audio"
+    }
+  ]
+  // Secrets (not in this file): SHARE_PASSWORD for the class, ADMIN_PASSWORD for deleting any set.
+  //   npx wrangler secret put SHARE_PASSWORD
+  //   npx wrangler secret put ADMIN_PASSWORD
+}
