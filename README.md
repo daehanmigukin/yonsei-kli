@@ -43,6 +43,7 @@ Classmates can also share the sets they generate with each other, behind one cla
 - Under **Shared library**, enter the class password and your name. The password is checked by the Worker, not by the page.
 - **Share with class** on a saved set uploads it with your name. Only the generated content goes up, not your answers, draft or feedback.
 - **Shared by classmates** lists the sets shared for that chapter and tab. **Open** copies one into your own saved sets, ready to answer.
+- A listening set shared by someone with a Google Text-to-Speech key carries its audio (🔊 in the list), stored in Cloudflare R2. Anyone with the class password can then play it with no key at all, and it starts as soon as the first line arrives.
 - Whoever shared a set can delete it from the browser they shared it from, and the site owner can delete any set with the admin password.
 
 ## Files

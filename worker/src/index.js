@@ -9,11 +9,15 @@
 //   POST   /api/sets                         share a set: {mode, lv, ch, by, set}; answers {id, token}
 //   DELETE /api/sets/<id>                    by the sharer (header X-KLI-Token: the token from POST)
 //                                            or the site owner (header X-KLI-Admin: secret ADMIN_PASSWORD)
+//   PUT    /api/sets/<id>/audio/<n>          a listening set's line n as MP3 (sharer or owner only), into R2
+//   GET    /api/sets/<id>/audio/<n>          that MP3
 
 const MODES = ["read", "listen", "write"];
 const MAX_BYTES = 200_000;   // one generated set is usually around 20 KB
 const LIST_LIMIT = 100;
 const NAME_MAX = 40;
+const AUDIO_MAX_BYTES = 1_000_000; // one spoken line as MP3 is usually well under 100 KB
+const AUDIO_MAX_LINES = 60;
 
 export default {
   async fetch(request, env) {
@@ -44,9 +48,9 @@ async function route(request, env, cors) {
     const mode = url.searchParams.get("mode"), lv = int(url.searchParams.get("lv")), ch = int(url.searchParams.get("ch"));
     if (!MODES.includes(mode) || lv == null || ch == null) return json({ error: "mode, lv and ch are needed" }, 400, cors);
     const { results } = await env.DB.prepare(
-      "SELECT id, title, kind, by_name, created_at FROM sets WHERE mode = ? AND lv = ? AND ch = ? ORDER BY created_at DESC LIMIT ?"
+      "SELECT id, title, kind, by_name, created_at, audio FROM sets WHERE mode = ? AND lv = ? AND ch = ? ORDER BY created_at DESC LIMIT ?"
     ).bind(mode, lv, ch, LIST_LIMIT).run();
-    return json({ sets: results.map(r => ({ id: r.id, title: r.title, kind: r.kind, by: r.by_name, at: r.created_at })) }, 200, cors);
+    return json({ sets: results.map(r => ({ id: r.id, title: r.title, kind: r.kind, by: r.by_name, at: r.created_at, audio: r.audio })) }, 200, cors);
   }
 
   if (parts.length === 2 && request.method === "POST") {
@@ -73,29 +77,65 @@ async function route(request, env, cors) {
   if (parts.length === 3) {
     const id = parts[2];
     if (request.method === "GET") {
-      const r = await env.DB.prepare("SELECT id, mode, lv, ch, by_name, created_at, data FROM sets WHERE id = ?").bind(id).first();
+      const r = await env.DB.prepare("SELECT id, mode, lv, ch, by_name, created_at, audio, data FROM sets WHERE id = ?").bind(id).first();
       if (!r) return json({ error: "not found" }, 404, cors);
-      return json({ id: r.id, mode: r.mode, lv: r.lv, ch: r.ch, by: r.by_name, at: r.created_at, set: JSON.parse(r.data) }, 200, cors);
+      return json({ id: r.id, mode: r.mode, lv: r.lv, ch: r.ch, by: r.by_name, at: r.created_at, audio: r.audio, set: JSON.parse(r.data) }, 200, cors);
     }
     if (request.method === "DELETE") {
       const r = await env.DB.prepare("SELECT token_hash FROM sets WHERE id = ?").bind(id).first();
       if (!r) return json({ error: "not found" }, 404, cors);
-      const admin = request.headers.get("X-KLI-Admin"), token = request.headers.get("X-KLI-Token");
-      const ok = (admin && env.ADMIN_PASSWORD && (await same(admin, env.ADMIN_PASSWORD))) ||
-                 (token && (await same(await sha256(token), r.token_hash)));
-      if (!ok) return json({ error: "only the person who shared it or the site owner can delete it" }, 403, cors);
+      if (!(await mayChange(request, env, r))) return json({ error: "only the person who shared it or the site owner can delete it" }, 403, cors);
       await env.DB.prepare("DELETE FROM sets WHERE id = ?").bind(id).run();
+      if (env.AUDIO) {
+        const { objects } = await env.AUDIO.list({ prefix: `audio/${id}/` });
+        if (objects.length) await env.AUDIO.delete(objects.map(o => o.key));
+      }
+      return json({ ok: true }, 200, cors);
+    }
+  }
+  if (parts.length === 5 && parts[3] === "audio") {
+    if (!env.AUDIO) return json({ error: "no R2 bucket is bound as AUDIO" }, 501, cors);
+    const id = parts[2], n = int(parts[4]);
+    if (n == null || n >= AUDIO_MAX_LINES) return json({ error: "bad line number" }, 400, cors);
+    const key = `audio/${id}/${n}.mp3`;
+    if (request.method === "GET") {
+      const obj = await env.AUDIO.get(key);
+      if (!obj) return json({ error: "not found" }, 404, cors);
+      return new Response(obj.body, { headers: { ...cors, "Content-Type": "audio/mpeg", "Cache-Control": "private, max-age=86400" } });
+    }
+    if (request.method === "PUT") {
+      const r = await env.DB.prepare("SELECT token_hash, mode, audio FROM sets WHERE id = ?").bind(id).first();
+      if (!r) return json({ error: "not found" }, 404, cors);
+      if (r.mode !== "listen") return json({ error: "only listening sets have audio" }, 400, cors);
+      if (!(await mayChange(request, env, r))) return json({ error: "only the person who shared it or the site owner can add audio" }, 403, cors);
+      if (!/^audio\/mpeg\b/.test(request.headers.get("Content-Type") || "")) return json({ error: "audio/mpeg only" }, 415, cors);
+      if (Number(request.headers.get("Content-Length") || 0) > AUDIO_MAX_BYTES) return json({ error: "too big" }, 413, cors);
+      const buf = await request.arrayBuffer();
+      if (buf.byteLength > AUDIO_MAX_BYTES) return json({ error: "too big" }, 413, cors);
+      if (!isMp3(new Uint8Array(buf, 0, Math.min(3, buf.byteLength)))) return json({ error: "not an MP3" }, 415, cors);
+      await env.AUDIO.put(key, buf, { httpMetadata: { contentType: "audio/mpeg" } });
+      // count only lines uploaded in order, so "audio" always means lines 0..audio-1 are there
+      await env.DB.prepare("UPDATE sets SET audio = audio + 1 WHERE id = ? AND audio = ?").bind(id, n).run();
       return json({ ok: true }, 200, cors);
     }
   }
   return json({ error: "not found" }, 404, cors);
 }
 
+// the sharer (by the token they got when sharing) or the site owner (by the admin password)
+async function mayChange(request, env, row) {
+  const admin = request.headers.get("X-KLI-Admin"), token = request.headers.get("X-KLI-Token");
+  return (admin && env.ADMIN_PASSWORD && (await same(admin, env.ADMIN_PASSWORD))) ||
+         (token && (await same(await sha256(token), row.token_hash)));
+}
+// MP3 files start with an ID3 tag or an MPEG frame sync
+function isMp3(b) { return b.length >= 3 && ((b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)); }
+
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
   const allowed = String(env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
   const h = {
-    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Authorization, Content-Type, X-KLI-Token, X-KLI-Admin",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
