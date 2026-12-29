@@ -17,7 +17,7 @@ en:{
  noMissed:"No missed words yet. Take a test first.",tooFew:"Not enough words with these settings.",
  stats:(s,a)=>`${s} words tested so far · ${a}% correct`,resetStats:"Reset my history",resetAsk:"Reset your vocab test history on this device?",
  m2wQ:"Which word means this?",w2mQ:"What does this mean?",clozeQ:"Which word fits the blank?",typeQ:"Write the Korean word",
- qt:{main_idea:"Main idea",detail:"Detail",inference:"Inference",fill_blank:"Fill the blank",meaning:"Meaning",attitude:"Attitude"},qp:{numref:"the explanation refers to choices by number",multi:"two questions are merged into one",blank:"the blank isn't marked in the text",options:"the choices or the answer don't line up",type:"wrong question type",quote:"the quoted phrase isn't in the text",empty:"something is missing"},legacyNote:n=>`${n} question${n>1?"s":""} in this saved set ${n>1?"have":"has"} a problem from the older version.`,replaceBad:"Replace those questions",replacing:"Writing new questions…",droppedNote:n=>`${n} question${n>1?"s":""} failed the checks twice and ${n>1?"were":"was"} left out.`,flagged:"Problem:",savedSets:n=>`Saved sets (${n})`,retry:"Try this set again",del:"Delete set",delAsk:"Delete this saved set?",retryAsk:"Start this task again? Your answer and feedback on it will be cleared.",notTried:"not tried",draftSaved:"draft",libNote:n=>`Every set you generate is saved in this browser, up to ${n} per chapter and tab, so you can redo it for free.`,evicted:n=>n>1?`Browser storage was full, so the ${n} oldest saved sets were removed.`:"Browser storage was full, so the oldest saved set was removed.",provider:"AI for generating",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API key",gemNote:"Saved only in this browser, and sent only to generativelanguage.googleapis.com when you generate something. Usage is billed to, or counted against the limits of, that key's Google project.",gm_flash:"Gemini 3.8 Flash (recommended)",gm_argon:"Gemini 4 Argon (strongest, slower)",gm_lite:"Gemini 3.5 Flash-Lite (cheapest, fastest)",shTitle:"Shared library",shPass:"Class password",shName:"Your name (shown on sets you share)",shNote:"The password your class uses for the shared library. The server checks it, and it's saved only in this browser.",shAdmin:"Admin password (site owner only)",shForget:"Remove passwords",shChecking:"Checking…",shOk:"Shared library unlocked.",shBad:"That password didn't work.",shDown:"Couldn't reach the shared library.",shForbid:"Only the person who shared this set, or the site owner, can delete it.",shGone:"That set isn't in the shared library anymore.",shLocked:"Sets your classmates shared show up here once you enter the class password under Shared library.",shLoading:"Loading shared sets…",shNone:"No one has shared a set for this chapter yet.",sharedSets:n=>`Shared by classmates (${n})`,shOpen:"Open",shDelete:"Delete from shared library",shDelAsk:"Delete this set from the shared library for everyone?",share:"Share with class",shSharing:"Sharing…",shDone:"Shared. Classmates can open it now.",shAlready:"This set is already in the shared library.",shNeedName:"Add your name under Shared library first.",shAudio:"Playing the recording shared with this set.",shAudioErr:"The shared recording didn't load, so another voice is used.",shUpAudio:(i,n)=>`Uploading audio ${i}/${n}…`,shDoneAudio:"Shared with audio. Classmates can listen without any key.",shNoAudio:"Shared without audio. With a Google Text-to-Speech key in AI settings, Share with class uploads the audio too.",shAudioFail:"The audio didn't finish uploading. Press Share with class again to continue.",aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
+ qt:{main_idea:"Main idea",detail:"Detail",inference:"Inference",fill_blank:"Fill the blank",meaning:"Meaning",attitude:"Attitude"},qp:{numref:"the explanation refers to choices by number",multi:"two questions are merged into one",blank:"the blank isn't marked in the text",options:"the choices or the answer don't line up",type:"wrong question type",quote:"the quoted phrase isn't in the text",empty:"something is missing"},legacyNote:n=>`${n} question${n>1?"s":""} in this saved set ${n>1?"have":"has"} a problem from the older version.`,replaceBad:"Replace those questions",replacing:"Writing new questions…",droppedNote:n=>`${n} question${n>1?"s":""} failed the checks twice and ${n>1?"were":"was"} left out.`,flagged:"Problem:",savedSets:n=>`Saved sets (${n})`,retry:"Try this set again",del:"Delete set",delAsk:"Delete this saved set?",retryAsk:"Start this task again? Your answer and feedback on it will be cleared.",notTried:"not tried",draftSaved:"draft",libNote:n=>`Every set you generate is saved in this browser, up to ${n} per chapter and tab, so you can redo it for free.`,evicted:n=>n>1?`Browser storage was full, so the ${n} oldest saved sets were removed.`:"Browser storage was full, so the oldest saved set was removed.",provider:"AI for generating",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API key",gemNote:"Saved only in this browser, and sent only to generativelanguage.googleapis.com when you generate something. Usage is billed to, or counted against the limits of, that key's Google project.",gm_flash:"Gemini 3.8 Flash (recommended)",gm_argon:"Gemini 4 Argon (strongest, slower)",gm_lite:"Gemini 3.5 Flash-Lite (cheapest, fastest)",shTitle:"Shared library",shPass:"Class password",shName:"Your name (shown on sets you share)",shNote:"The password your class uses for the shared library. The server checks it, and it's saved only in this browser.",shAdmin:"Admin password (site owner only)",shForget:"Remove passwords",shChecking:"Checking…",shOk:"Shared library unlocked.",shBad:"That password didn't work.",shDown:"Couldn't reach the shared library.",shForbid:"Only the person who shared this set, or the site owner, can delete it.",shGone:"That set isn't in the shared library anymore.",shLocked:"Sets your classmates shared show up here once you enter the class password under Shared library.",shLoading:"Loading shared sets…",shNone:"No one has shared a set for this chapter yet.",sharedSets:n=>`Shared by classmates (${n})`,shOpen:"Open",shDelete:"Delete from shared library",shDelAsk:"Delete this set from the shared library for everyone?",share:"Share with class",shSharing:"Sharing…",shDone:"Shared. Classmates can open it now.",shAlready:"This set is already in the shared library.",shNeedName:"Add your name under Shared library first.",seed:b=>`Fill the shared library (${b})`,seedNote:n=>`Site owner only: makes one reading and one listening set for each of the ${n} chapters with your AI key, records the listening audio with your Google key, and shares them under your name. That’s up to ${2*n} generations plus voice for ${n} scripts. Chapters that already have a shared set are skipped, so you can stop and run it again.`,seedStop:"Stop",seedStopping:"Stopping after the current set…",seedChecking:"checking the shared library",seedNeedKey:"Add an AI key in AI settings first.",seedDone:(m,s,a)=>`Done: ${m} new, ${s} already there.${a?` ${a} listening sets have no audio because there’s no Google key.`:""}`,seedStopped:m=>`Stopped after ${m} new sets. Run it again to continue.`,seedFailed:m=>`Stopped after ${m} new sets because of an error. Run it again to continue.`,shAudio:"Playing the recording shared with this set.",shAudioErr:"The shared recording didn't load, so another voice is used.",shUpAudio:(i,n)=>`Uploading audio ${i}/${n}…`,shDoneAudio:"Shared with audio. Classmates can listen without any key.",shNoAudio:"Shared without audio. With a Google Text-to-Speech key in AI settings, Share with class uploads the audio too.",shAudioFail:"The audio didn't finish uploading. Press Share with class again to continue.",aiSettings:"AI settings",gkey:"Google Cloud Text-to-Speech API key (optional)",gkeyNote:"Gives the Listening tab natural Korean voices. Saved only in this browser, and sent only to texttospeech.googleapis.com when audio plays. Google bills that key's project once it goes past the monthly free amount.",voicesUsed:v=>`Voices: ${v}`,ttsErr:"The Google voice didn't work, so the browser voice is used instead.",loadingAudio:"Loading audio…",key:"Anthropic API key",keyNote:"Saved only in this browser, and sent only to api.anthropic.com when you generate something. Usage is billed to that key's account.",save:"Save",forget:"Remove keys",model:"Model",saved:"Saved",
  m_opus:"Claude Opus 5.5 (best Korean)",m_sonnet:"Claude Sonnet 5.5 (cheaper)",m_haiku:"Claude Haiku 5.5 (cheapest, fastest)",
  noKey:"Add an API key in AI settings to generate sets here. Without one, copy the prompt and paste it into a chat with Claude or Gemini.",
  generate:"Generate new set",generating:"Making a new set… this can take up to a minute.",copyPrompt:"Copy prompt for an AI chat",copied:"Copied. Paste it into a new chat with Claude or Gemini.",
@@ -25,7 +25,7 @@ en:{
  g_expo:"Explanatory text",g_news:"News article",g_column:"Opinion column",g_essay:"Personal essay",g_interview:"Interview",
  kind:"Type",l_dialogue:"Conversation",l_news:"News report",l_lecture:"Lecture",l_interview:"Interview",
  task:"Task",w_essay:"Essay (TOPIK Q54)",w_chart:"Describe data (TOPIK Q53)",w_fill:"Fill in sentences (TOPIK Q51–52)",
- checkAnswers:"Check answers",score:(r,n)=>`${r} / ${n} correct`,showTr:"Show translation",hideTr:"Hide translation",highlights:"Highlight chapter words",glossary:"Other words in the text",
+ checkAnswers:"Check answers",score:(r,n)=>`${r} / ${n} correct`,showTr:"Show translation",hideTr:"Hide translation",highlights:"Highlight chapter words",glossary:"Other words in the text",grammarUsed:"Grammar in this text",
  play:"▶ Play",stop:"■ Stop",speed:"Speed",script:"Show script",hideScript:"Hide script",plays:n=>`Played ${n}×`,
  noVoice:"This browser has no Korean text-to-speech voice, so the audio can't play here. You can still read the script.",
  yourAnswer:"Your answer",chars:(a,b)=>`${a}자 with spaces · ${b}자 without`,target:(a,b)=>`Aim for ${a}–${b}자`,minutes:m=>`about ${m} min`,timer:"Start timer",timerStop:"Stop timer",
@@ -47,7 +47,7 @@ ja:{
  noMissed:"間違えた単語はまだありません。先にテストを受けてください。",tooFew:"この設定では単語が足りません。",
  stats:(s,a)=>`これまで${s}語をテスト · 正答率${a}%`,resetStats:"履歴をリセット",resetAsk:"この端末の単語テスト履歴をリセットしますか？",
  m2wQ:"この意味の単語は？",w2mQ:"この単語の意味は？",clozeQ:"空欄に入る単語は？",typeQ:"韓国語の単語を書いてください",
- qt:{main_idea:"主旨",detail:"内容一致",inference:"推論",fill_blank:"空欄補充",meaning:"意味",attitude:"態度"},qp:{numref:"解説が選択肢を番号で示している",multi:"2つの問題が1つに混ざっている",blank:"本文に空欄の印がない",options:"選択肢と正解が合わない",type:"問題の種類が違う",quote:"引用された語句が本文にない",empty:"内容が欠けている"},legacyNote:n=>`この保存済みセットの${n}問に、旧バージョンの問題があります。`,replaceBad:"その問題を作り直す",replacing:"新しい問題を作成中…",droppedNote:n=>`${n}問は2回とも検証に通らなかったので外しました。`,flagged:"問題点：",savedSets:n=>`保存したセット（${n}）`,retry:"このセットをもう一度",del:"セットを削除",delAsk:"この保存済みセットを削除しますか？",retryAsk:"この課題をやり直しますか？答えと添削は消えます。",notTried:"未挑戦",draftSaved:"下書き",libNote:n=>`作ったセットはこのブラウザに保存されます（課・タブごとに最大${n}件）。無料でやり直せます。`,evicted:n=>`ブラウザの保存容量がいっぱいだったので、古い保存セットを${n}件削除しました。`,provider:"生成に使うAI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini APIキー",gemNote:"このブラウザにだけ保存され、生成するときに generativelanguage.googleapis.com にだけ送信されます。料金や利用上限は、そのキーのGoogleプロジェクトに適用されます。",gm_flash:"Gemini 3.8 Flash（おすすめ）",gm_argon:"Gemini 4 Argon（最も高性能、遅め）",gm_lite:"Gemini 3.5 Flash-Lite（最も安く速い）",shTitle:"共有ライブラリ",shPass:"クラスのパスワード",shName:"名前（共有したセットに表示）",shNote:"共有ライブラリ用のクラスのパスワードです。確認はサーバーで行われ、このブラウザにだけ保存されます。",shAdmin:"管理者パスワード（サイトの持ち主のみ）",shForget:"パスワードを削除",shChecking:"確認中…",shOk:"共有ライブラリが使えるようになりました。",shBad:"パスワードが違います。",shDown:"共有ライブラリに接続できませんでした。",shForbid:"削除できるのは、このセットを共有した人かサイトの持ち主だけです。",shGone:"このセットはもう共有ライブラリにありません。",shLocked:"「共有ライブラリ」でクラスのパスワードを入れると、クラスメートが共有したセットがここに表示されます。",shLoading:"共有セットを読み込み中…",shNone:"この課で共有されたセットはまだありません。",sharedSets:n=>`クラスメートが共有（${n}）`,shOpen:"開く",shDelete:"共有ライブラリから削除",shDelAsk:"このセットを共有ライブラリから削除しますか？全員の一覧から消えます。",share:"クラスに共有",shSharing:"共有中…",shDone:"共有しました。クラスメートが開けます。",shAlready:"このセットはすでに共有ライブラリにあります。",shNeedName:"先に「共有ライブラリ」で名前を入れてください。",shAudio:"このセットと一緒に共有された音声を再生しています。",shAudioErr:"共有された音声を読み込めなかったので、別の音声を使います。",shUpAudio:(i,n)=>`音声をアップロード中 ${i}/${n}…`,shDoneAudio:"音声付きで共有しました。クラスメートはキーなしで聞けます。",shNoAudio:"音声なしで共有しました。AI設定にGoogle Text-to-Speechキーを入れると、「クラスに共有」で音声もアップロードされます。",shAudioFail:"音声のアップロードが途中で止まりました。もう一度「クラスに共有」を押すと続きから再開します。",aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
+ qt:{main_idea:"主旨",detail:"内容一致",inference:"推論",fill_blank:"空欄補充",meaning:"意味",attitude:"態度"},qp:{numref:"解説が選択肢を番号で示している",multi:"2つの問題が1つに混ざっている",blank:"本文に空欄の印がない",options:"選択肢と正解が合わない",type:"問題の種類が違う",quote:"引用された語句が本文にない",empty:"内容が欠けている"},legacyNote:n=>`この保存済みセットの${n}問に、旧バージョンの問題があります。`,replaceBad:"その問題を作り直す",replacing:"新しい問題を作成中…",droppedNote:n=>`${n}問は2回とも検証に通らなかったので外しました。`,flagged:"問題点：",savedSets:n=>`保存したセット（${n}）`,retry:"このセットをもう一度",del:"セットを削除",delAsk:"この保存済みセットを削除しますか？",retryAsk:"この課題をやり直しますか？答えと添削は消えます。",notTried:"未挑戦",draftSaved:"下書き",libNote:n=>`作ったセットはこのブラウザに保存されます（課・タブごとに最大${n}件）。無料でやり直せます。`,evicted:n=>`ブラウザの保存容量がいっぱいだったので、古い保存セットを${n}件削除しました。`,provider:"生成に使うAI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini APIキー",gemNote:"このブラウザにだけ保存され、生成するときに generativelanguage.googleapis.com にだけ送信されます。料金や利用上限は、そのキーのGoogleプロジェクトに適用されます。",gm_flash:"Gemini 3.8 Flash（おすすめ）",gm_argon:"Gemini 4 Argon（最も高性能、遅め）",gm_lite:"Gemini 3.5 Flash-Lite（最も安く速い）",shTitle:"共有ライブラリ",shPass:"クラスのパスワード",shName:"名前（共有したセットに表示）",shNote:"共有ライブラリ用のクラスのパスワードです。確認はサーバーで行われ、このブラウザにだけ保存されます。",shAdmin:"管理者パスワード（サイトの持ち主のみ）",shForget:"パスワードを削除",shChecking:"確認中…",shOk:"共有ライブラリが使えるようになりました。",shBad:"パスワードが違います。",shDown:"共有ライブラリに接続できませんでした。",shForbid:"削除できるのは、このセットを共有した人かサイトの持ち主だけです。",shGone:"このセットはもう共有ライブラリにありません。",shLocked:"「共有ライブラリ」でクラスのパスワードを入れると、クラスメートが共有したセットがここに表示されます。",shLoading:"共有セットを読み込み中…",shNone:"この課で共有されたセットはまだありません。",sharedSets:n=>`クラスメートが共有（${n}）`,shOpen:"開く",shDelete:"共有ライブラリから削除",shDelAsk:"このセットを共有ライブラリから削除しますか？全員の一覧から消えます。",share:"クラスに共有",shSharing:"共有中…",shDone:"共有しました。クラスメートが開けます。",shAlready:"このセットはすでに共有ライブラリにあります。",shNeedName:"先に「共有ライブラリ」で名前を入れてください。",seed:b=>`共有ライブラリを埋める（${b}）`,seedNote:n=>`サイトの持ち主専用：あなたのAIキーで${n}課それぞれに読解と聞き取りを1セットずつ作り、聞き取りの音声をGoogleキーで録音して、あなたの名前で共有します。最大${2*n}回の生成と${n}本の音声です。すでに共有セットがある課は飛ばすので、途中で止めてもう一度実行できます。`,seedStop:"止める",seedStopping:"今のセットが終わったら止めます…",seedChecking:"共有ライブラリを確認中",seedNeedKey:"先にAI設定でAIキーを入れてください。",seedDone:(m,s,a)=>`完了：新規${m}件、既存${s}件。${a?`Googleキーがないので、聞き取り${a}件は音声なしです。`:""}`,seedStopped:m=>`新規${m}件で止めました。もう一度実行すると続きから始めます。`,seedFailed:m=>`エラーのため新規${m}件で止まりました。もう一度実行すると続きから始めます。`,shAudio:"このセットと一緒に共有された音声を再生しています。",shAudioErr:"共有された音声を読み込めなかったので、別の音声を使います。",shUpAudio:(i,n)=>`音声をアップロード中 ${i}/${n}…`,shDoneAudio:"音声付きで共有しました。クラスメートはキーなしで聞けます。",shNoAudio:"音声なしで共有しました。AI設定にGoogle Text-to-Speechキーを入れると、「クラスに共有」で音声もアップロードされます。",shAudioFail:"音声のアップロードが途中で止まりました。もう一度「クラスに共有」を押すと続きから再開します。",aiSettings:"AI設定",gkey:"Google Cloud Text-to-Speech APIキー（任意）",gkeyNote:"聞き取りタブで自然な韓国語音声が使えます。このブラウザにだけ保存され、再生するときに texttospeech.googleapis.com にだけ送信されます。月の無料枠を超えると、そのキーのプロジェクトにGoogleから請求されます。",voicesUsed:v=>`音声：${v}`,ttsErr:"Googleの音声が使えなかったので、ブラウザの音声で再生します。",loadingAudio:"音声を読み込み中…",key:"Anthropic APIキー",keyNote:"このブラウザにだけ保存され、生成するときに api.anthropic.com にだけ送信されます。料金はそのキーのアカウントに請求されます。",save:"保存",forget:"キーを削除",model:"モデル",saved:"保存しました",
  m_opus:"Claude Opus 5.5（韓国語が最も自然）",m_sonnet:"Claude Sonnet 5.5（安い）",m_haiku:"Claude Haiku 5.5（最も安く速い）",
  noKey:"ここで生成するにはAI設定でAPIキーを入れてください。キーがない場合は、プロンプトをコピーしてClaudeやGeminiのチャットに貼り付けてください。",
  generate:"新しく作る",generating:"作成中…最大1分ほどかかります。",copyPrompt:"AIチャット用プロンプトをコピー",copied:"コピーしました。ClaudeやGeminiの新しいチャットに貼り付けてください。",
@@ -55,7 +55,7 @@ ja:{
  g_expo:"説明文",g_news:"新聞記事",g_column:"コラム",g_essay:"随筆",g_interview:"インタビュー",
  kind:"種類",l_dialogue:"会話",l_news:"ニュース",l_lecture:"講義",l_interview:"インタビュー",
  task:"課題",w_essay:"作文（TOPIK 54番）",w_chart:"資料の説明（TOPIK 53番）",w_fill:"文の完成（TOPIK 51・52番）",
- checkAnswers:"答え合わせ",score:(r,n)=>`${n}問中${r}問正解`,showTr:"訳を表示",hideTr:"訳を隠す",highlights:"この課の単語を強調",glossary:"本文のその他の単語",
+ checkAnswers:"答え合わせ",score:(r,n)=>`${n}問中${r}問正解`,showTr:"訳を表示",hideTr:"訳を隠す",highlights:"この課の単語を強調",glossary:"本文のその他の単語",grammarUsed:"本文で使われた文法",
  play:"▶ 再生",stop:"■ 停止",speed:"速さ",script:"スクリプトを表示",hideScript:"スクリプトを隠す",plays:n=>`${n}回再生`,
  noVoice:"このブラウザには韓国語の音声合成がないため、ここでは再生できません。スクリプトは読めます。",
  yourAnswer:"あなたの答え",chars:(a,b)=>`空白込み${a}字 · 空白なし${b}字`,target:(a,b)=>`目安：${a}〜${b}字`,minutes:m=>`約${m}分`,timer:"タイマー開始",timerStop:"タイマー停止",
@@ -77,7 +77,7 @@ zh:{
  noMissed:"还没有错题。请先做一次测试。",tooFew:"按当前设置单词不够。",
  stats:(s,a)=>`已测试${s}个单词 · 正确率${a}%`,resetStats:"重置记录",resetAsk:"要重置本设备上的单词测试记录吗？",
  m2wQ:"哪个单词是这个意思？",w2mQ:"这个单词是什么意思？",clozeQ:"哪个单词适合填入空格？",typeQ:"写出韩语单词",
- qt:{main_idea:"主旨",detail:"细节",inference:"推断",fill_blank:"填空",meaning:"含义",attitude:"态度"},qp:{numref:"解析用编号指代选项",multi:"两道题混在一起",blank:"文中没有空格标记",options:"选项和答案对不上",type:"题型不对",quote:"引用的句子不在文中",empty:"内容缺失"},legacyNote:n=>`这个已保存的题组中有${n}道题有旧版本的问题。`,replaceBad:"重新生成这些题",replacing:"正在生成新题…",droppedNote:n=>`有${n}道题两次都没通过检查，已去掉。`,flagged:"问题：",savedSets:n=>`已保存的题组（${n}）`,retry:"重做这个题组",del:"删除题组",delAsk:"要删除这个已保存的题组吗？",retryAsk:"要重做这个题目吗？你的答案和批改会被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的题组都会保存在这个浏览器里（每课每个页签最多${n}个），可以免费重做。`,evicted:n=>`浏览器存储空间已满，已删除${n}个最早保存的题组。`,provider:"用于生成的 AI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini API 密钥",gemNote:"只保存在这个浏览器里，生成时只发送到 generativelanguage.googleapis.com。费用和用量上限都按该密钥所在的 Google 项目计算。",gm_flash:"Gemini 3.8 Flash（推荐）",gm_argon:"Gemini 4 Argon（最强、较慢）",gm_lite:"Gemini 3.5 Flash-Lite（最便宜、最快）",shTitle:"共享题库",shPass:"班级密码",shName:"你的名字（显示在你共享的题组上）",shNote:"这是班级共享题库的密码，由服务器验证，只保存在这个浏览器里。",shAdmin:"管理员密码（仅网站所有者）",shForget:"删除密码",shChecking:"正在验证…",shOk:"共享题库已解锁。",shBad:"密码不对。",shDown:"无法连接共享题库。",shForbid:"只有共享这个题组的人或网站所有者才能删除。",shGone:"这个题组已经不在共享题库里了。",shLocked:"在“共享题库”里输入班级密码后，同学共享的题组会显示在这里。",shLoading:"正在加载共享题组…",shNone:"这一课还没有人共享题组。",sharedSets:n=>`同学共享的（${n}）`,shOpen:"打开",shDelete:"从共享题库删除",shDelAsk:"要从共享题库删除这个题组吗？所有人都将看不到它。",share:"共享给同学",shSharing:"正在共享…",shDone:"已共享，同学现在可以打开了。",shAlready:"这个题组已经在共享题库里了。",shNeedName:"请先在“共享题库”里填写名字。",shAudio:"正在播放随题组共享的录音。",shAudioErr:"共享的录音加载失败，改用其他语音。",shUpAudio:(i,n)=>`正在上传音频 ${i}/${n}…`,shDoneAudio:"已连同音频一起共享。同学不需要任何密钥就能听。",shNoAudio:"已共享，但没有音频。在 AI 设置里填入 Google Text-to-Speech 密钥后，点“共享给同学”会把音频也上传。",shAudioFail:"音频没有上传完。再点一次“共享给同学”会接着上传。",aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
+ qt:{main_idea:"主旨",detail:"细节",inference:"推断",fill_blank:"填空",meaning:"含义",attitude:"态度"},qp:{numref:"解析用编号指代选项",multi:"两道题混在一起",blank:"文中没有空格标记",options:"选项和答案对不上",type:"题型不对",quote:"引用的句子不在文中",empty:"内容缺失"},legacyNote:n=>`这个已保存的题组中有${n}道题有旧版本的问题。`,replaceBad:"重新生成这些题",replacing:"正在生成新题…",droppedNote:n=>`有${n}道题两次都没通过检查，已去掉。`,flagged:"问题：",savedSets:n=>`已保存的题组（${n}）`,retry:"重做这个题组",del:"删除题组",delAsk:"要删除这个已保存的题组吗？",retryAsk:"要重做这个题目吗？你的答案和批改会被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的题组都会保存在这个浏览器里（每课每个页签最多${n}个），可以免费重做。`,evicted:n=>`浏览器存储空间已满，已删除${n}个最早保存的题组。`,provider:"用于生成的 AI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini API 密钥",gemNote:"只保存在这个浏览器里，生成时只发送到 generativelanguage.googleapis.com。费用和用量上限都按该密钥所在的 Google 项目计算。",gm_flash:"Gemini 3.8 Flash（推荐）",gm_argon:"Gemini 4 Argon（最强、较慢）",gm_lite:"Gemini 3.5 Flash-Lite（最便宜、最快）",shTitle:"共享题库",shPass:"班级密码",shName:"你的名字（显示在你共享的题组上）",shNote:"这是班级共享题库的密码，由服务器验证，只保存在这个浏览器里。",shAdmin:"管理员密码（仅网站所有者）",shForget:"删除密码",shChecking:"正在验证…",shOk:"共享题库已解锁。",shBad:"密码不对。",shDown:"无法连接共享题库。",shForbid:"只有共享这个题组的人或网站所有者才能删除。",shGone:"这个题组已经不在共享题库里了。",shLocked:"在“共享题库”里输入班级密码后，同学共享的题组会显示在这里。",shLoading:"正在加载共享题组…",shNone:"这一课还没有人共享题组。",sharedSets:n=>`同学共享的（${n}）`,shOpen:"打开",shDelete:"从共享题库删除",shDelAsk:"要从共享题库删除这个题组吗？所有人都将看不到它。",share:"共享给同学",shSharing:"正在共享…",shDone:"已共享，同学现在可以打开了。",shAlready:"这个题组已经在共享题库里了。",shNeedName:"请先在“共享题库”里填写名字。",seed:b=>`填充共享题库（${b}）`,seedNote:n=>`仅限网站所有者：用你的 AI 密钥为${n}课各生成一组阅读和一组听力，用你的 Google 密钥录制听力音频，并以你的名字共享。最多生成${2*n}次，录制${n}段音频。已有共享题组的课会跳过，所以可以中途停止后再运行。`,seedStop:"停止",seedStopping:"当前题组完成后停止…",seedChecking:"正在查看共享题库",seedNeedKey:"请先在 AI 设置里填入 AI 密钥。",seedDone:(m,s,a)=>`完成：新增${m}组，已有${s}组。${a?`因为没有 Google 密钥，${a}组听力没有音频。`:""}`,seedStopped:m=>`新增${m}组后已停止。再运行一次会接着做。`,seedFailed:m=>`出错了，新增${m}组后停止。再运行一次会接着做。`,shAudio:"正在播放随题组共享的录音。",shAudioErr:"共享的录音加载失败，改用其他语音。",shUpAudio:(i,n)=>`正在上传音频 ${i}/${n}…`,shDoneAudio:"已连同音频一起共享。同学不需要任何密钥就能听。",shNoAudio:"已共享，但没有音频。在 AI 设置里填入 Google Text-to-Speech 密钥后，点“共享给同学”会把音频也上传。",shAudioFail:"音频没有上传完。再点一次“共享给同学”会接着上传。",aiSettings:"AI 设置",gkey:"Google Cloud Text-to-Speech API 密钥（可选）",gkeyNote:"让听力页使用自然的韩语语音。只保存在这个浏览器里，播放时只发送到 texttospeech.googleapis.com。超出每月免费额度后，Google 会向该密钥所在的项目收费。",voicesUsed:v=>`语音：${v}`,ttsErr:"Google 语音无法使用，改用浏览器语音播放。",loadingAudio:"正在加载音频…",key:"Anthropic API 密钥",keyNote:"只保存在这个浏览器里，生成时只发送到 api.anthropic.com。费用记在该密钥的账户上。",save:"保存",forget:"删除密钥",model:"模型",saved:"已保存",
  m_opus:"Claude Opus 5.5（韩语最好）",m_sonnet:"Claude Sonnet 5.5（更便宜）",m_haiku:"Claude Haiku 5.5（最便宜、最快）",
  noKey:"在 AI 设置里填入 API 密钥即可在这里生成。没有密钥的话，可以复制提示词粘贴到 Claude 或 Gemini 的聊天里。",
  generate:"生成新题",generating:"正在生成…最多需要一分钟左右。",copyPrompt:"复制给 AI 聊天的提示词",copied:"已复制。请粘贴到 Claude 或 Gemini 的新聊天中。",
@@ -85,7 +85,7 @@ zh:{
  g_expo:"说明文",g_news:"新闻报道",g_column:"评论",g_essay:"随笔",g_interview:"采访",
  kind:"类型",l_dialogue:"对话",l_news:"新闻",l_lecture:"讲座",l_interview:"采访",
  task:"题目",w_essay:"作文（TOPIK 第54题）",w_chart:"图表说明（TOPIK 第53题）",w_fill:"句子填空（TOPIK 第51–52题）",
- checkAnswers:"核对答案",score:(r,n)=>`${n}题中答对${r}题`,showTr:"显示译文",hideTr:"隐藏译文",highlights:"标出本课单词",glossary:"文中的其他单词",
+ checkAnswers:"核对答案",score:(r,n)=>`${n}题中答对${r}题`,showTr:"显示译文",hideTr:"隐藏译文",highlights:"标出本课单词",glossary:"文中的其他单词",grammarUsed:"文中用到的语法",
  play:"▶ 播放",stop:"■ 停止",speed:"语速",script:"显示原文",hideScript:"隐藏原文",plays:n=>`已播放${n}次`,
  noVoice:"这个浏览器没有韩语语音合成，所以这里无法播放。原文仍然可以看。",
  yourAnswer:"你的答案",chars:(a,b)=>`含空格${a}字 · 不含空格${b}字`,target:(a,b)=>`目标：${a}–${b}字`,minutes:m=>`约${m}分钟`,timer:"开始计时",timerStop:"停止计时",
@@ -107,7 +107,7 @@ tw:{
  noMissed:"還沒有錯題。請先做一次測試。",tooFew:"依目前的設定單字不夠。",
  stats:(s,a)=>`已測試${s}個單字 · 正確率${a}%`,resetStats:"重設紀錄",resetAsk:"要重設本裝置上的單字測試紀錄嗎？",
  m2wQ:"哪個單字是這個意思？",w2mQ:"這個單字是什麼意思？",clozeQ:"哪個單字適合填入空格？",typeQ:"寫出韓語單字",
- qt:{main_idea:"主旨",detail:"細節",inference:"推斷",fill_blank:"填空",meaning:"含義",attitude:"態度"},qp:{numref:"解析用編號指代選項",multi:"兩道題混在一起",blank:"文中沒有空格標記",options:"選項和答案對不上",type:"題型不對",quote:"引用的句子不在文中",empty:"內容缺失"},legacyNote:n=>`這個已儲存的題組中有${n}道題有舊版本的問題。`,replaceBad:"重新生成這些題",replacing:"正在生成新題…",droppedNote:n=>`有${n}道題兩次都沒通過檢查，已去掉。`,flagged:"問題：",savedSets:n=>`已儲存的題組（${n}）`,retry:"重做這個題組",del:"刪除題組",delAsk:"要刪除這個已儲存的題組嗎？",retryAsk:"要重做這個題目嗎？你的答案和批改會被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的題組都會儲存在這個瀏覽器裡（每課每個頁籤最多${n}個），可以免費重做。`,evicted:n=>`瀏覽器儲存空間已滿，已刪除${n}個最早儲存的題組。`,provider:"用於生成的 AI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini API 金鑰",gemNote:"只儲存在這個瀏覽器裡，生成時只發送到 generativelanguage.googleapis.com。費用和用量上限都按該金鑰所在的 Google 專案計算。",gm_flash:"Gemini 3.8 Flash（推薦）",gm_argon:"Gemini 4 Argon（最強、較慢）",gm_lite:"Gemini 3.5 Flash-Lite（最便宜、最快）",shTitle:"共用題庫",shPass:"班級密碼",shName:"你的名字（顯示在你分享的題組上）",shNote:"這是班級共用題庫的密碼，由伺服器驗證，只儲存在這個瀏覽器裡。",shAdmin:"管理員密碼（僅網站所有者）",shForget:"刪除密碼",shChecking:"正在驗證…",shOk:"共用題庫已解鎖。",shBad:"密碼不對。",shDown:"無法連線共用題庫。",shForbid:"只有分享這個題組的人或網站所有者才能刪除。",shGone:"這個題組已經不在共用題庫裡了。",shLocked:"在「共用題庫」裡輸入班級密碼後，同學分享的題組會顯示在這裡。",shLoading:"正在載入分享題組…",shNone:"這一課還沒有人分享題組。",sharedSets:n=>`同學分享的（${n}）`,shOpen:"開啟",shDelete:"從共用題庫刪除",shDelAsk:"要從共用題庫刪除這個題組嗎？所有人都將看不到它。",share:"分享給同學",shSharing:"正在分享…",shDone:"已分享，同學現在可以打開了。",shAlready:"這個題組已經在共用題庫裡了。",shNeedName:"請先在「共用題庫」裡填寫名字。",shAudio:"正在播放隨題組分享的錄音。",shAudioErr:"分享的錄音載入失敗，改用其他語音。",shUpAudio:(i,n)=>`正在上傳音訊 ${i}/${n}…`,shDoneAudio:"已連同音訊一起分享。同學不需要任何金鑰就能聽。",shNoAudio:"已分享，但沒有音訊。在 AI 設定裡填入 Google Text-to-Speech 金鑰後，點「分享給同學」會把音訊也上傳。",shAudioFail:"音訊沒有上傳完。再點一次「分享給同學」會接著上傳。",aiSettings:"AI 設定",gkey:"Google Cloud Text-to-Speech API 金鑰（選填）",gkeyNote:"讓聽力頁使用自然的韓語語音。只儲存在這個瀏覽器裡，播放時只發送到 texttospeech.googleapis.com。超出每月免費額度後，Google 會向該金鑰所在的專案收費。",voicesUsed:v=>`語音：${v}`,ttsErr:"Google 語音無法使用，改用瀏覽器語音播放。",loadingAudio:"正在載入音訊…",key:"Anthropic API 金鑰",keyNote:"只儲存在這個瀏覽器裡，生成時只發送到 api.anthropic.com。費用記在該金鑰的帳戶上。",save:"儲存",forget:"刪除金鑰",model:"模型",saved:"已儲存",
+ qt:{main_idea:"主旨",detail:"細節",inference:"推斷",fill_blank:"填空",meaning:"含義",attitude:"態度"},qp:{numref:"解析用編號指代選項",multi:"兩道題混在一起",blank:"文中沒有空格標記",options:"選項和答案對不上",type:"題型不對",quote:"引用的句子不在文中",empty:"內容缺失"},legacyNote:n=>`這個已儲存的題組中有${n}道題有舊版本的問題。`,replaceBad:"重新生成這些題",replacing:"正在生成新題…",droppedNote:n=>`有${n}道題兩次都沒通過檢查，已去掉。`,flagged:"問題：",savedSets:n=>`已儲存的題組（${n}）`,retry:"重做這個題組",del:"刪除題組",delAsk:"要刪除這個已儲存的題組嗎？",retryAsk:"要重做這個題目嗎？你的答案和批改會被清除。",notTried:"未做",draftSaved:"草稿",libNote:n=>`生成的題組都會儲存在這個瀏覽器裡（每課每個頁籤最多${n}個），可以免費重做。`,evicted:n=>`瀏覽器儲存空間已滿，已刪除${n}個最早儲存的題組。`,provider:"用於生成的 AI",p_anthropic:"Claude（Anthropic）",p_gemini:"Gemini（Google）",gemKey:"Gemini API 金鑰",gemNote:"只儲存在這個瀏覽器裡，生成時只發送到 generativelanguage.googleapis.com。費用和用量上限都按該金鑰所在的 Google 專案計算。",gm_flash:"Gemini 3.8 Flash（推薦）",gm_argon:"Gemini 4 Argon（最強、較慢）",gm_lite:"Gemini 3.5 Flash-Lite（最便宜、最快）",shTitle:"共用題庫",shPass:"班級密碼",shName:"你的名字（顯示在你分享的題組上）",shNote:"這是班級共用題庫的密碼，由伺服器驗證，只儲存在這個瀏覽器裡。",shAdmin:"管理員密碼（僅網站所有者）",shForget:"刪除密碼",shChecking:"正在驗證…",shOk:"共用題庫已解鎖。",shBad:"密碼不對。",shDown:"無法連線共用題庫。",shForbid:"只有分享這個題組的人或網站所有者才能刪除。",shGone:"這個題組已經不在共用題庫裡了。",shLocked:"在「共用題庫」裡輸入班級密碼後，同學分享的題組會顯示在這裡。",shLoading:"正在載入分享題組…",shNone:"這一課還沒有人分享題組。",sharedSets:n=>`同學分享的（${n}）`,shOpen:"開啟",shDelete:"從共用題庫刪除",shDelAsk:"要從共用題庫刪除這個題組嗎？所有人都將看不到它。",share:"分享給同學",shSharing:"正在分享…",shDone:"已分享，同學現在可以打開了。",shAlready:"這個題組已經在共用題庫裡了。",shNeedName:"請先在「共用題庫」裡填寫名字。",seed:b=>`填滿共用題庫（${b}）`,seedNote:n=>`僅限網站擁有者：用你的 AI 金鑰為${n}課各產生一組閱讀和一組聽力，用你的 Google 金鑰錄製聽力音檔，並以你的名字共享。最多產生${2*n}次，錄製${n}段音檔。已有共享題組的課會跳過，所以可以中途停止後再執行。`,seedStop:"停止",seedStopping:"目前題組完成後停止…",seedChecking:"正在查看共用題庫",seedNeedKey:"請先在 AI 設定裡填入 AI 金鑰。",seedDone:(m,s,a)=>`完成：新增${m}組，已有${s}組。${a?`因為沒有 Google 金鑰，${a}組聽力沒有音檔。`:""}`,seedStopped:m=>`新增${m}組後已停止。再執行一次會接著做。`,seedFailed:m=>`發生錯誤，新增${m}組後停止。再執行一次會接著做。`,shAudio:"正在播放隨題組分享的錄音。",shAudioErr:"分享的錄音載入失敗，改用其他語音。",shUpAudio:(i,n)=>`正在上傳音訊 ${i}/${n}…`,shDoneAudio:"已連同音訊一起分享。同學不需要任何金鑰就能聽。",shNoAudio:"已分享，但沒有音訊。在 AI 設定裡填入 Google Text-to-Speech 金鑰後，點「分享給同學」會把音訊也上傳。",shAudioFail:"音訊沒有上傳完。再點一次「分享給同學」會接著上傳。",aiSettings:"AI 設定",gkey:"Google Cloud Text-to-Speech API 金鑰（選填）",gkeyNote:"讓聽力頁使用自然的韓語語音。只儲存在這個瀏覽器裡，播放時只發送到 texttospeech.googleapis.com。超出每月免費額度後，Google 會向該金鑰所在的專案收費。",voicesUsed:v=>`語音：${v}`,ttsErr:"Google 語音無法使用，改用瀏覽器語音播放。",loadingAudio:"正在載入音訊…",key:"Anthropic API 金鑰",keyNote:"只儲存在這個瀏覽器裡，生成時只發送到 api.anthropic.com。費用記在該金鑰的帳戶上。",save:"儲存",forget:"刪除金鑰",model:"模型",saved:"已儲存",
  m_opus:"Claude Opus 5.5（韓語最好）",m_sonnet:"Claude Sonnet 5.5（更便宜）",m_haiku:"Claude Haiku 5.5（最便宜、最快）",
  noKey:"在 AI 設定裡填入 API 金鑰即可在這裡生成。沒有金鑰的話，可以複製提示詞貼上到 Claude 或 Gemini 的聊天裡。",
  generate:"生成新題",generating:"正在生成…最多需要一分鐘左右。",copyPrompt:"複製給 AI 聊天的提示詞",copied:"已複製。請貼上到 Claude 或 Gemini 的新聊天中。",
@@ -115,7 +115,7 @@ tw:{
  g_expo:"說明文",g_news:"新聞報導",g_column:"評論",g_essay:"隨筆",g_interview:"採訪",
  kind:"類型",l_dialogue:"對話",l_news:"新聞",l_lecture:"講座",l_interview:"採訪",
  task:"題目",w_essay:"作文（TOPIK 第54題）",w_chart:"圖表說明（TOPIK 第53題）",w_fill:"句子填空（TOPIK 第51–52題）",
- checkAnswers:"核對答案",score:(r,n)=>`${n}題中答對${r}題`,showTr:"顯示譯文",hideTr:"隱藏譯文",highlights:"標出本課單字",glossary:"文中的其他單字",
+ checkAnswers:"核對答案",score:(r,n)=>`${n}題中答對${r}題`,showTr:"顯示譯文",hideTr:"隱藏譯文",highlights:"標出本課單字",glossary:"文中的其他單字",grammarUsed:"文中用到的文法",
  play:"▶ 播放",stop:"■ 停止",speed:"語速",script:"顯示原文",hideScript:"隱藏原文",plays:n=>`已播放${n}次`,
  noVoice:"這個瀏覽器沒有韓語語音合成，所以這裡無法播放。原文仍然可以看。",
  yourAnswer:"你的答案",chars:(a,b)=>`含空格${a}字 · 不含空格${b}字`,target:(a,b)=>`目標：${a}–${b}字`,minutes:m=>`約${m}分鐘`,timer:"開始計時",timerStop:"停止計時",
@@ -137,7 +137,7 @@ tr:{
  noMissed:"Henüz yanlış kelime yok. Önce bir test çöz.",tooFew:"Bu ayarlarla yeterli kelime yok.",
  stats:(s,a)=>`Şimdiye kadar ${s} kelime · %${a} doğru`,resetStats:"Geçmişimi sıfırla",resetAsk:"Bu cihazdaki kelime testi geçmişin sıfırlansın mı?",
  m2wQ:"Bu anlama gelen kelime hangisi?",w2mQ:"Bu kelime ne demek?",clozeQ:"Boşluğa hangi kelime gelir?",typeQ:"Korece kelimeyi yaz",
- qt:{main_idea:"Ana fikir",detail:"Ayrıntı",inference:"Çıkarım",fill_blank:"Boşluk doldurma",meaning:"Anlam",attitude:"Tutum"},qp:{numref:"açıklama şıklara numarayla atıf yapıyor",multi:"iki soru tek soruda birleşmiş",blank:"boşluk metinde işaretli değil",options:"şıklar ile cevap uyuşmuyor",type:"yanlış soru türü",quote:"alıntılanan ifade metinde yok",empty:"bir kısım eksik"},legacyNote:n=>`Kayıtlı bu setteki ${n} soruda eski sürümden kalan bir sorun var.`,replaceBad:"Bu soruları yeniden üret",replacing:"Yeni sorular yazılıyor…",droppedNote:n=>`${n} soru kontrolleri iki kez geçemediği için çıkarıldı.`,flagged:"Sorun:",savedSets:n=>`Kayıtlı setler (${n})`,retry:"Bu seti tekrar çöz",del:"Seti sil",delAsk:"Bu kayıtlı set silinsin mi?",retryAsk:"Bu görevi baştan yapmak ister misin? Cevabın ve geri bildirim silinecek.",notTried:"denenmedi",draftSaved:"taslak",libNote:n=>`Ürettiğin her set bu tarayıcıda saklanır (bölüm ve sekme başına en fazla ${n}), böylece ücretsiz tekrar çözebilirsin.`,evicted:n=>`Tarayıcı depolaması dolduğu için en eski ${n} kayıtlı set silindi.`,provider:"Üretim için yapay zekâ",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API anahtarı",gemNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca generativelanguage.googleapis.com adresine gönderilir. Ücret ve kullanım sınırları o anahtarın Google projesine göre işler.",gm_flash:"Gemini 3.8 Flash (önerilen)",gm_argon:"Gemini 4 Argon (en güçlü, daha yavaş)",gm_lite:"Gemini 3.5 Flash-Lite (en ucuz, en hızlı)",shTitle:"Ortak kütüphane",shPass:"Sınıf şifresi",shName:"Adın (paylaştığın setlerde görünür)",shNote:"Sınıfının ortak kütüphane için kullandığı şifre. Sunucu kontrol eder ve yalnızca bu tarayıcıda saklanır.",shAdmin:"Yönetici şifresi (yalnızca site sahibi)",shForget:"Şifreleri sil",shChecking:"Kontrol ediliyor…",shOk:"Ortak kütüphane açıldı.",shBad:"Bu şifre çalışmadı.",shDown:"Ortak kütüphaneye ulaşılamadı.",shForbid:"Bu seti yalnızca paylaşan kişi ya da site sahibi silebilir.",shGone:"Bu set artık ortak kütüphanede yok.",shLocked:"Ortak kütüphane bölümüne sınıf şifresini girince sınıf arkadaşlarının paylaştığı setler burada görünür.",shLoading:"Paylaşılan setler yükleniyor…",shNone:"Bu bölüm için henüz kimse set paylaşmadı.",sharedSets:n=>`Sınıf arkadaşlarının paylaştıkları (${n})`,shOpen:"Aç",shDelete:"Ortak kütüphaneden sil",shDelAsk:"Bu set herkes için ortak kütüphaneden silinsin mi?",share:"Sınıfla paylaş",shSharing:"Paylaşılıyor…",shDone:"Paylaşıldı. Sınıf arkadaşların artık açabilir.",shAlready:"Bu set zaten ortak kütüphanede.",shNeedName:"Önce Ortak kütüphane bölümüne adını ekle.",shAudio:"Bu setle paylaşılan kayıt çalınıyor.",shAudioErr:"Paylaşılan kayıt yüklenemedi, bu yüzden başka bir ses kullanılıyor.",shUpAudio:(i,n)=>`Ses yükleniyor ${i}/${n}…`,shDoneAudio:"Sesle birlikte paylaşıldı. Sınıf arkadaşların anahtarsız dinleyebilir.",shNoAudio:"Sessiz paylaşıldı. AI ayarlarına bir Google Text-to-Speech anahtarı eklersen Sınıfla paylaş sesi de yükler.",shAudioFail:"Ses yüklemesi tamamlanmadı. Devam etmek için Sınıfla paylaş'a yeniden bas.",aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
+ qt:{main_idea:"Ana fikir",detail:"Ayrıntı",inference:"Çıkarım",fill_blank:"Boşluk doldurma",meaning:"Anlam",attitude:"Tutum"},qp:{numref:"açıklama şıklara numarayla atıf yapıyor",multi:"iki soru tek soruda birleşmiş",blank:"boşluk metinde işaretli değil",options:"şıklar ile cevap uyuşmuyor",type:"yanlış soru türü",quote:"alıntılanan ifade metinde yok",empty:"bir kısım eksik"},legacyNote:n=>`Kayıtlı bu setteki ${n} soruda eski sürümden kalan bir sorun var.`,replaceBad:"Bu soruları yeniden üret",replacing:"Yeni sorular yazılıyor…",droppedNote:n=>`${n} soru kontrolleri iki kez geçemediği için çıkarıldı.`,flagged:"Sorun:",savedSets:n=>`Kayıtlı setler (${n})`,retry:"Bu seti tekrar çöz",del:"Seti sil",delAsk:"Bu kayıtlı set silinsin mi?",retryAsk:"Bu görevi baştan yapmak ister misin? Cevabın ve geri bildirim silinecek.",notTried:"denenmedi",draftSaved:"taslak",libNote:n=>`Ürettiğin her set bu tarayıcıda saklanır (bölüm ve sekme başına en fazla ${n}), böylece ücretsiz tekrar çözebilirsin.`,evicted:n=>`Tarayıcı depolaması dolduğu için en eski ${n} kayıtlı set silindi.`,provider:"Üretim için yapay zekâ",p_anthropic:"Claude (Anthropic)",p_gemini:"Gemini (Google)",gemKey:"Gemini API anahtarı",gemNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca generativelanguage.googleapis.com adresine gönderilir. Ücret ve kullanım sınırları o anahtarın Google projesine göre işler.",gm_flash:"Gemini 3.8 Flash (önerilen)",gm_argon:"Gemini 4 Argon (en güçlü, daha yavaş)",gm_lite:"Gemini 3.5 Flash-Lite (en ucuz, en hızlı)",shTitle:"Ortak kütüphane",shPass:"Sınıf şifresi",shName:"Adın (paylaştığın setlerde görünür)",shNote:"Sınıfının ortak kütüphane için kullandığı şifre. Sunucu kontrol eder ve yalnızca bu tarayıcıda saklanır.",shAdmin:"Yönetici şifresi (yalnızca site sahibi)",shForget:"Şifreleri sil",shChecking:"Kontrol ediliyor…",shOk:"Ortak kütüphane açıldı.",shBad:"Bu şifre çalışmadı.",shDown:"Ortak kütüphaneye ulaşılamadı.",shForbid:"Bu seti yalnızca paylaşan kişi ya da site sahibi silebilir.",shGone:"Bu set artık ortak kütüphanede yok.",shLocked:"Ortak kütüphane bölümüne sınıf şifresini girince sınıf arkadaşlarının paylaştığı setler burada görünür.",shLoading:"Paylaşılan setler yükleniyor…",shNone:"Bu bölüm için henüz kimse set paylaşmadı.",sharedSets:n=>`Sınıf arkadaşlarının paylaştıkları (${n})`,shOpen:"Aç",shDelete:"Ortak kütüphaneden sil",shDelAsk:"Bu set herkes için ortak kütüphaneden silinsin mi?",share:"Sınıfla paylaş",shSharing:"Paylaşılıyor…",shDone:"Paylaşıldı. Sınıf arkadaşların artık açabilir.",shAlready:"Bu set zaten ortak kütüphanede.",shNeedName:"Önce Ortak kütüphane bölümüne adını ekle.",seed:b=>`Ortak kütüphaneyi doldur (${b})`,seedNote:n=>`Yalnızca site sahibi: ${n} bölümün her biri için senin yapay zekâ anahtarınla bir okuma ve bir dinleme seti üretir, dinleme sesini Google anahtarınla kaydeder ve senin adınla paylaşır. En fazla ${2*n} üretim ve ${n} metnin sesi. Zaten paylaşılmış seti olan bölümler atlanır; durdurup yeniden çalıştırabilirsin.`,seedStop:"Durdur",seedStopping:"Bu set bitince duracak…",seedChecking:"ortak kütüphane kontrol ediliyor",seedNeedKey:"Önce AI ayarlarına bir yapay zekâ anahtarı ekle.",seedDone:(m,s,a)=>`Bitti: ${m} yeni, ${s} zaten vardı.${a?` Google anahtarı olmadığı için ${a} dinleme setinde ses yok.`:""}`,seedStopped:m=>`${m} yeni setten sonra durduruldu. Devam etmek için yeniden çalıştır.`,seedFailed:m=>`Bir hata yüzünden ${m} yeni setten sonra durdu. Devam etmek için yeniden çalıştır.`,shAudio:"Bu setle paylaşılan kayıt çalınıyor.",shAudioErr:"Paylaşılan kayıt yüklenemedi, bu yüzden başka bir ses kullanılıyor.",shUpAudio:(i,n)=>`Ses yükleniyor ${i}/${n}…`,shDoneAudio:"Sesle birlikte paylaşıldı. Sınıf arkadaşların anahtarsız dinleyebilir.",shNoAudio:"Sessiz paylaşıldı. AI ayarlarına bir Google Text-to-Speech anahtarı eklersen Sınıfla paylaş sesi de yükler.",shAudioFail:"Ses yüklemesi tamamlanmadı. Devam etmek için Sınıfla paylaş'a yeniden bas.",aiSettings:"AI ayarları",gkey:"Google Cloud Text-to-Speech API anahtarı (isteğe bağlı)",gkeyNote:"Dinleme sekmesine doğal Korece sesler ekler. Yalnızca bu tarayıcıda saklanır ve ses çalınca yalnızca texttospeech.googleapis.com adresine gönderilir. Aylık ücretsiz miktar aşılınca Google o anahtarın projesine ücret yansıtır.",voicesUsed:v=>`Sesler: ${v}`,ttsErr:"Google sesi çalışmadı, bu yüzden tarayıcı sesi kullanılıyor.",loadingAudio:"Ses yükleniyor…",key:"Anthropic API anahtarı",keyNote:"Yalnızca bu tarayıcıda saklanır ve bir şey ürettiğinde yalnızca api.anthropic.com adresine gönderilir. Ücret o anahtarın hesabına yansır.",save:"Kaydet",forget:"Anahtarları sil",model:"Model",saved:"Kaydedildi",
  m_opus:"Claude Opus 5.5 (en iyi Korece)",m_sonnet:"Claude Sonnet 5.5 (daha ucuz)",m_haiku:"Claude Haiku 5.5 (en ucuz, en hızlı)",
  noKey:"Burada üretmek için AI ayarlarına bir API anahtarı ekle. Anahtar yoksa istemi kopyalayıp Claude ya da Gemini ile bir sohbete yapıştırabilirsin.",
  generate:"Yeni set üret",generating:"Yeni set hazırlanıyor… bir dakikaya kadar sürebilir.",copyPrompt:"Yapay zekâ sohbeti için istemi kopyala",copied:"Kopyalandı. Claude ya da Gemini ile yeni bir sohbete yapıştır.",
@@ -145,7 +145,7 @@ tr:{
  g_expo:"Bilgilendirici metin",g_news:"Haber",g_column:"Köşe yazısı",g_essay:"Deneme",g_interview:"Röportaj",
  kind:"Tür",l_dialogue:"Konuşma",l_news:"Haber bülteni",l_lecture:"Ders",l_interview:"Röportaj",
  task:"Görev",w_essay:"Kompozisyon (TOPIK 54. soru)",w_chart:"Veri açıklama (TOPIK 53. soru)",w_fill:"Cümle tamamlama (TOPIK 51–52. sorular)",
- checkAnswers:"Cevapları kontrol et",score:(r,n)=>`${n} soruda ${r} doğru`,showTr:"Çeviriyi göster",hideTr:"Çeviriyi gizle",highlights:"Bölüm kelimelerini işaretle",glossary:"Metindeki diğer kelimeler",
+ checkAnswers:"Cevapları kontrol et",score:(r,n)=>`${n} soruda ${r} doğru`,showTr:"Çeviriyi göster",hideTr:"Çeviriyi gizle",highlights:"Bölüm kelimelerini işaretle",glossary:"Metindeki diğer kelimeler",grammarUsed:"Metinde kullanılan dilbilgisi",
  play:"▶ Oynat",stop:"■ Durdur",speed:"Hız",script:"Metni göster",hideScript:"Metni gizle",plays:n=>`${n} kez dinlendi`,
  noVoice:"Bu tarayıcıda Korece seslendirme sesi yok, bu yüzden ses burada çalmıyor. Metni yine de okuyabilirsin.",
  yourAnswer:"Cevabın",chars:(a,b)=>`boşluklu ${a}자 · boşluksuz ${b}자`,target:(a,b)=>`Hedef: ${a}–${b}자`,minutes:m=>`yaklaşık ${m} dk`,timer:"Zamanlayıcıyı başlat",timerStop:"Zamanlayıcıyı durdur",
@@ -285,7 +285,33 @@ function chapterInfo(ctx){
     grammar:u.g.map(g=>`${strip(g.f)} (${strip(g.en)})`),
     vocab:[...u.v,...u.x].map(r=>`${r[0]} = ${strip(r[1])}`)
   }));
-  return {lv:ctx.lv,book:b.id,n:c.n,title:c.t,en:strip(c.en),units};
+  // grammar from this level's earlier chapters, so passages can build on what the class already learned
+  const earlier=((ctx.data&&ctx.data[ctx.lv])||[]).filter(x=>x.n<c.n).flatMap(x=>x.units.flatMap(u=>u.g.map(g=>strip(g.f).replace(/[¹²³⁴⁵⁶⁷⁸⁹]/g,""))));
+  return {lv:ctx.lv,book:b.id,n:c.n,title:c.t,en:strip(c.en),units,earlier};
+}
+// How hard a passage or script should be. The textbook lists alone made the model write 3~4급 prose
+// with 5급 words dropped in, so the targets are spelled out: grammar, sentence shape, vocabulary, structure.
+const ADV_GRAMMAR={
+ 5:"-는 반면(에), -(으)ㅁ에도 불구하고, -기 마련이다, -는 셈이다, -에 불과하다, -(으)ㄹ 뿐만 아니라, -는 데다가, -(으)ㄴ/는 탓에, -기는커녕, -(으)ㄹ수록, -는 한, -고자, -(으)므로, -(으)로 인해, -는 가운데, -다시피, -기 십상이다, -(으)ㄹ 수밖에 없다, -는 듯하다, -는가 하면, -(으)ㄹ지라도, -는 법이다, -(으)ㄴ 나머지, -는 바람에, -(으)ㄹ 리가 없다",
+ 4:"-는 반면(에), -(으)ㄹ 뿐만 아니라, -는 데다가, -(으)ㄹ수록, -(으)로 인해, -는 바람에, -(으)ㄹ 수밖에 없다, -는 듯하다, -(으)ㄴ/는 탓에, -다 보니, -더니, -(으)ㄴ 채로"
+};
+function levelText(I,mode){
+  const lv=+I.lv===4?4:5,listen=mode==="listen";
+  const pool=[...new Set(I.earlier||[])];
+  const grammar=`Grammar: use every chapter grammar point above at least once, with the meaning the textbook teaches. Also use at least ${lv===5?6:4} other ${lv===5?"advanced":"upper-intermediate"} forms${pool.length?", favouring this level's earlier chapters ("+pool.join(", ")+")":""} and these: ${ADV_GRAMMAR[lv]}.${lv===5?" Intermediate connectives (-는데, -고, -어서, -면서) are fine but can't carry the text on their own.":""}`;
+  if(lv===4)return `\nLevel target (4급, TOPIK II 3~4급):
+- ${grammar}
+- Sentences: mostly two linked clauses with some noun-modifying clauses; avoid long runs of short simple sentences.
+- Vocabulary: work the chapter words in where they fit naturally, never one forced word per sentence.
+- Structure: a clear point, but don't number the points (첫째/둘째/셋째).
+- Then list the grammar you used in grammar_used: every chapter grammar point and each other form from the lists above, with the exact words from the text where it appears.`;
+  return `\nLevel target (5급, TOPIK II 5급). A text that has 5급 words but 3~4급 sentences, grammar and structure is not 5급.
+- ${grammar}
+- Sentences: ${listen?"speech still sounds natural for the situation, but":"most sentences"} link two or three clauses and carry noun-modifying clauses (관형절) or nominalisations (-는 것, -(으)ㅁ, -기). Vary the length; short simple sentences are the exception.${listen?"":" In written texts aim for well over 40 characters per sentence on average."}
+- Vocabulary: written, abstract Sino-Korean nouns and verbs that suit the topic (such as 인식, 통념, 요인, 측면, 양상, 실태, 여건, 비롯되다, 초래하다, 간과하다), used where a native ${listen?"speaker":"writer"} would. Work the chapter words in naturally; never push one target word into each sentence, and leave out words that don't fit. A proverb or four-character idiom at most once, only where it's natural.
+- Structure: develop the ${listen?"talk":"argument"} through cause, concession and contrast instead of labelling it. Don't number points (첫째/둘째/셋째) or announce sections with questions like '해결 방안은 무엇일까?'. Leave something for the ${listen?"listener":"reader"} to infer: the ${listen?"speaker's":"writer's"} view, a reason or a consequence should follow from the text without being stated outright in one sentence.
+- Register: a person's background shapes their viewpoint and examples, not the level of the language. A student narrator still ${listen?"speaks":"writes"} at 5급.${listen?" News, lectures and interviews use formal spoken style with dense sentences; a dialogue uses natural speech with indirect quotation (-다고 하던데, -냐고 하더라고요) and some abstract vocabulary, not one-line back-and-forth.":""}
+- Then list the grammar you used in grammar_used: every chapter grammar point and each other advanced form, with the exact words from the text where it appears.`;
 }
 function infoText(I){
   return `Textbook: 새 연세한국어 어휘와 문법 ${I.book} (Yonsei Korean Language Institute, level ${I.lv}급)
@@ -362,17 +388,18 @@ const QITEM=()=>S({
   explanation:str("Why the correct choice is right and the others are wrong, in the learner's language. Refer to choices only by quoting their text; never by number, letter or position")
 });
 const Q=()=>arr(QITEM(),"The questions, one per planned type, in the planned order");
+const GUSED=arr(S({form:str("The grammar form, e.g. -(으)ㅁ에도 불구하고"),quote:str("The exact words from the text where it is used, copied character for character")}),"Every chapter grammar point and every other advanced grammar form the text uses, each with the words where it appears");
 const GLOSS=arr(S({word:str("Korean word"),meaning:str("Meaning in the learner's language")}),"Words in the text that are above this level or not in the chapter list, up to 8");
 const SCHEMA={
  read:S({title:str("Korean title"),genre:str("Text type, in Korean"),
    passage:str("The Korean text. Separate paragraphs with a blank line. Wrap every chapter vocabulary word and chapter grammar form you use in **double asterisks**."),
    summary:str("One Korean sentence on this text's angle, situation and main point, so later sets can avoid repeating it"),
-   translation:str("Full translation in the learner's language"),glossary:GLOSS,questions:Q()}),
+   translation:str("Full translation in the learner's language"),glossary:GLOSS,grammar_used:GUSED,questions:Q()}),
  listen:S({title:str("Korean title"),kind:str("Text type, in Korean"),
    speakers:arr(S({name:str("Speaker label as used in lines, e.g. 남자, 여자, 기자, 교수"),gender:{type:"string",enum:["male","female"]}})),
    lines:arr(S({speaker:str("Speaker label"),text:str("What they say, in Korean. Wrap chapter vocabulary and grammar forms in **double asterisks**.")}),"The script, one turn or sentence group per item"),
    summary:str("One Korean sentence on this script's angle, situation and main point, so later sets can avoid repeating it"),
-   translation:str("Full translation in the learner's language"),glossary:GLOSS,questions:Q()}),
+   translation:str("Full translation in the learner's language"),glossary:GLOSS,grammar_used:GUSED,questions:Q()}),
  write:S({title:str("Short Korean title"),
    instructions:str("The TOPIK-style instruction line in Korean"),
    prompt:str("The task text in Korean. For the fill-in task, a short text with two blanks written exactly as (㉠) and (㉡)."),
@@ -474,7 +501,9 @@ function testSetup(msg){
     store.put("kli.testcfg",c);startTest(c);
   };
 }
-const val=id=>document.getElementById(id).value;
+// the seeding run sets these instead of the page's dropdowns, since it builds sets for chapters not on screen
+let VAL_OVERRIDE=null;
+const val=id=>VAL_OVERRIDE&&id in VAL_OVERRIDE?VAL_OVERRIDE[id]:document.getElementById(id).value;
 
 function scopeItems(c){
   const b=CTX.book;
@@ -733,6 +762,7 @@ function shareSetHTML(){
    <p class="pnote">${T.shNote}</p>
    <label class="pf"><span>${T.shAdmin}</span><input id="shadmin" type="password" autocomplete="off" spellcheck="false" value="${dots(a)}"></label>
    <div class="prow"><button class="pbtn" id="shsave">${T.save}</button>${p||a?`<button class="pbtn ghost" id="shforget">${T.shForget}</button>`:""}<span class="pmsg" id="shsmsg"></span></div>
+   ${p?seedHTML():""}
   </div></details>`;
 }
 function bindShareSettings(){
@@ -748,6 +778,7 @@ function bindShareSettings(){
     catch(e){msg.textContent=shErr(e);b.disabled=false}
   };
   const f=document.getElementById("shforget");if(f)f.onclick=()=>{store.del("kli.sharePass");store.del("kli.shareAdmin");rerender()};
+  const sb=document.getElementById("seedbtn");if(sb)sb.onclick=seedLibrary;
 }
 function sharedHTML(){
   if(!SHARE_API)return "";
@@ -809,10 +840,11 @@ async function shareSet(rec,btn,msg){
 }
 // records each line with the sharer's Google key at normal speed (reusing audio already made this session)
 // and uploads it in order; picks up where an earlier try stopped
-async function uploadAudio(rec,msg){
+async function uploadAudio(rec,msg,persist){
+  persist=persist||save;
   const id=rec.sharedId,token=store.json("kli.shareTokens",{})[id],it=rec.item,lines=it.lines||[];
   const j=await shareFetch(`/api/sets/${encodeURIComponent(id)}`);
-  rec.audio=Math.max(0,Number(j.audio)||0);save(rec);
+  rec.audio=Math.max(0,Number(j.audio)||0);persist(rec);
   const key=store.get("kli.gttsKey"),v=await googleVoices(key);
   for(let i=rec.audio;i<lines.length;i++){
     msg.textContent=T.shUpAudio(i+1,lines.length);
@@ -821,8 +853,55 @@ async function uploadAudio(rec,msg){
     let r;try{r=await fetch(SHARE_API.replace(/\/+$/,"")+`/api/sets/${encodeURIComponent(id)}/audio/${i}`,{method:"PUT",
       headers:{Authorization:"Bearer "+store.get("kli.sharePass"),"Content-Type":"audio/mpeg","X-KLI-Token":token},body:bytes})}catch(e){throw {kind:"down"}}
     if(!r.ok)throw {kind:"down"};
-    rec.audio=i+1;save(rec);
+    rec.audio=i+1;persist(rec);
   }
+}
+// ---- admin: fill the shared library with one reading and one listening set for every chapter of the book ----
+// Runs in the site owner's browser with their own AI and Google keys. A chapter and tab that already has a
+// shared set (for listening, one with audio) is skipped, so stopping and running it again picks up the rest.
+let seeding=null,seedStatus="";
+function seedMsg(t){seedStatus=t;const el=document.getElementById("seedmsg");if(el)el.textContent=t}
+function seedHTML(){
+  if(!store.get("kli.shareAdmin")||!CTX||!CTX.book)return "";
+  return `<div class="prow"><button class="pbtn" id="seedbtn">${seeding?T.seedStop:T.seed(CTX.book.id)}</button><span class="pmsg" id="seedmsg">${esc(seedStatus)}</span></div>
+   <p class="pnote">${T.seedNote(CTX.book.to-CTX.book.from+1)}</p>`;
+}
+async function seedLibrary(){
+  if(seeding){seeding.stop=true;seedMsg(T.seedStopping);return}
+  const by=store.get("kli.shareName");if(!by){seedMsg(T.shNeedName);return}
+  if(!hasAIKey()){seedMsg(T.seedNeedKey);return}
+  const base=CTX,book=CTX.book,gtts=!!store.get("kli.gttsKey");
+  const chapters=((base.data&&base.data[book.lv])||[]).filter(c=>c.n>=book.from&&c.n<=book.to);
+  const jobs=chapters.flatMap(c=>["read","listen"].map(mode=>({c,mode})));
+  seeding={stop:false};const b=document.getElementById("seedbtn");if(b)b.textContent=T.seedStop;
+  let made=0,skipped=0,noAudio=0;
+  try{
+    for(let k=0;k<jobs.length;k++){
+      if(seeding.stop)throw {kind:"stopped"};
+      const {c,mode}=jobs[k],ctx={...base,lv:book.lv,n:c.n,chapter:c},where=`${book.lv}급 ${c.n}과 ${T.modes[mode]}`;
+      const persist=r=>withCtx(ctx,mode,()=>save(r)),say={set textContent(t){seedMsg(`${where}: ${t}`)}};
+      // a listening set this run shared earlier whose audio didn't finish: finish it first
+      const tokens=store.json("kli.shareTokens",{});
+      const half=mode==="listen"&&gtts&&withCtx(ctx,mode,()=>loadLib()).find(r=>r.sharedId&&tokens[r.sharedId]&&!(r.audio>=((r.item&&r.item.lines)||[]).length));
+      if(half){await uploadAudio(half,say,persist);made++;continue}
+      seedMsg(`${where}: ${T.seedChecking} (${k+1}/${jobs.length})`);
+      const j=await shareFetch(`/api/sets?mode=${mode}&lv=${book.lv}&ch=${c.n}`);
+      if((j.sets||[]).some(x=>mode!=="listen"||!gtts||x.audio>0)){skipped++;continue}
+      seedMsg(`${where}: ${T.generating} (${k+1}/${jobs.length})`);
+      const rec=await makeSetFor(ctx,mode,{rgenre:"any",rlen:"m",lkind:"any"});
+      const res=await shareFetch("/api/sets",{method:"POST",body:JSON.stringify({mode,lv:book.lv,ch:c.n,by,set:cleanShared(mode,rec)})});
+      if(res.token){const t=store.json("kli.shareTokens",{});t[res.id]=res.token;store.put("kli.shareTokens",t)}
+      rec.sharedId=res.id;persist(rec);
+      if(mode==="listen"){if(gtts)await uploadAudio(rec,say,persist);else noAudio++}
+      made++;
+    }
+    seedMsg(T.seedDone(made,skipped,noAudio));
+  }catch(e){
+    const k=e&&e.kind;
+    seedMsg(k==="stopped"?T.seedStopped(made):`${T.seedFailed(made)} ${["pass","forbid","gone","down"].includes(k)?shErr(e):k==="other"?`${T.errOther} ${e.msg||""}`:k?errText(e):T.shAudioFail}`);
+  }
+  seeding=null;const b2=document.getElementById("seedbtn");if(b2&&CTX&&CTX.book)b2.textContent=T.seed(CTX.book.id);
+  loadShared();
 }
 const OPTS={
  read:()=>[["rgenre",T.genre,[["any",T.any],["expo",T.g_expo],["news",T.g_news],["column",T.g_column],["essay",T.g_essay],["interview",T.g_interview]]],["rlen",T.length,[["m",T.len_m],["s",T.len_s],["l",T.len_l]]]],
@@ -866,12 +945,12 @@ function request(){
   if(MODE==="read"){
     const g=choice("rgenre",GENRE_KO),len=LEN[val("rlen")];
     const plan=planTypes("read"),spin=pickSpin();
-    return {I,genre:g,plan,spin,user:infoText(I)+`\n\nWrite a new reading set: a ${GENRE_KO[g]} of about ${len[0]}–${len[1]} Korean characters on this chapter's theme, in written style (-다 체 for expository texts and articles). Then TOPIK II-style multiple-choice questions on it.\n${qRules("read",plan)}`+spinText(spin,I)+avoidLine()};
+    return {I,genre:g,plan,spin,user:infoText(I)+`\n\nWrite a new reading set: a ${GENRE_KO[g]} of about ${len[0]}–${len[1]} Korean characters on this chapter's theme, in written style (-다 체 for expository texts and articles). Then TOPIK II-style multiple-choice questions on it.\n${qRules("read",plan)}`+levelText(I,"read")+spinText(spin,I)+avoidLine()};
   }
   if(MODE==="listen"){
     const k=choice("lkind",KIND_KO);
     const plan=planTypes("listen"),spin=pickSpin(k);
-    return {I,kind:k,plan,spin,user:infoText(I)+`\n\nWrite a new listening set: a ${KIND_KO[k]} script on this chapter's theme, about 1–2 minutes when read aloud (roughly 400–600 characters), in natural spoken Korean for that situation. It will be read aloud by text-to-speech, so write numbers the way they are said and avoid symbols. Then TOPIK II listening-style multiple-choice questions on it.\n${qRules("listen",plan)}`+spinText(spin,I)+avoidLine()};
+    return {I,kind:k,plan,spin,user:infoText(I)+`\n\nWrite a new listening set: a ${KIND_KO[k]} script on this chapter's theme, about 1–2 minutes when read aloud (roughly 400–600 characters), in natural spoken Korean for that situation. It will be read aloud by text-to-speech, so write numbers the way they are said and avoid symbols. Then TOPIK II listening-style multiple-choice questions on it.\n${qRules("listen",plan)}`+levelText(I,"listen")+spinText(spin,I)+avoidLine()};
   }
   const t=val("wtask");
   const how={essay:"a TOPIK Q54-style essay task (600–700 characters, about 50 minutes) on a debatable or reflective question from this chapter's theme, with 2–3 points the essay must cover. Leave data empty.",
@@ -879,25 +958,33 @@ function request(){
     fill:"a TOPIK Q51/52-style task (about 10 minutes): a short notice, message or explanatory paragraph on this chapter's theme with two blanks (㉠) and (㉡), each needing one clause the learner writes. Leave points and data empty; set min_chars 0 and max_chars 0."}[t];
   return {I,task:t,user:infoText(I)+`\n\nWrite ${how}`+avoidLine()};
 }
+// runs fn with another chapter and tab as the current one; only for code that doesn't wait, so a click
+// elsewhere on the page in the meantime can't mix the two up
+function withCtx(ctx,mode,fn){const m=MODE,c=CTX;MODE=mode;CTX=ctx;try{return fn()}finally{MODE=m;CTX=c}}
+// makes one set for a chapter and tab and keeps it in that chapter's saved sets
+async function makeSetFor(ctx,mode,over){
+  const r=withCtx(ctx,mode,()=>{VAL_OVERRIDE=over||null;try{return request()}finally{VAL_OVERRIDE=null}});
+  const item=await llm({system:sysPrompt(r.I),user:r.user,schema:SCHEMA[mode]});
+  if(mode==="write")item.task=r.task;
+  let dropped=0;
+  if(r.plan)dropped=await buildQuestions(r.I,item,mode,r.plan);
+  return withCtx(ctx,mode,()=>{
+    remember(item.title,item.summary);if(r.spin)rememberSpin(r.spin);
+    const rec={item,sel:{},checked:false,v:2,dropped,spin:r.spin};addToLib(rec);return rec;
+  });
+}
 async function generate(){
   const btn=document.getElementById("ggen"),msg=document.getElementById("gmsg");
-  const r=request();btn.disabled=true;msg.textContent=T.generating;
-  try{
-    const item=await llm({system:sysPrompt(r.I),user:r.user,schema:SCHEMA[MODE]});
-    if(MODE==="write")item.task=r.task;
-    let dropped=0;
-    if(r.plan)dropped=await buildQuestions(r.I,item,MODE,r.plan);
-    remember(item.title,item.summary);
-    if(r.spin)rememberSpin(r.spin);
-    const rec={item,sel:{},checked:false,v:2,dropped,spin:r.spin};addToLib(rec);
-    genSetup();
-  }catch(e){msg.innerHTML=errText(e)}
+  btn.disabled=true;msg.textContent=T.generating;
+  try{await makeSetFor(CTX,MODE);genSetup()}
+  catch(e){msg.innerHTML=errText(e)}
   btn.disabled=false;
 }
 // Copy-prompt text in the site's language. The passage and questions Claude writes stay Korean;
 // the request, the chapter labels and the language of explanations follow the language setting.
 const CP={
 en:{
+ level5:"Make it genuinely 5급, not 5급 words in 3~4급 sentences: long sentences with embedded clauses, every chapter grammar point plus other advanced forms (such as -(으)ㅁ에도 불구하고, -기 마련이다, -는 셈이다), abstract written vocabulary used naturally, no numbered 첫째/둘째 points, and leave something for me to infer.",
  intro:lv=>`I'm studying Korean at Yonsei Korean Language Institute, level ${lv}급.`,
  book:(b,lv)=>`Textbook: 새 연세한국어 어휘와 문법 ${b} (Yonsei Korean Language Institute, level ${lv}급)`,
  chapter:(n,t,tr)=>`Chapter ${n}: ${t} (${tr})`,unit:(id,t)=>`Unit ${id}: ${t}`,grammar:"Grammar",vocab:"Vocabulary",
@@ -909,6 +996,7 @@ en:{
  avoid:t=>`Earlier sets for this chapter covered these, so don't repeat their topic, situation or main point: ${t}`
 },
 ja:{
+ level5:"5級の単語を3〜4級の文に入れただけではなく、本当に5級のレベルにしてください。節が埋め込まれた長い文、この課のすべての文法と他の上級文法（-(으)ㅁ에도 불구하고、-기 마련이다、-는 셈이다 など）、自然に使われた抽象的な書き言葉の語彙を使い、첫째/둘째 のような番号付けはせず、推論の余地を残してください。",
  intro:lv=>`延世大学韓国語学堂の${lv}級で韓国語を勉強しています。`,
  book:(b,lv)=>`教科書：새 연세한국어 어휘와 문법 ${b}（延世大学韓国語学堂 ${lv}級）`,
  chapter:(n,t,tr)=>`第${n}課：${t}（${tr}）`,unit:(id,t)=>`${id}：${t}`,grammar:"文法",vocab:"語彙",
@@ -920,6 +1008,7 @@ ja:{
  avoid:t=>`この課のこれまでのセットでは次の内容を扱ったので、話題・場面・要点が重ならないようにしてください：${t}`
 },
 zh:{
+ level5:"请写出真正的5级水平，而不是把5级单词放进3~4级的句子里：多用带有定语从句的长句，用上本课的全部语法和其他高级语法（如 -(으)ㅁ에도 불구하고、-기 마련이다、-는 셈이다），自然地使用抽象的书面词汇，不要用 첫째/둘째 这样的编号，并留出需要推断的内容。",
  intro:lv=>`我在延世大学韩国语学堂学习韩语，现在是${lv}级。`,
  book:(b,lv)=>`教材：새 연세한국어 어휘와 문법 ${b}（延世大学韩国语学堂 ${lv}级）`,
  chapter:(n,t,tr)=>`第${n}课：${t}（${tr}）`,unit:(id,t)=>`${id}：${t}`,grammar:"语法",vocab:"词汇",
@@ -931,6 +1020,7 @@ zh:{
  avoid:t=>`本课之前的题组写过这些内容，请不要重复它们的话题、情境或要点：${t}`
 },
 tw:{
+ level5:"請寫出真正的5級程度，而不是把5級單字放進3~4級的句子裡：多用帶有修飾子句的長句，用上本課的全部文法和其他高級文法（如 -(으)ㅁ에도 불구하고、-기 마련이다、-는 셈이다），自然地使用抽象的書面詞彙，不要用 첫째/둘째 這樣的編號，並留下需要推論的內容。",
  intro:lv=>`我在延世大學韓國語學堂學習韓語，現在是${lv}級。`,
  book:(b,lv)=>`教材：새 연세한국어 어휘와 문법 ${b}（延世大學韓國語學堂 ${lv}級）`,
  chapter:(n,t,tr)=>`第${n}課：${t}（${tr}）`,unit:(id,t)=>`${id}：${t}`,grammar:"文法",vocab:"詞彙",
@@ -942,6 +1032,7 @@ tw:{
  avoid:t=>`本課之前的題組寫過這些內容，請不要重複它們的話題、情境或要點：${t}`
 },
 tr:{
+ level5:"Gerçekten 5급 düzeyinde olsun, 3~4급 cümlelere 5급 kelimeler serpiştirilmiş değil: iç içe yan cümleli uzun cümleler, bölümün tüm dilbilgisi yapıları ve başka ileri yapılar (örneğin -(으)ㅁ에도 불구하고, -기 마련이다, -는 셈이다), doğal kullanılmış soyut yazı dili kelimeleri; 첫째/둘째 gibi numaralı maddeler olmasın ve çıkarım yapmam gereken bir şey bırak.",
  intro:lv=>`Yonsei Üniversitesi Kore Dili Enstitüsü'nde ${lv}급 seviyesinde Korece öğreniyorum.`,
  book:(b,lv)=>`Ders kitabı: 새 연세한국어 어휘와 문법 ${b} (Yonsei Kore Dili Enstitüsü, ${lv}급)`,
  chapter:(n,t,tr)=>`${n}. bölüm: ${t} (${tr})`,unit:(id,t)=>`${id}. ünite: ${t}`,grammar:"Dilbilgisi",vocab:"Kelimeler",
@@ -962,7 +1053,8 @@ function copyText(r){
   else ask=C.write(C.tasks[r.task]);
   const h=histLines();
   const sp=r.spin?`\n${C.spin}\n${spinLines(r.spin,I).map(l=>"- "+l).join("\n")}`:"";
-  return `${C.intro(I.lv)}\n${info}\n\n${ask}${sp}`+(h.length?`\n${C.avoid(h.join(" / "))}`:"");
+  const lvl=+I.lv===5&&MODE!=="write"&&C.level5?`\n${C.level5}`:"";
+  return `${C.intro(I.lv)}\n${info}\n\n${ask}${lvl}${sp}`+(h.length?`\n${C.avoid(h.join(" / "))}`:"");
 }
 function copyPrompt(){
   const text=copyText(request());
@@ -1094,6 +1186,11 @@ function spinTags(rec){
 function glossHTML(item){
   return item.glossary&&item.glossary.length?`<details class="pgloss"><summary>${T.glossary}</summary><ul>${item.glossary.map(g=>`<li><b lang="ko">${esc(g.word)}</b> ${esc(g.meaning)}</li>`).join("")}</ul></details>`:"";
 }
+function grammarHTML(item){
+  const t=norm(setText(item).replace(/\*\*/g,""));
+  const g=(item.grammar_used||[]).filter(x=>x&&x.form&&x.quote&&t.includes(norm(x.quote)));
+  return g.length?`<details class="pgloss"><summary>${T.grammarUsed}</summary><ul>${g.map(x=>`<li><b lang="ko">${esc(x.form)}</b> <span lang="ko">${hlAI(x.quote)}</span></li>`).join("")}</ul></details>`:"";
+}
 function trHTML(item){
   return `<details class="pgloss"><summary>${T.showTr}</summary>${paras(item.translation)}</details>`;
 }
@@ -1103,7 +1200,7 @@ function readView(out,rec){
   const it=rec.item,hl=store.get("kli.hl")!=="0";
   out.innerHTML=`<article class="passage ${hl?"":"nohl"}" lang="ko"><div class="ptitle"><h3>${esc(it.title)}</h3><span class="tag">${esc(it.genre)}</span></div>${paras(it.passage)}${spinTags(rec)}</article>
    <div class="prow"><label class="pck"><input type="checkbox" id="rhl" ${hl?"checked":""}> ${T.highlights}</label></div>
-   ${glossHTML(it)}${rec.checked?trHTML(it):""}${questionsHTML(it,rec)}`;
+   ${glossHTML(it)}${rec.checked?grammarHTML(it)+trHTML(it):""}${questionsHTML(it,rec)}`;
   out.querySelector("#rhl").onchange=e=>{store.set("kli.hl",e.target.checked?"1":"0");out.querySelector(".passage").classList.toggle("nohl",!e.target.checked)};
   bindQuestions(out,rec,()=>readView(out,rec));
 }
@@ -1217,7 +1314,7 @@ function listenView(out,rec){
   out.innerHTML=`<div class="pcard"><div class="ptitle"><h3 lang="ko">${rec.checked?esc(it.title):"🎧"}</h3><span class="tag" lang="ko">${esc(it.kind)}</span></div>${spinTags(rec)}
    ${canPlay?`<div class="prow"><button class="pbtn primary" id="lplay">${T.play}</button><label class="pf inline"><span>${T.speed}</span><select id="lrate">${["0.8","0.9","1","1.1","1.2"].map(r=>`<option ${r===(store.get("kli.rate")||"1")?"selected":""}>${r}</option>`).join("")}</select></label><span class="pmsg" id="lplays">${rec.plays?T.plays(rec.plays):""}</span></div><p class="pnote" id="lstatus"></p>`:`<p class="perr">${T.noVoice}</p>`}
    <details class="pgloss" id="lscript" ${rec.checked||!canPlay?"open":""}><summary>${T.script}</summary>${script}</details>
-   ${rec.checked?glossHTML(it)+trHTML(it):""}</div>${questionsHTML(it,rec)}`;
+   ${rec.checked?glossHTML(it)+grammarHTML(it)+trHTML(it):""}</div>${questionsHTML(it,rec)}`;
   if(canPlay){
     const btn=out.querySelector("#lplay"),status=m=>{const el=out.querySelector("#lstatus");if(el)el.innerHTML=m};
     btn.onclick=()=>{
